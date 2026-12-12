@@ -45,18 +45,51 @@ function ProjectThumb({ project }: { project: Project }) {
   }
 
   return (
-    <div className="relative flex aspect-[16/10] items-center justify-center overflow-hidden border-b border-border bg-gradient-to-br from-surface-2 to-surface">
-      <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
-        {project.language ? project.language.split("|")[0].trim() : "project"}
-      </span>
-      <span className="absolute -right-2 -bottom-6 font-display text-8xl font-black leading-none text-foreground/[0.04]">
-        {project.title.charAt(0)}
-      </span>
+    <div className="relative aspect-[16/10] overflow-hidden border-b border-border bg-surface-2">
+      <div
+        aria-hidden
+        className="absolute inset-0"
+        style={{
+          backgroundImage:
+            "linear-gradient(to right, var(--border) 1px, transparent 1px), linear-gradient(to bottom, var(--border) 1px, transparent 1px)",
+          backgroundSize: "32px 32px",
+        }}
+      />
+      <div className="relative flex h-full flex-col justify-between p-5">
+        <div className="flex items-center justify-between gap-3">
+          <span className="min-w-0 truncate font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
+            {project.repo_name ?? project.subject ?? "Project"}
+          </span>
+          {(project.repo_stars ?? 0) > 0 && (
+            <span className="inline-flex shrink-0 items-center gap-1 font-mono text-[10px] text-muted">
+              <Star size={11} />
+              {project.repo_stars}
+            </span>
+          )}
+        </div>
+        <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-border bg-background/80 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
+          <span
+            className="h-1.5 w-1.5 rounded-full"
+            style={{
+              backgroundColor: project.language
+                ? languageColor(project.language)
+                : "var(--muted)",
+            }}
+          />
+          {project.language?.split("|")[0].trim() || "Source"}
+        </span>
+      </div>
     </div>
   );
 }
 
-export function ProjectCard({ project }: { project: Project }) {
+export function ProjectCard({
+  project,
+  cta = "Open project",
+}: {
+  project: Project;
+  cta?: string;
+}) {
   const meta =
     project.category === "school"
       ? project.subject
@@ -97,7 +130,7 @@ export function ProjectCard({ project }: { project: Project }) {
 
         <div className="mt-auto flex items-center justify-between gap-3 pt-5">
           <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-foreground">
-            Open project
+            {cta}
             <ArrowRight
               size={13}
               className="transition-transform duration-200 group-hover:translate-x-1"

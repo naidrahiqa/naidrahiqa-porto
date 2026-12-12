@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
-import { resolveImageUrl } from "@/lib/utils";
+import { languageColor, resolveImageUrl } from "@/lib/utils";
+import { isPklProject } from "@/lib/pkl";
 import { MarkdownContent } from "@/components/MarkdownContent";
 import { ScrollReveal } from "@/components/ScrollReveal";
+import type { Project } from "@/lib/types";
 
 export const metadata: Metadata = {
   title: "About",
@@ -22,10 +26,53 @@ const NEW_ABOUT_OVERRIDES: Record<string, string> = {
 export default async function AboutPage() {
   const supabase = await createClient();
 
-  const [{ data: profile }, { data: rawSections }] = await Promise.all([
+  const [
+    { data: profile },
+    { data: rawSections },
+    { data: rawProjects },
+    { data: achievements },
+  ] = await Promise.all([
     supabase.from("profiles").select("*").eq("id", 1).single(),
     supabase.from("about_sections").select("*").order("sort_order"),
+    supabase.from("projects").select("*").eq("published", true),
+    supabase.from("achievements").select("id"),
   ]);
+
+  const projects = (rawProjects ?? []) as Project[];
+  const repos = projects.filter(
+    (p) => p.category === "personal" && p.repo_name
+  );
+  const schoolProjects = projects.filter((p) => p.category === "school");
+  const journalEntries = projects.filter((p) => isPklProject(p));
+
+  const stats = [
+    { value: repos.length, label: "Repositories" },
+    {
+      value: schoolProjects.length - journalEntries.length,
+      label: "School projects",
+    },
+    { value: achievements?.length ?? 0, label: "Certificates" },
+    { value: journalEntries.length, label: "Journal notes" },
+  ];
+
+  const languageRepoCounts: Record<string, number> = {};
+  for (const repo of repos) {
+    const declared = Object.entries(repo.repo_languages ?? {})
+      .filter(([, bytes]) => Number.isFinite(bytes) && bytes > 0)
+      .map(([language]) => language);
+    const languages = declared.length > 0
+      ? declared
+      : repo.language
+        ? [repo.language]
+        : [];
+    for (const language of languages) {
+      languageRepoCounts[language] = (languageRepoCounts[language] ?? 0) + 1;
+    }
+  }
+  const stack = Object.entries(languageRepoCounts)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 6);
+  const stackMax = stack[0]?.[1] ?? 1;
 
   const sections = rawSections && rawSections.length > 0
     ? rawSections.map((s) => {
@@ -62,7 +109,7 @@ export default async function AboutPage() {
       ];
 
   return (
-    <div className="flex flex-col gap-14 pt-12 sm:pt-16">
+    <div className="flex flex-col gap-14 pt-12 sm:gap-16 sm:pt-16">
       <header>
         <div className="flex items-center gap-2.5">
           <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-accent">
@@ -85,6 +132,7 @@ export default async function AboutPage() {
                 alt={profile.name}
                 width={100}
                 height={100}
+                priority
                 className="h-24 w-24 shrink-0 rounded-2xl border border-border object-cover"
               />
             ) : (
@@ -105,6 +153,19 @@ export default async function AboutPage() {
             </div>
           </div>
         )}
+
+        <ul className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-4">
+          {stats.map((stat) => (
+            <li key={stat.label} className="bg-background px-4 py-4">
+              <p className="font-display text-2xl font-extrabold tracking-tight text-foreground">
+                {stat.value}
+              </p>
+              <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.16em] text-muted">
+                {stat.label}
+              </p>
+            </li>
+          ))}
+        </ul>
       </header>
 
       <div className="grid gap-10 lg:grid-cols-[200px_1fr] lg:gap-16">
@@ -129,6 +190,84 @@ export default async function AboutPage() {
           ))}
         </div>
       </div>
+
+      {stack.length > 0 && (
+        <section className="grid gap-8 border-t border-border pt-10 lg:grid-cols-[200px_1fr] lg:gap-16">
+          <div>
+            <h2 className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
+              Language mix
+            </h2>
+            <p className="mt-3 max-w-[22ch] text-[13px] leading-relaxed text-muted">
+              Counted from synced metadata across {repos.length} public
+              repositories, not a self-reported list.
+            </p>
+          </div>
+          <div className="flex flex-col gap-4">
+            {stack.map(([name, count]) => (
+              <div key={name}>
+                <div className="flex items-baseline justify-between gap-4">
+                  <span className="inline-flex items-center gap-2 text-[13px] font-medium text-foreground">
+                    <span
+                      className="h-2 w-2 rounded-full"
+                      style={{ backgroundColor: languageColor(name) }}
+                    />
+                    {name}
+                  </span>
+                  <span className="font-mono text-[10px] tracking-wider text-muted">
+                    {count} {count === 1 ? "repo" : "repos"}
+                  </span>
+                </div>
+                <div className="mt-1.5 h-1 w-full overflow-hidden rounded-full bg-surface-2">
+                  <div
+                    className="h-full rounded-full"
+                    style={{
+                      width: `${Math.round((count / stackMax) * 100)}%`,
+                      backgroundColor: languageColor(name),
+                    }}
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <section className="grid gap-4 sm:grid-cols-3">
+        {[
+          {
+            href: "/projects",
+            label: "Work & repositories",
+            note: `${projects.length} entries`,
+          },
+          {
+            href: "/projects/school/xii/pkl",
+            label: "PKL field journal",
+            note: `${journalEntries.length} notes`,
+          },
+          {
+            href: "/achievements",
+            label: "Certificates",
+            note: `${achievements?.length ?? 0} listed`,
+          },
+        ].map((item) => (
+          <Link
+            key={item.href}
+            href={item.href}
+            className="group flex flex-col justify-between gap-6 rounded-2xl border border-border bg-surface p-5 transition-colors duration-200 hover:border-foreground/25"
+          >
+            <span className="font-display text-base font-bold tracking-tight text-foreground">
+              {item.label}
+            </span>
+            <span className="flex items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
+              {item.note}
+              <ArrowRight
+                size={13}
+                className="text-foreground transition-transform duration-200 group-hover:translate-x-1"
+              />
+            </span>
+          </Link>
+        ))}
+      </section>
     </div>
   );
 }

@@ -14,6 +14,7 @@ import { ScrollReveal } from "@/components/ScrollReveal";
 import { TextScramble } from "@/components/TextScramble";
 import { Counter } from "@/components/Counter";
 import { TechIcon } from "@/components/TechIcon";
+import type { Project } from "@/lib/types";
 
 export const metadata: Metadata = {
   title: "Naidrahiqa",
@@ -59,6 +60,7 @@ export default async function HomePage() {
     { data: achievements },
     { data: allAchievements },
     { data: aboutSections },
+    { data: pklPosts },
   ] = await Promise.all([
     supabase
       .from("projects")
@@ -79,11 +81,20 @@ export default async function HomePage() {
       .select("*")
       .order("sort_order")
       .limit(3),
+    supabase
+      .from("projects")
+      .select("*")
+      .eq("published", true)
+      .eq("category", "school")
+      .eq("subject", "PKL")
+      .order("sort_order", { ascending: false })
+      .limit(3),
   ]);
 
-  const totalProjects = publishedProjects?.length ?? 0;
   const totalRepos =
     publishedProjects?.filter((p) => p.category === "personal").length ?? 0;
+  const totalSchoolProjects =
+    publishedProjects?.filter((p) => p.category === "school").length ?? 0;
   const totalAchievements = allAchievements?.length ?? 0;
 
   const NEW_ABOUT_OVERRIDES: Record<string, string> = {
@@ -176,7 +187,7 @@ export default async function HomePage() {
           <ul className="flex flex-col">
             {[
               { value: totalRepos, label: "Repositories" },
-              { value: totalProjects, label: "Projects" },
+              { value: totalSchoolProjects, label: "School projects" },
               { value: totalAchievements, label: "Certificates" },
             ].map((stat) => (
               <li
@@ -295,6 +306,37 @@ export default async function HomePage() {
           />
         )}
       </section>
+
+      {/* FIELD NOTES */}
+      {pklPosts && pklPosts.length > 0 && (
+        <section id="journal" className="mt-20 sm:mt-24">
+          <SectionHeader
+            title="Field notes"
+            note="Weekly PKL journal"
+            action={
+              <Link
+                href="/projects/school/xii/pkl"
+                className="group inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-muted transition-colors hover:text-foreground"
+              >
+                All journal
+                <ArrowRight
+                  size={12}
+                  className="transition-transform group-hover:translate-x-0.5"
+                />
+              </Link>
+            }
+          />
+          <p className="mt-4 max-w-xl text-[13px] leading-relaxed text-muted">
+            Weekly notes from the field: installation work, surveys, and what
+            the internship actually looks like day to day.
+          </p>
+          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {pklPosts.map((post) => (
+              <ProjectCard key={post.id} project={post as Project} cta="Read note" />
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* ACHIEVEMENTS */}
       <section id="achievements" className="mt-20 sm:mt-24">

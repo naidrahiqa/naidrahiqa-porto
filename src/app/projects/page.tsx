@@ -57,11 +57,10 @@ export default async function ProjectsPage() {
         : "GitHub";
 
   const classes = CLASS_LEVELS.map((cls) => {
-    const items = school.filter((p) => p.class_level === cls);
+    const items = school.filter(
+      (p) => p.class_level === cls && !isPklProject(p)
+    );
     const subjectSet = new Set(items.map((p) => p.subject).filter(Boolean));
-    if (cls === PKL_DEFAULT_CLASS) {
-      subjectSet.add("PKL");
-    }
     return {
       cls,
       items,
@@ -165,7 +164,7 @@ export default async function ProjectsPage() {
       )}
 
       {repos.length > 0 && (
-        <section className="mt-16">
+        <section id="repositories" className="mt-16">
           <SectionRow
             title={repoTitle}
             note={`${repos.length} public repositories`}

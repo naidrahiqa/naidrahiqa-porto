@@ -95,7 +95,8 @@ export default async function SchoolClassPage({
     groups.push({ name: "Lainnya", items: unfiled });
   }
 
-  const subjectGroupList = groups.map((g) => ({
+  const regularGroups = groups.filter((g) => !isPklSubjectSlug(g.name));
+  const subjectGroupList = regularGroups.map((g) => ({
     name: g.name,
     itemCount: g.items.length,
   }));
@@ -118,7 +119,7 @@ export default async function SchoolClassPage({
           Kelas <span className="text-foreground/30">{cls.toUpperCase()}</span>
         </h1>
         <p className="mt-3 font-mono text-xs text-muted">
-          {groups.length} mapel · {items.length} showcase
+          {regularGroups.length} mapel · {items.length - pklItems.length} showcase
         </p>
       </header>
 

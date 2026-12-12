@@ -8,9 +8,9 @@ import { cn } from "@/lib/utils";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
 const links = [
-  { href: "/", label: "Home" },
   { href: "/about", label: "About" },
   { href: "/projects", label: "Projects" },
+  { href: "/projects/school/xii/pkl", label: "Journal" },
   { href: "/achievements", label: "Achievements" },
   { href: "/contact", label: "Contact" },
 ];
@@ -34,8 +34,13 @@ export default function Navbar() {
     return () => observer.disconnect();
   }, []);
 
-  const isActive = (href: string) =>
-    href === "/" ? pathname === "/" : pathname.startsWith(href);
+  const activeHref = links
+    .filter((link) =>
+      link.href === "/" ? pathname === "/" : pathname.startsWith(link.href)
+    )
+    .sort((a, b) => b.href.length - a.href.length)[0]?.href;
+
+  const isActive = (href: string) => href === activeHref;
 
   return (
     <>

@@ -8,12 +8,14 @@ import { cn, languageColor } from "@/lib/utils";
 import type { Project } from "@/lib/types";
 
 const ALL = "All";
+const PAGE_SIZE = 9;
 
 export function ProjectFilter({ projects }: { projects: Project[] }) {
   const [providerFilter, setProviderFilter] = useState<"all" | RepoProvider>(
     "all"
   );
   const [active, setActive] = useState(ALL);
+  const [showAll, setShowAll] = useState(false);
 
   const githubCount = projects.filter(
     (p) => repoProvider(p.link, p.repo_name) === "github"
@@ -44,6 +46,9 @@ export function ProjectFilter({ projects }: { projects: Project[] }) {
       ? providerScoped.length
       : providerScoped.filter((p) => p.language === lang).length;
 
+  const visible = showAll ? filtered : filtered.slice(0, PAGE_SIZE);
+  const remaining = filtered.length - visible.length;
+
   return (
     <div className="flex flex-col gap-5">
       {showProviderTabs && (
@@ -53,6 +58,7 @@ export function ProjectFilter({ projects }: { projects: Project[] }) {
             onClick={() => {
               setProviderFilter("all");
               setActive(ALL);
+              setShowAll(false);
             }}
             className={cn(
               "inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[11px] font-semibold transition-colors",
@@ -71,6 +77,7 @@ export function ProjectFilter({ projects }: { projects: Project[] }) {
             onClick={() => {
               setProviderFilter("github");
               setActive(ALL);
+              setShowAll(false);
             }}
             className={cn(
               "inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[11px] font-semibold transition-colors",
@@ -90,6 +97,7 @@ export function ProjectFilter({ projects }: { projects: Project[] }) {
             onClick={() => {
               setProviderFilter("gitlab");
               setActive(ALL);
+              setShowAll(false);
             }}
             className={cn(
               "inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[11px] font-semibold transition-colors",
@@ -114,7 +122,10 @@ export function ProjectFilter({ projects }: { projects: Project[] }) {
             <button
               key={lang}
               type="button"
-              onClick={() => setActive(lang)}
+              onClick={() => {
+                setActive(lang);
+                setShowAll(false);
+              }}
               aria-pressed={isActive}
               className={cn(
                 "inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-[11px] font-semibold tracking-wide transition-colors duration-150",
@@ -144,10 +155,42 @@ export function ProjectFilter({ projects }: { projects: Project[] }) {
       </div>
 
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {filtered.map((project) => (
+        {visible.map((project) => (
           <RepoCard key={project.id} project={project} />
         ))}
       </div>
+
+      {remaining > 0 && (
+        <div className="flex justify-center">
+          <button
+            type="button"
+            onClick={() => setShowAll(true)}
+            className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-5 py-2.5 text-xs font-semibold text-foreground transition-colors hover:border-foreground/30"
+          >
+            Show {remaining} more
+            <span className="font-mono text-[10px] text-muted">
+              {visible.length}/{filtered.length}
+            </span>
+          </button>
+        </div>
+      )}
+
+      {showAll && filtered.length > PAGE_SIZE && (
+        <div className="flex justify-center">
+          <button
+            type="button"
+            onClick={() => {
+              setShowAll(false);
+              document
+                .getElementById("repositories")
+                ?.scrollIntoView({ behavior: "smooth", block: "start" });
+            }}
+            className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted transition-colors hover:text-foreground"
+          >
+            Show less
+          </button>
+        </div>
+      )}
 
       {filtered.length === 0 && (
         <p className="rounded-2xl border border-border bg-surface p-8 text-center text-sm text-muted">

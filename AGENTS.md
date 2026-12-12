@@ -207,6 +207,10 @@ Run in order in Supabase SQL Editor. Never modify a migration after it's been ap
 | 015 | `language` column for projects |
 | 021 | `repo_*` metadata columns for GitHub sync (repo_stars, repo_forks, repo_topics, ...) |
 | 022 | GitHub enrichment: per-repo languages/license/release/commit columns + `github_profile` table |
+| 023 | Jurnal PKL Minggu 1 & 2: isi catatan + galeri foto dari Drive (link lh3 otomatis) |
+| 024 | Jurnal PKL: kartu Perkenalan (video Drive) + foto disisipkan per hari di dalam isi, layout `text-first` |
+| 025 | Jurnal PKL: foto isi pakai `=w1600` dan cover `=w800` (dari sebelumnya `=s0` ukuran asli) |
+| 026 | Bersihkan placeholder: cover Perkenalan, tagline profil, dan 3 featured project yang punya cover |
 
 ## Conventions
 
@@ -262,6 +266,16 @@ repo cards, gradient accent bars, `border-2` brutalist leftovers. Keep one
 accent, hairline borders, real data over filler.
 
 ## Changes Log
+
+### 2026-12-12
+- PKL journal completed: intro card, weekly entries, inline photos per day (`text-first`), image sizing via migrations 023-025
+- Placeholder cleanup (migration 026): intro cover replaced with a real photo, profile tagline filled in, featured projects switched to three school projects with covers
+- Homepage stats no longer double count: `Repositories` + `School projects` + `Certificates` instead of `Projects` (which already included repos)
+- `ProjectThumb` fallback redesigned: cover-less projects get a hairline grid panel with repo name and language chip instead of a giant letter
+- School pages list PKL once: the journal banner stays, duplicate `PKL` subject row removed; class counts exclude journal entries
+- PKL promoted: `Journal` link in navbar (longest-prefix active state), `Field notes` block on the homepage with the 3 latest entries
+- About page: real stat row (repos / school projects / certificates / journal notes), language mix from synced repo metadata, and link cards to work, journal, and certificates
+- `/projects` repos paginate 9 at a time with `Show N more` / `Show less`, cutting mobile page height from ~9,700px to ~4,300px
 
 ### 2026-11-21
 - GitHub sync enrichment: migration 022 adds `repo_languages`, `repo_license`, `repo_open_issues`, `repo_size_kb`, `repo_created_at`, `repo_default_branch`, `repo_release_*`, `repo_last_commit*`, `repo_synced_at`, plus the `github_profile` table

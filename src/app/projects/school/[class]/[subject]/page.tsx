@@ -115,7 +115,7 @@ export default async function SchoolSubjectPage({
                 Total Catatan
               </p>
               <p className="mt-1 font-display text-base font-bold text-foreground">
-                {items.length} {items.length === 1 ? "Minggu" : "Minggu"}
+                {items.length} Catatan
               </p>
             </div>
             <div>
