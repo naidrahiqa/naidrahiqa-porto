@@ -5,7 +5,12 @@ import type { ReactNode } from "react";
 import { ArrowRight, ArrowUpRight, ExternalLink } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { BrandIcon } from "@/components/BrandIcon";
-import { AchievementBadge, FeaturedProject, ProjectCard } from "@/components/cards";
+import {
+  AchievementBadge,
+  FeaturedProject,
+  ProjectCard,
+  RepoCard,
+} from "@/components/cards";
 import { MarkdownContent } from "@/components/MarkdownContent";
 import { PDFThumbnail } from "@/components/PDFThumbnail";
 import { ScrollReveal } from "@/components/ScrollReveal";
@@ -57,6 +62,7 @@ export default async function HomePage() {
   const [
     { data: featuredProjects },
     { data: publishedProjects },
+    { data: latestRepoData },
     { data: achievements },
     { data: allAchievements },
     { data: aboutSections },
@@ -69,7 +75,15 @@ export default async function HomePage() {
       .eq("featured", true)
       .order("sort_order", { ascending: true })
       .limit(6),
-    supabase.from("projects").select("id, category").eq("published", true),
+    supabase.from("projects").select("id, category, repo_name").eq("published", true),
+    supabase
+      .from("projects")
+      .select("*")
+      .eq("published", true)
+      .eq("category", "personal")
+      .not("repo_name", "is", null)
+      .order("repo_pushed_at", { ascending: false, nullsFirst: false })
+      .limit(8),
     supabase
       .from("achievements")
       .select("*")
@@ -92,10 +106,21 @@ export default async function HomePage() {
   ]);
 
   const totalRepos =
-    publishedProjects?.filter((p) => p.category === "personal").length ?? 0;
+    publishedProjects?.filter(
+      (p) => p.category === "personal" && Boolean(p.repo_name)
+    ).length ?? 0;
   const totalSchoolProjects =
     publishedProjects?.filter((p) => p.category === "school").length ?? 0;
   const totalAchievements = allAchievements?.length ?? 0;
+
+  const latestRepos = ((latestRepoData ?? []) as Project[])
+    .filter(
+      (p) => p.slug !== "naidrahiqa" && p.repo_name && p.description?.trim()
+    )
+    .filter(
+      (p, index, arr) => arr.findIndex((x) => x.title === p.title) === index
+    )
+    .slice(0, 3);
 
   const NEW_ABOUT_OVERRIDES: Record<string, string> = {
     who_am_i:
@@ -323,6 +348,37 @@ export default async function HomePage() {
           />
         )}
       </section>
+
+      {/* LATEST REPOSITORIES */}
+      {latestRepos.length > 0 && (
+        <section id="repositories" className="mt-20 sm:mt-24">
+          <SectionHeading
+            title="Latest repositories"
+            action={
+              <Link
+                href="/projects#repositories"
+                className="group inline-flex items-center gap-1.5 text-xs font-medium text-muted transition-colors hover:text-foreground"
+              >
+                All repositories
+                <ArrowRight
+                  size={13}
+                  className="transition-transform group-hover:translate-x-0.5"
+                />
+              </Link>
+            }
+          />
+          <p className="mt-5 max-w-xl text-sm leading-relaxed text-muted">
+            Recently updated open-source work, synced from GitHub and GitLab.
+          </p>
+          <div className="mt-6 grid gap-5 sm:mt-8 sm:grid-cols-2 lg:grid-cols-3">
+            {latestRepos.map((repo, i) => (
+              <ScrollReveal key={repo.id} delay={i * 70} className="h-full">
+                <RepoCard project={repo} />
+              </ScrollReveal>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* FIELD NOTES */}
       {pklPosts && pklPosts.length > 0 && (

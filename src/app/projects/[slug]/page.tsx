@@ -139,6 +139,13 @@ export default async function ProjectDetailPage({
   const isRepoProject = Boolean(resolvedProject.repo_name);
   const isLocalBuild =
     resolvedProject.category === "personal" && !resolvedProject.repo_name;
+  const externalLinkLabel = resolvedProject.link
+    ? linkActionLabel(resolvedProject.link)
+    : null;
+  const hasActionBar = Boolean(resolvedProject.link || repoHomepage);
+
+  const barButtonBase =
+    "inline-flex h-11 min-w-0 flex-1 items-center justify-center gap-2 rounded-full px-4 text-xs font-semibold transition-all duration-200 active:scale-[0.98]";
 
   return (
     <div
@@ -148,7 +155,7 @@ export default async function ProjectDetailPage({
           : isLocalBuild
             ? "max-w-3xl"
             : "max-w-2xl"
-      }`}
+      } ${hasActionBar ? "pb-24 md:pb-0" : ""}`}
     >
       {/* Back */}
       <Link
@@ -261,7 +268,7 @@ export default async function ProjectDetailPage({
               updated {formatRelativeTime(resolvedProject.repo_pushed_at)}
             </span>
           )}
-          {resolvedProject.link && (
+          {resolvedProject.link && externalLinkLabel && (
             <a
               href={resolvedProject.link}
               target="_blank"
@@ -269,7 +276,7 @@ export default async function ProjectDetailPage({
               className="inline-flex items-center gap-1.5 font-sans text-xs font-semibold text-accent hover:underline"
             >
               <ExternalLink size={13} />
-              {linkActionLabel(resolvedProject.link)}
+              {externalLinkLabel}
             </a>
           )}
           {repoHomepage && (
@@ -345,6 +352,44 @@ export default async function ProjectDetailPage({
             </Link>
           )}
         </nav>
+      )}
+
+      {/* Mobile action bar */}
+      {hasActionBar && (
+        <div
+          role="group"
+          aria-label="Project actions"
+          className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/90 px-5 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 backdrop-blur-md md:hidden"
+        >
+          <div className="mx-auto flex w-full max-w-3xl items-center gap-2">
+            {repoHomepage && (
+              <a
+                href={repoHomepage}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${barButtonBase} bg-foreground text-background hover:-translate-y-0.5 hover:opacity-90`}
+              >
+                <ExternalLink size={14} className="shrink-0" />
+                <span className="truncate">Live demo</span>
+              </a>
+            )}
+            {resolvedProject.link && externalLinkLabel && (
+              <a
+                href={resolvedProject.link}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`${barButtonBase} ${
+                  repoHomepage
+                    ? "border border-border bg-surface text-foreground hover:-translate-y-0.5 hover:border-foreground/30"
+                    : "bg-foreground text-background hover:-translate-y-0.5 hover:opacity-90"
+                }`}
+              >
+                <ExternalLink size={14} className="shrink-0" />
+                <span className="truncate">{externalLinkLabel}</span>
+              </a>
+            )}
+          </div>
+        </div>
       )}
     </div>
   );
