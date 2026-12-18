@@ -9,6 +9,14 @@ import { ProjectCard } from "@/components/cards";
 import { PklTimeline } from "@/components/PklTimeline";
 import type { Project } from "@/lib/types";
 
+const PKL_ATTENDANCE = {
+  presentDays: 16,
+  permittedDays: 0,
+  sickDays: 0,
+  absentDays: 0,
+  asOf: "18 Desember 2026",
+};
+
 export async function generateMetadata({
   params,
 }: PageProps<"/projects/school/[class]/[subject]">): Promise<Metadata> {
@@ -100,7 +108,7 @@ export default async function SchoolSubjectPage({
             pengalaman yang dipelajari selama menjalani Praktik Kerja Lapangan.
           </p>
 
-          <dl className="mt-8 grid grid-cols-2 gap-6 border-y border-border py-5 sm:grid-cols-3">
+          <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-6 border-y border-border py-5 sm:grid-cols-4">
             <div>
               <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
                 Total catatan
@@ -111,21 +119,35 @@ export default async function SchoolSubjectPage({
             </div>
             <div>
               <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+                Hari hadir
+              </dt>
+              <dd className="mt-1.5 font-display text-lg font-bold text-foreground">
+                {PKL_ATTENDANCE.presentDays} hari
+              </dd>
+            </div>
+            <div>
+              <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+                Izin / sakit / alpa
+              </dt>
+              <dd className="mt-1.5 font-display text-lg font-bold text-foreground">
+                {PKL_ATTENDANCE.permittedDays +
+                  PKL_ATTENDANCE.sickDays +
+                  PKL_ATTENDANCE.absentDays}{" "}
+                hari
+              </dd>
+            </div>
+            <div>
+              <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
                 Update terakhir
               </dt>
               <dd className="mt-1.5 text-sm font-medium text-foreground">
                 {latestUpdate ? formatDate(latestUpdate) : "Belum ada postingan"}
               </dd>
             </div>
-            <div className="col-span-2 sm:col-span-1">
-              <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
-                Format
-              </dt>
-              <dd className="mt-1.5 text-sm font-medium text-foreground">
-                Log mingguan &amp; dokumentasi
-              </dd>
-            </div>
           </dl>
+          <p className="mt-2.5 font-mono text-[10px] text-muted">
+            Kehadiran dari daftar hadir PKL per {PKL_ATTENDANCE.asOf}.
+          </p>
         </header>
 
         <PklTimeline items={items} />

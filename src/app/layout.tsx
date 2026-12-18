@@ -17,6 +17,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://naidrahiqa.vercel.app"
+  ),
   title: {
     default: "Naidrahiqa",
     template: "%s - Naidrahiqa",
@@ -39,12 +42,21 @@ export const metadata: Metadata = {
     type: "website",
     siteName: "Naidrahiqa",
     locale: "en_US",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Faqih Ardian Syah - Naidrahiqa",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "Naidrahiqa - Faqih Ardian Syah",
     description:
       "Networking student, kernel developer, IoT builder, and cybersecurity enthusiast.",
+    images: ["/og-image.png"],
   },
   robots: {
     index: true,

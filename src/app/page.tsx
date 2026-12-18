@@ -31,6 +31,14 @@ export const metadata: Metadata = {
       "Networking student, kernel developer, IoT builder, and cybersecurity enthusiast.",
     type: "website",
     siteName: "Naidrahiqa",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Faqih Ardian Syah - Naidrahiqa",
+      },
+    ],
   },
 };
 

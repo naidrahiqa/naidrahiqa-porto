@@ -50,9 +50,17 @@ function getViewUrl(certificateUrl: string, directUrl: string): string {
 
 export function AchievementFilter({ items }: { items: Achievement[] }) {
   const [active, setActive] = useState<FilterKey>("all");
+  const [year, setYear] = useState<string>("all");
 
-  const filtered =
-    active === "all" ? items : items.filter((a) => a.category === active);
+  const years = Array.from(
+    new Set(items.map((item) => item.year).filter(Boolean))
+  ).sort((a, b) => b.localeCompare(a));
+
+  const filtered = items.filter(
+    (a) =>
+      (active === "all" || a.category === active) &&
+      (year === "all" || a.year === year)
+  );
 
   function renderThumbnail(a: Achievement) {
     if (!a.certificate_url) return null;
@@ -111,7 +119,7 @@ export function AchievementFilter({ items }: { items: Achievement[] }) {
 
   return (
     <div className="flex flex-col gap-6">
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap items-center gap-2">
         {filters.map((f) => (
           <button
             key={f.key}
@@ -128,6 +136,41 @@ export function AchievementFilter({ items }: { items: Achievement[] }) {
             {f.label}
           </button>
         ))}
+
+        {years.length > 1 && (
+          <>
+            <span className="mx-1 hidden h-4 w-px bg-border sm:block" />
+            <button
+              type="button"
+              onClick={() => setYear("all")}
+              aria-pressed={year === "all"}
+              className={cn(
+                "rounded-full border px-4 py-1.5 text-xs font-medium transition-colors duration-150",
+                year === "all"
+                  ? "border-foreground bg-foreground text-background"
+                  : "border-border bg-surface text-muted hover:border-foreground/30 hover:text-foreground"
+              )}
+            >
+              All years
+            </button>
+            {years.map((y) => (
+              <button
+                key={y}
+                type="button"
+                onClick={() => setYear(y)}
+                aria-pressed={year === y}
+                className={cn(
+                  "rounded-full border px-4 py-1.5 font-mono text-xs font-medium transition-colors duration-150",
+                  year === y
+                    ? "border-foreground bg-foreground text-background"
+                    : "border-border bg-surface text-muted hover:border-foreground/30 hover:text-foreground"
+                )}
+              >
+                {y}
+              </button>
+            ))}
+          </>
+        )}
       </div>
 
       {filtered.length > 0 ? (
@@ -178,7 +221,7 @@ export function AchievementFilter({ items }: { items: Achievement[] }) {
         </div>
       ) : (
         <p className="rounded-2xl border border-dashed border-border bg-surface/50 p-8 text-center text-sm text-muted">
-          Nothing in this category yet.
+          Nothing matches these filters yet.
         </p>
       )}
     </div>

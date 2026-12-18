@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowRight, MapPin } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { languageColor, resolveImageUrl } from "@/lib/utils";
-import { isPklProject } from "@/lib/pkl";
+import { isPklProject, parsePklMeta } from "@/lib/pkl";
 import { MarkdownContent } from "@/components/MarkdownContent";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import type { Project } from "@/lib/types";
@@ -47,10 +47,7 @@ export default async function AboutPage() {
 
   const stats = [
     { value: repos.length, label: "Repositories" },
-    {
-      value: schoolProjects.length - journalEntries.length,
-      label: "School projects",
-    },
+    { value: schoolProjects.length, label: "School projects" },
     { value: achievements?.length ?? 0, label: "Certificates" },
     { value: journalEntries.length, label: "Journal notes" },
   ];
@@ -112,6 +109,19 @@ export default async function AboutPage() {
 
   const [leadSection, ...restSections] = sections;
 
+  const focusSection = sections.find((s) => s.key === "current_focus");
+  const focusRaw = focusSection
+    ? focusSection.content
+        .replace(/^Right now,\s*I(?:'|’)?m\s+/i, "")
+        .replace(/\.$/, "")
+    : "Custom kernels, networks, and security tools";
+  const focusSummary = focusRaw.charAt(0).toUpperCase() + focusRaw.slice(1);
+
+  const latestJournal = [...journalEntries].sort(
+    (a, b) => (b.sort_order ?? 0) - (a.sort_order ?? 0)
+  )[0];
+  const latestJournalMeta = latestJournal ? parsePklMeta(latestJournal) : null;
+
   return (
     <div className="flex flex-col gap-14 pt-12 sm:gap-16 sm:pt-16">
       <header>
@@ -163,6 +173,66 @@ export default async function AboutPage() {
           ))}
         </dl>
       </header>
+
+      <section
+        aria-label="Currently"
+        className="rounded-2xl border border-border bg-surface p-5 sm:p-6"
+      >
+        <div className="flex items-center gap-2.5">
+          <span className="h-1.5 w-1.5 rounded-full bg-accent" />
+          <h2 className="font-display text-sm font-bold tracking-tight text-foreground">
+            Currently
+          </h2>
+        </div>
+        <dl className="mt-4 grid gap-5 sm:grid-cols-3">
+          <div>
+            <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+              Focus
+            </dt>
+            <dd className="mt-1.5 text-sm leading-relaxed text-foreground">
+              {focusSummary}
+            </dd>
+          </div>
+          <div>
+            <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+              Fieldwork
+            </dt>
+            <dd className="mt-1.5 text-sm leading-relaxed">
+              <Link
+                href="/projects/school/xii/pkl"
+                className="font-medium text-foreground transition-colors hover:text-accent"
+              >
+                PKL journal
+                {latestJournalMeta ? ` · ${latestJournalMeta.weekLabel}` : ""}
+              </Link>
+              <p className="mt-0.5 text-xs text-muted">
+                PT Aqrapana Daya Mandiri
+              </p>
+            </dd>
+          </div>
+          <div>
+            <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+              Open source
+            </dt>
+            <dd className="mt-1.5 text-sm leading-relaxed">
+              <Link
+                href="/projects#repositories"
+                className="font-medium text-foreground transition-colors hover:text-accent"
+              >
+                {repos.length} public repositories
+              </Link>
+              <p className="mt-0.5 text-xs text-muted">
+                {stack.length > 0
+                  ? `Mostly ${stack
+                      .slice(0, 2)
+                      .map(([name]) => name)
+                      .join(" & ")}`
+                  : "Synced from GitHub & GitLab"}
+              </p>
+            </dd>
+          </div>
+        </dl>
+      </section>
 
       <div className="flex flex-col gap-10">
         {leadSection && (
