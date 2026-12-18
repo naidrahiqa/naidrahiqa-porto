@@ -46,3 +46,8 @@ design/examples/
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Local AI agent skills (machine-specific, do not commit)
+/.agents/skills
+/.claude/skills
+/.opencode/skills
