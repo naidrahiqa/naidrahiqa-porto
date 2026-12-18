@@ -109,6 +109,12 @@ describe("resolveImageUrl", () => {
       "/storage/v1/object/public/media/covers/shot.png"
     );
   });
+
+  it("passes local public paths through", () => {
+    expect(resolveImageUrl("/projects/coloros-16-selene.jpg")).toBe(
+      "/projects/coloros-16-selene.jpg"
+    );
+  });
 });
 
 describe("detectVideoType", () => {

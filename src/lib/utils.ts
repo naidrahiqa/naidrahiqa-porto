@@ -210,6 +210,9 @@ export function storagePublicUrl(path: string): string {
 
 export function resolveImageUrl(url: string | null | undefined): string {
   if (!url) return "";
+  if (url.startsWith("/") || url.startsWith("data:") || url.startsWith("blob:")) {
+    return url;
+  }
   if (url.startsWith("http")) {
     // Unwrap Next.js image proxy (e.g. kpopping.com/_next/image?url=<real>)
     if (url.includes("/_next/image")) {
