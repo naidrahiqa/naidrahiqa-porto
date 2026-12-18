@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft, BookOpen, Layers, Award } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { CLASS_LEVELS } from "@/lib/utils";
 import { ClassCard } from "@/components/cards";
@@ -36,70 +36,41 @@ export default async function SchoolProjectsHubPage() {
     };
   });
 
-  const totalSubjects = new Set(projects.map((p) => p.subject).filter(Boolean)).size;
+  const totalSubjects = new Set(
+    projects.map((p) => p.subject).filter(Boolean)
+  ).size;
 
   return (
     <div className="flex flex-col gap-12 pt-12 sm:pt-16">
-      {/* NAVIGATION & BREADCRUMB */}
       <Link
         href="/projects"
-        className="inline-flex w-fit items-center gap-2 text-sm text-muted transition-colors hover:text-accent"
+        className="inline-flex w-fit items-center gap-2 text-sm text-muted transition-colors hover:text-foreground"
       >
         <ArrowLeft size={14} />
-        Kembali ke Semua Proyek
+        Semua proyek
       </Link>
 
-      {/* HEADER SECTION */}
-      <header className="flex flex-col gap-4 max-w-3xl">
-        <div className="inline-flex w-fit items-center gap-2 rounded-full border border-border bg-surface px-3 py-1">
-          <BookOpen size={12} className="text-accent" />
-          <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
-            School archive
-          </span>
-        </div>
-
-        <h1 className="font-display text-3xl font-extrabold uppercase tracking-tight text-foreground sm:text-5xl">
-          Tugas &amp; Praktikum{" "}
-          <span className="text-foreground/30">Sekolah</span>
+      <header className="max-w-2xl">
+        <h1 className="font-display text-4xl font-extrabold tracking-[-0.035em] text-foreground sm:text-5xl">
+          Tugas &amp; praktikum{" "}
+          <span className="text-accent">sekolah</span>
         </h1>
-
-        <p className="text-sm leading-relaxed text-muted sm:text-base">
-          Dokumentasi praktikum kejuruan Teknik Komputer dan Jaringan (TKJ), modul administrasi sistem, keamanan jaringan, tugas kelompok, serta jobsheet pembelajaran di SMK Negeri 3 Jepara.
+        <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-muted">
+          Dokumentasi praktikum kejuruan Teknik Komputer dan Jaringan (TKJ),
+          modul administrasi sistem, keamanan jaringan, tugas kelompok, serta
+          jobsheet pembelajaran di SMK Negeri 3 Jepara.
         </p>
-
-        {/* STATS STRIP */}
-        <div className="mt-2 flex flex-wrap items-center gap-2">
-          <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1.5">
-            <Layers size={12} className="text-accent" />
-            <span className="text-xs text-muted">
-              <span className="font-semibold text-foreground">{projects.length}</span> total showcase
-            </span>
-          </div>
-          <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1.5">
-            <Award size={12} className="text-accent" />
-            <span className="text-xs text-muted">
-              <span className="font-semibold text-foreground">{totalSubjects}</span> mata pelajaran
-            </span>
-          </div>
-          <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1.5">
-            <span className="font-mono text-[10px] text-accent">3</span>
-            <span className="text-xs text-muted">tingkat kelas</span>
-          </div>
-        </div>
+        <p className="mt-4 font-mono text-[11px] text-muted">
+          {projects.length} showcase · {totalSubjects} mata pelajaran ·{" "}
+          {classSummaries.filter((c) => c.itemCount > 0).length} tingkat kelas
+        </p>
       </header>
 
-      {/* CLASS QUICK DIRECTORY */}
       <section className="flex flex-col gap-4">
-        <div className="flex items-center justify-between">
-          <h2 className="font-display text-lg font-bold uppercase tracking-tight text-foreground">
-            Direktori Per Kelas
-          </h2>
-          <span className="font-mono text-xs text-muted">
-            Klik kelas untuk melihat daftar per mapel
-          </span>
-        </div>
-
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <h2 className="font-display text-2xl font-extrabold tracking-tight text-foreground">
+          Direktori per kelas
+        </h2>
+        <div className="flex flex-col divide-y divide-border overflow-hidden rounded-2xl border border-border bg-surface">
           {classSummaries.map((c) => (
             <ClassCard
               key={c.cls}
@@ -111,14 +82,13 @@ export default async function SchoolProjectsHubPage() {
         </div>
       </section>
 
-      {/* INTERACTIVE SHOWCASE EXPLORER */}
       <section className="flex flex-col gap-6">
         <div>
-          <h2 className="font-display text-lg font-bold uppercase tracking-tight text-foreground">
-            Semua Showcase Tugas Sekolah
+          <h2 className="font-display text-2xl font-extrabold tracking-tight text-foreground">
+            Semua showcase tugas
           </h2>
-          <p className="text-xs text-muted mt-1">
-            Gunakan filter kelas, kategori mata pelajaran, atau pencarian langsung untuk menemukan materi tugas.
+          <p className="mt-2 text-sm text-muted">
+            Filter berdasarkan kelas, mata pelajaran, atau cari langsung.
           </p>
         </div>
 

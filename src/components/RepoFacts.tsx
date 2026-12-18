@@ -48,9 +48,9 @@ export function RepoFacts({ project }: { project: Project }) {
   ].filter((fact) => fact.value !== "-");
 
   return (
-    <section className="flex flex-col gap-4 rounded-2xl border border-border bg-surface p-5">
+    <section className="flex flex-col gap-5 rounded-2xl border border-border bg-surface p-5 sm:p-6">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="font-display text-sm font-bold uppercase tracking-tight text-foreground">
+        <h2 className="font-display text-base font-bold tracking-tight text-foreground">
           Repository
         </h2>
         {homepage && (
@@ -58,7 +58,7 @@ export function RepoFacts({ project }: { project: Project }) {
             href={homepage}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-accent transition-colors hover:underline"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent hover:underline"
           >
             Live demo
             <ExternalLink size={11} />
@@ -74,36 +74,36 @@ export function RepoFacts({ project }: { project: Project }) {
       />
 
       {facts.length > 0 && (
-        <div className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-4">
+        <dl className="grid grid-cols-2 gap-x-6 gap-y-4 border-y border-border py-4 sm:grid-cols-4">
           {facts.map((fact) => {
             const Icon = fact.icon;
             return (
-              <div key={fact.label} className="bg-background px-3 py-2.5">
-                <div className="flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.14em] text-muted">
+              <div key={fact.label} className="min-w-0">
+                <dt className="flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
                   <Icon size={11} />
                   {fact.label}
-                </div>
-                <p className="mt-1 truncate font-mono text-[11px] text-foreground/80">
+                </dt>
+                <dd className="mt-1 truncate font-mono text-xs text-foreground">
                   {fact.value}
-                </p>
+                </dd>
               </div>
             );
           })}
-        </div>
+        </dl>
       )}
 
       {project.repo_release_tag && (
-        <div className="flex flex-wrap items-center gap-2 rounded-lg border border-border bg-background px-3 py-2">
+        <div className="flex flex-wrap items-center gap-2">
           <Tag size={13} className="shrink-0 text-accent" />
-          <span className="text-[11px] font-semibold text-foreground">
+          <span className="text-xs font-semibold text-foreground">
             Latest release
           </span>
-          <span className="font-mono text-[11px] text-muted">
+          <span className="font-mono text-xs text-muted">
             {project.repo_release_tag}
           </span>
           {project.repo_release_at && (
-            <span className="font-mono text-[10px] text-muted">
-              / {formatDate(project.repo_release_at)}
+            <span className="font-mono text-[11px] text-muted">
+              · {formatDate(project.repo_release_at)}
             </span>
           )}
           {project.repo_release_url && (
@@ -111,7 +111,7 @@ export function RepoFacts({ project }: { project: Project }) {
               href={project.repo_release_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="ml-auto inline-flex items-center gap-1 text-[10px] font-semibold text-accent hover:underline"
+              className="ml-auto inline-flex items-center gap-1 text-[11px] font-semibold text-accent hover:underline"
             >
               Open
               <ExternalLink size={10} />
@@ -121,14 +121,14 @@ export function RepoFacts({ project }: { project: Project }) {
       )}
 
       {project.repo_last_commit && (
-        <div className="flex items-start gap-2 px-1">
+        <div className="flex items-start gap-2">
           <GitCommit size={13} className="mt-0.5 shrink-0 text-muted" />
           <div className="min-w-0">
-            <p className="truncate font-mono text-[11px] text-foreground/80">
+            <p className="truncate font-mono text-xs text-foreground">
               {project.repo_last_commit}
             </p>
             {project.repo_last_commit_at && (
-              <p className="mt-0.5 font-mono text-[10px] text-muted">
+              <p className="mt-0.5 font-mono text-[11px] text-muted">
                 last commit {formatRelativeTime(project.repo_last_commit_at)}
               </p>
             )}

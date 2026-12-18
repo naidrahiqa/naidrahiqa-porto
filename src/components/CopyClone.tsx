@@ -25,7 +25,7 @@ export function CopyClone({ url }: { url: string }) {
   }
 
   return (
-    <div className="flex items-center gap-2 rounded-lg border border-border bg-background px-3 py-2">
+    <div className="flex items-center gap-2 rounded-xl border border-border bg-background px-3 py-2">
       <Terminal size={13} className="shrink-0 text-muted" />
       <code className="min-w-0 flex-1 truncate font-mono text-[11px] text-muted">
         git clone {url}
@@ -38,7 +38,7 @@ export function CopyClone({ url }: { url: string }) {
         className="shrink-0 rounded p-1 text-muted transition-colors hover:text-foreground active:scale-95"
       >
         {copied ? (
-          <Check size={13} className="text-accent-2" />
+          <Check size={13} className="text-accent" />
         ) : (
           <Copy size={13} />
         )}

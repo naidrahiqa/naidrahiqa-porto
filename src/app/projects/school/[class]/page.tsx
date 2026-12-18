@@ -47,11 +47,9 @@ export default async function SchoolClassPage({
           Semua Proyek
         </Link>
         <header className="max-w-2xl">
-          <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-accent">
-            Kelas {cls.toUpperCase()}
-          </p>
-          <h1 className="mt-2 font-display text-3xl font-bold uppercase tracking-tight sm:text-4xl">
-            Proyek Sekolah Kelas {cls.toUpperCase()}
+          <h1 className="font-display text-3xl font-extrabold tracking-[-0.03em] sm:text-5xl">
+            Proyek Sekolah Kelas{" "}
+            <span className="text-accent">{cls.toUpperCase()}</span>
           </h1>
         </header>
         <div className="rounded-2xl border border-dashed border-border bg-surface/50 p-12 text-center">
@@ -112,13 +110,10 @@ export default async function SchoolClassPage({
       </Link>
 
       <header className="max-w-2xl">
-        <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-accent">
-          School
-        </p>
-        <h1 className="mt-2 font-display text-3xl font-bold uppercase tracking-tight sm:text-4xl">
-          Kelas <span className="text-foreground/30">{cls.toUpperCase()}</span>
+        <h1 className="font-display text-3xl font-extrabold tracking-[-0.03em] sm:text-5xl">
+          Kelas <span className="text-accent">{cls.toUpperCase()}</span>
         </h1>
-        <p className="mt-3 font-mono text-xs text-muted">
+        <p className="mt-4 font-mono text-[11px] text-muted">
           {regularGroups.length} mapel · {items.length - pklItems.length} showcase
         </p>
       </header>
@@ -126,33 +121,27 @@ export default async function SchoolClassPage({
       {showPklBanner && (
         <Link
           href={`/projects/school/${cls}/pkl`}
-          className="group flex flex-col justify-between gap-4 rounded-2xl border border-border bg-surface p-6 transition-colors duration-200 hover:border-foreground/25 sm:flex-row sm:items-center"
+          className="group flex flex-col justify-between gap-5 rounded-2xl border border-border bg-surface p-6 transition-colors duration-200 hover:border-foreground/25 sm:flex-row sm:items-center"
         >
           <div className="flex items-start gap-4">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-accent/30 bg-accent-fill text-accent">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent-fill text-accent">
               <BookOpen size={18} />
             </span>
             <div>
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-accent">
-                  Jurnal Mingguan
-                </span>
-                <span className="h-px w-3 bg-border" />
-                <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
-                  {pklItems.length} catatan
-                </span>
-              </div>
-              <h2 className="mt-1 font-display text-lg font-extrabold uppercase tracking-tight text-foreground transition-colors group-hover:text-accent">
+              <p className="text-xs text-muted">
+                Jurnal mingguan · {pklItems.length} catatan
+              </p>
+              <h2 className="mt-1 font-display text-lg font-bold tracking-tight text-foreground transition-colors group-hover:text-accent">
                 Kegiatan PKL (Praktik Kerja Lapangan)
               </h2>
-              <p className="mt-1 text-xs leading-relaxed text-muted">
+              <p className="mt-1 max-w-xl text-[13px] leading-relaxed text-muted">
                 Timeline blog kegiatan mingguan, dokumentasi pekerjaan, dan
                 pembelajaran lapangan.
               </p>
             </div>
           </div>
-          <span className="inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold text-foreground">
-            Buka Jurnal PKL
+          <span className="inline-flex shrink-0 items-center gap-1.5 pl-15 text-xs font-semibold text-foreground sm:pl-0">
+            Buka jurnal
             <ArrowRight
               size={14}
               className="transition-transform duration-200 group-hover:translate-x-1"

@@ -1,11 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { Send } from "lucide-react";
+import { Check, Send } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const FIELD_CLASS =
-  "w-full rounded-xl border border-border bg-surface px-4 py-3 text-sm text-foreground placeholder:text-muted/50 transition-colors focus:border-foreground/40 focus:outline-none";
+  "w-full rounded-xl border border-border bg-surface px-4 py-3 text-sm text-foreground placeholder:text-muted transition-colors focus:border-accent/60 focus:outline-none focus:ring-2 focus:ring-accent/15";
+
+const LABEL_CLASS = "mb-1.5 block text-[13px] font-medium text-foreground";
 
 export function ContactForm() {
   const [sending, setSending] = useState(false);
@@ -54,8 +56,8 @@ export function ContactForm() {
   if (sent) {
     return (
       <div className="flex flex-col items-center justify-center gap-4 rounded-2xl border border-border bg-surface p-10 text-center">
-        <div className="flex h-14 w-14 items-center justify-center rounded-full bg-accent-fill text-accent">
-          <Send size={22} />
+        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-accent-fill text-accent">
+          <Check size={20} />
         </div>
         <div>
           <p className="font-display text-lg font-bold text-foreground">
@@ -68,7 +70,7 @@ export function ContactForm() {
         <button
           type="button"
           onClick={() => setSent(false)}
-          className="mt-2 font-mono text-[10px] uppercase tracking-[0.16em] text-accent hover:underline"
+          className="mt-1 text-xs font-semibold text-accent hover:underline"
         >
           Send another
         </button>
@@ -77,12 +79,9 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+    <form onSubmit={handleSubmit} className="flex flex-col gap-5">
       <div>
-        <label
-          htmlFor="name"
-          className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.16em] text-muted"
-        >
+        <label htmlFor="name" className={LABEL_CLASS}>
           Name
         </label>
         <input
@@ -97,10 +96,7 @@ export function ContactForm() {
       </div>
 
       <div>
-        <label
-          htmlFor="email"
-          className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.16em] text-muted"
-        >
+        <label htmlFor="email" className={LABEL_CLASS}>
           Email
         </label>
         <input
@@ -115,10 +111,7 @@ export function ContactForm() {
       </div>
 
       <div>
-        <label
-          htmlFor="message"
-          className="mb-1.5 block font-mono text-[10px] uppercase tracking-[0.16em] text-muted"
-        >
+        <label htmlFor="message" className={LABEL_CLASS}>
           Message
         </label>
         <textarea
@@ -132,15 +125,19 @@ export function ContactForm() {
         />
       </div>
 
-      {error && <p className="text-sm text-danger">{error}</p>}
+      {error && (
+        <p role="alert" className="text-sm text-danger">
+          {error}
+        </p>
+      )}
 
       <button
         type="submit"
         disabled={sending}
         className={cn(
-          "inline-flex items-center justify-center gap-2 rounded-full bg-foreground px-6 py-3",
-          "text-sm font-semibold tracking-wide text-background",
-          "transition-opacity duration-200 hover:opacity-90 active:scale-[0.99]",
+          "inline-flex w-fit items-center justify-center gap-2 rounded-full bg-foreground px-6 py-3",
+          "text-sm font-semibold text-background",
+          "transition-all duration-200 hover:opacity-90 active:scale-[0.98]",
           "disabled:pointer-events-none disabled:opacity-50"
         )}
       >

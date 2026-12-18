@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, MapPin } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { languageColor, resolveImageUrl } from "@/lib/utils";
 import { isPklProject } from "@/lib/pkl";
@@ -60,11 +60,12 @@ export default async function AboutPage() {
     const declared = Object.entries(repo.repo_languages ?? {})
       .filter(([, bytes]) => Number.isFinite(bytes) && bytes > 0)
       .map(([language]) => language);
-    const languages = declared.length > 0
-      ? declared
-      : repo.language
-        ? [repo.language]
-        : [];
+    const languages =
+      declared.length > 0
+        ? declared
+        : repo.language
+          ? [repo.language]
+          : [];
     for (const language of languages) {
       languageRepoCounts[language] = (languageRepoCounts[language] ?? 0) + 1;
     }
@@ -72,167 +73,155 @@ export default async function AboutPage() {
   const stack = Object.entries(languageRepoCounts)
     .sort((a, b) => b[1] - a[1])
     .slice(0, 6);
-  const stackMax = stack[0]?.[1] ?? 1;
 
-  const sections = rawSections && rawSections.length > 0
-    ? rawSections.map((s) => {
-        if (
-          NEW_ABOUT_OVERRIDES[s.key] &&
-          (s.content.includes("often just") ||
-            s.content === "- Developing custom kernel for Redmi 10 2022 (selene)" ||
-            s.content.includes("learning from experienced developers") ||
-            s.content.includes("Learning from experienced developers"))
-        ) {
-          return { ...s, content: NEW_ABOUT_OVERRIDES[s.key] };
-        }
-        return s;
-      })
-    : [
-        {
-          id: "who_am_i",
-          key: "who_am_i",
-          heading: "Who I Am",
-          content: NEW_ABOUT_OVERRIDES.who_am_i,
-        },
-        {
-          id: "current_focus",
-          key: "current_focus",
-          heading: "Current Focus",
-          content: NEW_ABOUT_OVERRIDES.current_focus,
-        },
-        {
-          id: "whats_next",
-          key: "whats_next",
-          heading: "What's Next?",
-          content: NEW_ABOUT_OVERRIDES.whats_next,
-        },
-      ];
+  const sections =
+    rawSections && rawSections.length > 0
+      ? rawSections.map((s) => {
+          if (
+            NEW_ABOUT_OVERRIDES[s.key] &&
+            (s.content.includes("often just") ||
+              s.content ===
+                "- Developing custom kernel for Redmi 10 2022 (selene)" ||
+              s.content.includes("learning from experienced developers") ||
+              s.content.includes("Learning from experienced developers"))
+          ) {
+            return { ...s, content: NEW_ABOUT_OVERRIDES[s.key] };
+          }
+          return s;
+        })
+      : [
+          {
+            id: "who_am_i",
+            key: "who_am_i",
+            heading: "Who I Am",
+            content: NEW_ABOUT_OVERRIDES.who_am_i,
+          },
+          {
+            id: "current_focus",
+            key: "current_focus",
+            heading: "Current Focus",
+            content: NEW_ABOUT_OVERRIDES.current_focus,
+          },
+          {
+            id: "whats_next",
+            key: "whats_next",
+            heading: "What's Next?",
+            content: NEW_ABOUT_OVERRIDES.whats_next,
+          },
+        ];
+
+  const [leadSection, ...restSections] = sections;
 
   return (
     <div className="flex flex-col gap-14 pt-12 sm:gap-16 sm:pt-16">
       <header>
-        <div className="flex items-center gap-2.5">
-          <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-accent">
-            About
-          </span>
-          <span className="h-px w-8 bg-border" />
-          <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
-            Identity
-          </span>
-        </div>
-        <h1 className="mt-5 max-w-[18ch] font-display text-4xl font-extrabold uppercase leading-[0.9] tracking-[-0.035em] text-foreground sm:text-6xl">
-          Who is <span className="text-foreground/30">Naidra</span>?
+        <h1 className="max-w-[18ch] font-display text-4xl font-extrabold leading-[0.95] tracking-[-0.035em] text-foreground sm:text-6xl">
+          Who is <span className="text-accent">Naidra</span>?
         </h1>
 
         {profile && (
-          <div className="mt-8 flex flex-col items-start gap-5 rounded-2xl border border-border bg-surface p-6 sm:flex-row sm:items-center">
+          <div className="mt-8 flex flex-col items-start gap-5 rounded-2xl border border-border bg-surface p-5 sm:flex-row sm:items-center sm:p-6">
             {profile.profile_image ? (
               <Image
                 src={resolveImageUrl(profile.profile_image)}
                 alt={profile.name}
-                width={100}
-                height={100}
+                width={104}
+                height={104}
                 priority
-                className="h-24 w-24 shrink-0 rounded-2xl border border-border object-cover"
+                className="h-24 w-24 shrink-0 rounded-xl border border-border object-cover sm:h-26 sm:w-26"
               />
             ) : (
-              <div className="flex h-24 w-24 shrink-0 items-center justify-center rounded-2xl border border-border bg-surface-2 font-display text-3xl font-extrabold text-foreground">
+              <div className="flex h-24 w-24 shrink-0 items-center justify-center rounded-xl border border-border bg-surface-2 font-display text-3xl font-extrabold text-foreground">
                 {profile.nickname?.charAt(0) ?? "N"}
               </div>
             )}
             <div className="min-w-0">
-              <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
-                Profile / {profile.nickname ?? "NAIDRA"}
-              </p>
-              <h2 className="mt-1 font-display text-2xl font-bold tracking-tight text-foreground">
+              <h2 className="font-display text-xl font-bold tracking-tight text-foreground sm:text-2xl">
                 {profile.name}
               </h2>
               <p className="mt-1 text-sm leading-relaxed text-muted">
                 {profile.tagline}
               </p>
+              <p className="mt-2.5 inline-flex items-center gap-1.5 text-xs text-muted">
+                <MapPin size={12} />
+                Jepara, Indonesia
+              </p>
             </div>
           </div>
         )}
 
-        <ul className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-4">
+        <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-6 border-y border-border py-6 sm:grid-cols-4">
           {stats.map((stat) => (
-            <li key={stat.label} className="bg-background px-4 py-4">
-              <p className="font-display text-2xl font-extrabold tracking-tight text-foreground">
+            <div key={stat.label}>
+              <dd className="tnum font-display text-3xl font-extrabold tracking-tight text-foreground">
                 {stat.value}
-              </p>
-              <p className="mt-1 font-mono text-[9px] uppercase tracking-[0.16em] text-muted">
+              </dd>
+              <dt className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
                 {stat.label}
-              </p>
-            </li>
+              </dt>
+            </div>
           ))}
-        </ul>
+        </dl>
       </header>
 
-      <div className="grid gap-10 lg:grid-cols-[200px_1fr] lg:gap-16">
-        <div className="hidden lg:block">
-          <p className="max-w-[16ch] font-display text-lg font-semibold leading-snug tracking-tight text-foreground/70">
-            Building systems, breaking them, documenting the process.
-          </p>
-        </div>
-
-        <div className="flex flex-col">
-          {sections?.map((section, idx) => (
-            <ScrollReveal key={section.id} delay={idx * 60}>
-              <article className="border-t border-border py-7 first:border-t-0 first:pt-0">
-                <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
-                  {section.heading}
-                </p>
-                <div className="mt-3">
-                  <MarkdownContent content={section.content} />
-                </div>
-              </article>
-            </ScrollReveal>
-          ))}
-        </div>
+      <div className="flex flex-col gap-10">
+        {leadSection && (
+          <div className="max-w-3xl">
+            <MarkdownContent content={leadSection.content} />
+          </div>
+        )}
+        {restSections.length > 0 && (
+          <div className="grid gap-8 sm:grid-cols-2">
+            {restSections.map((section, idx) => (
+              <ScrollReveal key={section.id} delay={idx * 60}>
+                <article className="border-t border-border pt-5">
+                  <h2 className="text-sm font-semibold text-foreground">
+                    {section.heading}
+                  </h2>
+                  <div className="mt-2">
+                    <MarkdownContent content={section.content} />
+                  </div>
+                </article>
+              </ScrollReveal>
+            ))}
+          </div>
+        )}
       </div>
 
       {stack.length > 0 && (
-        <section className="grid gap-8 border-t border-border pt-10 lg:grid-cols-[200px_1fr] lg:gap-16">
+        <section className="grid gap-8 border-t border-border pt-10 lg:grid-cols-[220px_1fr] lg:gap-16">
           <div>
-            <h2 className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
+            <h2 className="font-display text-xl font-bold tracking-tight text-foreground">
               Language mix
             </h2>
-            <p className="mt-3 max-w-[22ch] text-[13px] leading-relaxed text-muted">
+            <p className="mt-2 max-w-[24ch] text-[13px] leading-relaxed text-muted">
               Counted from synced metadata across {repos.length} public
               repositories, not a self-reported list.
             </p>
           </div>
-          <div className="flex flex-col gap-4">
+          <div className="flex flex-col">
             {stack.map(([name, count]) => (
-              <div key={name}>
-                <div className="flex items-baseline justify-between gap-4">
-                  <span className="inline-flex items-center gap-2 text-[13px] font-medium text-foreground">
-                    <span
-                      className="h-2 w-2 rounded-full"
-                      style={{ backgroundColor: languageColor(name) }}
-                    />
-                    {name}
-                  </span>
-                  <span className="font-mono text-[10px] tracking-wider text-muted">
-                    {count} {count === 1 ? "repo" : "repos"}
-                  </span>
-                </div>
-                <div className="mt-1.5 h-1 w-full overflow-hidden rounded-full bg-surface-2">
-                  <div
-                    className="h-full rounded-full"
-                    style={{
-                      width: `${Math.round((count / stackMax) * 100)}%`,
-                      backgroundColor: languageColor(name),
-                    }}
+              <div
+                key={name}
+                className="flex items-baseline justify-between gap-4 border-t border-border py-3 first:border-t-0 first:pt-0"
+              >
+                <span className="inline-flex items-center gap-2.5 text-sm font-medium text-foreground">
+                  <span
+                    className="h-2 w-2 rounded-full"
+                    style={{ backgroundColor: languageColor(name) }}
                   />
-                </div>
+                  {name}
+                </span>
+                <span className="font-mono text-[11px] text-muted">
+                  {count} {count === 1 ? "repo" : "repos"}
+                </span>
               </div>
             ))}
           </div>
         </section>
       )}
 
-      <section className="grid gap-4 sm:grid-cols-3">
+      <section className="flex flex-col">
         {[
           {
             href: "/projects",
@@ -253,16 +242,18 @@ export default async function AboutPage() {
           <Link
             key={item.href}
             href={item.href}
-            className="group flex flex-col justify-between gap-6 rounded-2xl border border-border bg-surface p-5 transition-colors duration-200 hover:border-foreground/25"
+            className="group flex items-center justify-between gap-4 border-t border-border py-5 last:border-b"
           >
-            <span className="font-display text-base font-bold tracking-tight text-foreground">
+            <span className="font-display text-lg font-bold tracking-tight text-foreground transition-colors group-hover:text-accent">
               {item.label}
             </span>
-            <span className="flex items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
-              {item.note}
+            <span className="flex items-center gap-4">
+              <span className="font-mono text-[11px] text-muted">
+                {item.note}
+              </span>
               <ArrowRight
-                size={13}
-                className="text-foreground transition-transform duration-200 group-hover:translate-x-1"
+                size={16}
+                className="text-muted transition-all duration-200 group-hover:translate-x-1 group-hover:text-accent"
               />
             </span>
           </Link>

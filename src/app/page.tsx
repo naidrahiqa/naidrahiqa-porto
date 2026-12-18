@@ -1,47 +1,47 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
-import {
-  ArrowRight,
-  ExternalLink,
-} from "lucide-react";
+import { ArrowRight, ArrowUpRight, ExternalLink } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { BrandIcon } from "@/components/BrandIcon";
-import { ProjectCard, AchievementBadge } from "@/components/cards";
+import { AchievementBadge, FeaturedProject, ProjectCard } from "@/components/cards";
 import { MarkdownContent } from "@/components/MarkdownContent";
 import { PDFThumbnail } from "@/components/PDFThumbnail";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { TextScramble } from "@/components/TextScramble";
 import { Counter } from "@/components/Counter";
 import { TechIcon } from "@/components/TechIcon";
+import { isTrustedImageHost, resolveImageUrl } from "@/lib/utils";
+import { parsePklMeta } from "@/lib/pkl";
 import type { Project } from "@/lib/types";
 
 export const metadata: Metadata = {
   title: "Naidrahiqa",
   description:
-    "Faqih Ardian Syah - Networking Student, Kernel Developer, IoT Builder, and CyberSecurity Enthusiast. Portfolio and school project showcase.",
+    "Faqih Ardian Syah - Networking student, kernel developer, IoT builder, and cybersecurity enthusiast. School portfolio and open-source work.",
   openGraph: {
     title: "Naidrahiqa - Faqih Ardian Syah",
     description:
-      "TKJ Student, Kernel Developer, IoT Builder, and CyberSecurity Enthusiast.",
+      "Networking student, kernel developer, IoT builder, and cybersecurity enthusiast.",
     type: "website",
     siteName: "Naidrahiqa",
   },
 };
 
 const TECH = [
-  { name: "C", desc: "Kernel & system dev", tag: "Systems" },
-  { name: "Linux", desc: "Daily driver & kernel", tag: "OS" },
-  { name: "Shell", desc: "Bash & POSIX scripting", tag: "Scripting" },
-  { name: "Python", desc: "Tooling & exploit dev", tag: "Security" },
-  { name: "TypeScript", desc: "Modern fullstack", tag: "Frontend" },
-  { name: "Next.js", desc: "App router & SSR", tag: "Framework" },
-  { name: "Go", desc: "Daemons & network tools", tag: "Backend" },
-  { name: "Kotlin", desc: "Android tinkering", tag: "Mobile" },
-  { name: "Supabase", desc: "Postgres & secure auth", tag: "Database" },
-  { name: "Tailwind CSS", desc: "Aesthetic styling", tag: "Design" },
-  { name: "Git", desc: "Workflow control", tag: "Tool" },
-  { name: "Hyprland", desc: "Wayland WM rice", tag: "Desktop" },
+  { name: "C", desc: "Kernel & system dev" },
+  { name: "Linux", desc: "Daily driver & kernel" },
+  { name: "Shell", desc: "Bash & POSIX scripting" },
+  { name: "Python", desc: "Tooling & exploit dev" },
+  { name: "TypeScript", desc: "Modern fullstack" },
+  { name: "Next.js", desc: "App router & SSR" },
+  { name: "Go", desc: "Daemons & network tools" },
+  { name: "Kotlin", desc: "Android tinkering" },
+  { name: "Supabase", desc: "Postgres & secure auth" },
+  { name: "Tailwind CSS", desc: "Interface styling" },
+  { name: "Git", desc: "Workflow control" },
+  { name: "Hyprland", desc: "Wayland desktop rice" },
 ];
 
 const SPECS = [
@@ -151,12 +151,17 @@ export default async function HomePage() {
     displayProjects = fallbackProjects ?? [];
   }
 
+  const leadProject = displayProjects[0];
+  const restProjects = displayProjects.slice(1, 4);
+
+  const [leadAbout, ...restAbout] = resolvedAboutSections;
+
   return (
     <div className="flex flex-col">
       {/* HERO */}
-      <section className="relative grid gap-12 pb-16 pt-12 sm:pt-16 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-16 lg:pb-24 lg:pt-20">
+      <section className="grid gap-10 pb-10 pt-14 sm:pt-20 lg:grid-cols-[1fr_260px] lg:items-end lg:gap-14 lg:pb-12 lg:pt-24">
         <div className="flex flex-col items-start">
-          <h1 className="font-display text-[clamp(2.25rem,6vw,3.75rem)] font-black uppercase leading-[0.92] tracking-[-0.04em] text-foreground">
+          <h1 className="font-display text-[clamp(2.5rem,7vw,4.25rem)] font-extrabold uppercase leading-[0.92] tracking-[-0.045em] text-foreground">
             <span className="block">
               <TextScramble text="FAQIH" /> ARDIAN
             </span>
@@ -166,7 +171,7 @@ export default async function HomePage() {
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Link
               href="/projects"
-              className="group inline-flex items-center gap-2.5 rounded-full bg-foreground px-6 py-3 text-sm font-semibold tracking-wide text-background transition-opacity duration-200 hover:opacity-90 active:scale-[0.98]"
+              className="group inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-3 text-sm font-semibold text-background transition-opacity duration-200 hover:opacity-90 active:scale-[0.98]"
             >
               Explore work
               <ArrowRight
@@ -176,14 +181,14 @@ export default async function HomePage() {
             </Link>
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-6 py-3 text-sm font-semibold tracking-wide text-foreground transition-colors duration-200 hover:border-foreground/30 active:scale-[0.98]"
+              className="inline-flex items-center rounded-full border border-border bg-surface px-6 py-3 text-sm font-semibold text-foreground transition-colors duration-200 hover:border-foreground/30 active:scale-[0.98]"
             >
-              Let&apos;s connect
+              Get in touch
             </Link>
           </div>
         </div>
 
-        <aside className="lg:justify-self-end lg:w-full lg:max-w-[340px]">
+        <aside aria-label="Portfolio stats">
           <ul className="flex flex-col">
             {[
               { value: totalRepos, label: "Repositories" },
@@ -192,13 +197,13 @@ export default async function HomePage() {
             ].map((stat) => (
               <li
                 key={stat.label}
-                className="flex items-baseline justify-between gap-4 border-t border-border py-5 first:border-t-0 first:pt-0"
+                className="flex items-baseline justify-between gap-4 border-t border-border py-4 first:border-t-0 first:pt-0 first:pb-4"
               >
                 <Counter
                   target={stat.value}
-                  className="font-display text-3xl font-extrabold tracking-tight text-foreground"
+                  className="tnum font-display text-4xl font-extrabold tracking-tight text-foreground"
                 />
-                <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
+                <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
                   {stat.label}
                 </span>
               </li>
@@ -207,66 +212,64 @@ export default async function HomePage() {
         </aside>
       </section>
 
-      <div className="grid gap-6 border-t border-border py-6 sm:grid-cols-2 lg:grid-cols-4">
+      <dl className="grid grid-cols-2 gap-x-6 gap-y-5 border-y border-border py-5 sm:grid-cols-4">
         {SPECS.map(([key, value]) => (
           <div key={key}>
-            <p className="font-mono text-[9px] uppercase tracking-[0.2em] text-muted/70">
+            <dt className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted">
               {key}
-            </p>
-            <p className="mt-1.5 text-[13px] font-medium text-foreground/80">
+            </dt>
+            <dd className="mt-1.5 text-[13px] font-medium text-foreground">
               {value}
-            </p>
+            </dd>
           </div>
         ))}
-      </div>
+      </dl>
 
       {/* ABOUT */}
       {resolvedAboutSections.length > 0 && (
         <section id="about" className="mt-20 sm:mt-24">
-          <SectionHeader title="About" note="Profile & background" />
-          <div className="mt-8 grid gap-10 lg:grid-cols-[200px_1fr] lg:gap-16">
-            <div className="hidden lg:block">
-              <p className="max-w-[16ch] font-display text-lg font-semibold leading-snug tracking-tight text-foreground/70">
-                Building systems, breaking them, documenting the process.
-              </p>
+          <SectionHeading title="About" />
+          {leadAbout && (
+            <div className="mt-6 max-w-3xl">
+              <MarkdownContent content={leadAbout.content} />
             </div>
-            <div className="flex flex-col">
-              {resolvedAboutSections.map((s, i) => (
+          )}
+          {restAbout.length > 0 && (
+            <div className="mt-10 grid gap-8 sm:grid-cols-2">
+              {restAbout.map((s, i) => (
                 <ScrollReveal key={s.id} delay={i * 60}>
-                  <article className="border-t border-border py-6 first:border-t-0 first:pt-0">
-                    <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
+                  <article className="border-t border-border pt-5">
+                    <h3 className="text-sm font-semibold text-foreground">
                       {s.heading}
-                    </p>
-                    <div className="mt-2 max-w-2xl">
+                    </h3>
+                    <div className="mt-2">
                       <MarkdownContent content={s.content} />
                     </div>
                   </article>
                 </ScrollReveal>
               ))}
             </div>
-          </div>
+          )}
         </section>
       )}
 
-      {/* TECH STACK */}
+      {/* STACK */}
       <section className="mt-20 sm:mt-24">
-        <SectionHeader
-          title="Stack"
-          note={`${TECH.length} technologies`}
-        />
-        <div className="mt-8 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-border sm:grid-cols-3 lg:grid-cols-4">
+        <SectionHeading title="Stack" />
+        <div className="mt-6 grid grid-cols-2 gap-x-8 gap-y-7 sm:mt-8 sm:grid-cols-3 lg:grid-cols-4">
           {TECH.map((tech) => (
-            <div
-              key={tech.name}
-              className="group bg-background p-4 transition-colors duration-200 hover:bg-surface"
-            >
-              <div className="flex items-center justify-between">
-                <TechIcon name={tech.name} size={20} />
+            <div key={tech.name} className="group flex items-start gap-3">
+              <span className="mt-0.5 shrink-0 opacity-60 grayscale transition duration-200 group-hover:opacity-100 group-hover:grayscale-0">
+                <TechIcon name={tech.name} size={18} />
+              </span>
+              <div className="min-w-0">
+                <p className="font-display text-sm font-semibold tracking-tight text-foreground">
+                  {tech.name}
+                </p>
+                <p className="mt-0.5 text-xs leading-relaxed text-muted">
+                  {tech.desc}
+                </p>
               </div>
-              <p className="mt-4 font-display text-sm font-bold tracking-tight text-foreground">
-                {tech.name}
-              </p>
-              <p className="mt-0.5 text-[11px] text-muted">{tech.desc}</p>
             </div>
           ))}
         </div>
@@ -274,35 +277,47 @@ export default async function HomePage() {
 
       {/* PROJECTS */}
       <section id="projects" className="mt-20 sm:mt-24">
-        <SectionHeader
+        <SectionHeading
           title="Selected work"
-          note="Featured projects"
           action={
             <Link
               href="/projects"
-              className="group inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-muted transition-colors hover:text-foreground"
+              className="group inline-flex items-center gap-1.5 text-xs font-medium text-muted transition-colors hover:text-foreground"
             >
               All projects
               <ArrowRight
-                size={12}
+                size={13}
                 className="transition-transform group-hover:translate-x-0.5"
               />
             </Link>
           }
         />
 
-        {displayProjects.length > 0 ? (
-          <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {displayProjects.map((p, i) => (
-              <ScrollReveal key={p.id} delay={i * 60}>
-                <ProjectCard project={p} />
-              </ScrollReveal>
-            ))}
+        {leadProject ? (
+          <div className="mt-6 flex flex-col gap-5 sm:mt-8">
+            <ScrollReveal>
+              <FeaturedProject project={leadProject as Project} />
+            </ScrollReveal>
+            {restProjects.length > 0 && (
+              <div
+                className={
+                  restProjects.length === 2
+                    ? "grid gap-5 sm:grid-cols-2"
+                    : "grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
+                }
+              >
+                {restProjects.map((p, i) => (
+                  <ScrollReveal key={p.id} delay={i * 60}>
+                    <ProjectCard project={p as Project} />
+                  </ScrollReveal>
+                ))}
+              </div>
+            )}
           </div>
         ) : (
           <EmptyState
             title="No projects published yet"
-            description="Projects will appear here as soon as they are published from the admin panel."
+            description="Projects appear here as soon as they are published from the admin panel."
           />
         )}
       </section>
@@ -310,47 +325,81 @@ export default async function HomePage() {
       {/* FIELD NOTES */}
       {pklPosts && pklPosts.length > 0 && (
         <section id="journal" className="mt-20 sm:mt-24">
-          <SectionHeader
+          <SectionHeading
             title="Field notes"
-            note="Weekly PKL journal"
             action={
               <Link
                 href="/projects/school/xii/pkl"
-                className="group inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-muted transition-colors hover:text-foreground"
+                className="group inline-flex items-center gap-1.5 text-xs font-medium text-muted transition-colors hover:text-foreground"
               >
                 All journal
                 <ArrowRight
-                  size={12}
+                  size={13}
                   className="transition-transform group-hover:translate-x-0.5"
                 />
               </Link>
             }
           />
-          <p className="mt-4 max-w-xl text-[13px] leading-relaxed text-muted">
-            Weekly notes from the field: installation work, surveys, and what
-            the internship actually looks like day to day.
+          <p className="mt-5 max-w-xl text-sm leading-relaxed text-muted">
+            Weekly notes from the PKL internship: installation work, network
+            surveys, and what the field actually looks like day to day.
           </p>
-          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {pklPosts.map((post) => (
-              <ProjectCard key={post.id} project={post as Project} cta="Read note" />
-            ))}
+          <div className="mt-6 flex flex-col">
+            {pklPosts.map((post) => {
+              const project = post as Project;
+              const cover = project.cover_image
+                ? resolveImageUrl(project.cover_image)
+                : null;
+              const meta = parsePklMeta(project);
+              return (
+                <Link
+                  key={project.id}
+                  href={`/projects/${project.slug}`}
+                  className="group grid grid-cols-[1fr_auto] items-center gap-5 border-t border-border py-5 transition-colors last:border-b sm:gap-8"
+                >
+                  <div className="min-w-0">
+                    <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+                      {meta.weekLabel}
+                      {meta.period ? ` · ${meta.period}` : ""}
+                    </p>
+                    <h3 className="mt-1.5 font-display text-base font-bold leading-snug tracking-tight text-foreground transition-colors group-hover:text-accent sm:text-lg">
+                      {project.title}
+                    </h3>
+                    <p className="mt-1.5 line-clamp-2 max-w-2xl text-[13px] leading-relaxed text-muted">
+                      {project.description}
+                    </p>
+                  </div>
+                  {cover && (
+                    <div className="relative h-16 w-24 shrink-0 overflow-hidden rounded-xl border border-border bg-surface-2 sm:h-20 sm:w-32">
+                      <Image
+                        src={cover}
+                        alt={project.title}
+                        fill
+                        sizes="128px"
+                        unoptimized={!isTrustedImageHost(cover)}
+                        className="object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                      />
+                    </div>
+                  )}
+                </Link>
+              );
+            })}
           </div>
         </section>
       )}
 
       {/* ACHIEVEMENTS */}
       <section id="achievements" className="mt-20 sm:mt-24">
-        <SectionHeader
+        <SectionHeading
           title="Achievements"
-          note="Certificates & competitions"
           action={
             <Link
               href="/achievements"
-              className="group inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-muted transition-colors hover:text-foreground"
+              className="group inline-flex items-center gap-1.5 text-xs font-medium text-muted transition-colors hover:text-foreground"
             >
               View all
               <ArrowRight
-                size={12}
+                size={13}
                 className="transition-transform group-hover:translate-x-0.5"
               />
             </Link>
@@ -358,7 +407,7 @@ export default async function HomePage() {
         />
 
         {achievements && achievements.length > 0 ? (
-          <div className="mt-8 grid gap-5 sm:grid-cols-2">
+          <div className="mt-6 grid gap-5 sm:mt-8 sm:grid-cols-2">
             {achievements.map((a, i) => (
               <ScrollReveal key={a.id} delay={i * 60}>
                 <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface transition-colors duration-200 hover:border-foreground/25">
@@ -387,11 +436,11 @@ export default async function HomePage() {
                   <div className="flex flex-1 flex-col p-5">
                     <div className="flex items-center justify-between gap-3">
                       <AchievementBadge category={a.category} />
-                      <span className="font-mono text-[10px] tracking-wider text-muted">
+                      <span className="font-mono text-[11px] text-muted">
                         {a.year}
                       </span>
                     </div>
-                    <h3 className="mt-3 font-display text-base font-bold leading-snug tracking-tight text-foreground">
+                    <h3 className="mt-2.5 font-display text-[15px] font-bold leading-snug tracking-tight text-foreground">
                       {a.title}
                     </h3>
                     <p className="mt-1 text-[13px] text-muted">{a.event}</p>
@@ -400,7 +449,7 @@ export default async function HomePage() {
                         href={a.certificate_url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="mt-auto inline-flex items-center gap-1.5 pt-4 text-[11px] font-semibold text-foreground hover:text-accent"
+                        className="mt-auto inline-flex items-center gap-1.5 pt-4 text-xs font-semibold text-foreground transition-colors hover:text-accent"
                       >
                         <ExternalLink size={12} />
                         View certificate
@@ -421,37 +470,37 @@ export default async function HomePage() {
 
       {/* CTA */}
       <ScrollReveal>
-        <section className="mt-20 overflow-hidden rounded-3xl bg-foreground px-6 py-12 text-center text-background sm:mt-24 sm:px-12 sm:py-16">
-          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-background/50">
-            Open for collaboration
-          </p>
-          <h2 className="mx-auto mt-4 max-w-[20ch] font-display text-3xl font-extrabold uppercase leading-[0.95] tracking-tight sm:text-5xl">
+        <section className="mt-20 grid gap-8 overflow-hidden rounded-3xl bg-foreground px-6 py-10 text-background sm:mt-24 sm:px-10 sm:py-12 lg:grid-cols-[1.3fr_1fr] lg:items-end">
+          <h2 className="max-w-[15ch] font-display text-3xl font-extrabold uppercase leading-[0.95] tracking-tight sm:text-5xl">
             Let&apos;s build something that lasts
           </h2>
-          <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-background/60">
-            Interested in systems programming, IoT telemetry, or cybersecurity?
-            My inbox is always open for ideas and collaborations.
-          </p>
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-            <Link
-              href="/contact"
-              className="group inline-flex items-center gap-2 rounded-full bg-background px-6 py-3 text-sm font-semibold tracking-wide text-foreground transition-opacity duration-200 hover:opacity-90"
-            >
-              Send a message
-              <ArrowRight
-                size={15}
-                className="transition-transform duration-200 group-hover:translate-x-1"
-              />
-            </Link>
-            <a
-              href="https://github.com/naidrahiqa"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-background/20 px-6 py-3 text-sm font-semibold tracking-wide text-background transition-colors duration-200 hover:bg-background/10"
-            >
-              <BrandIcon platform="github" size={15} />
-              GitHub
-            </a>
+          <div className="flex flex-col items-start gap-6">
+            <p className="max-w-sm text-sm leading-relaxed text-background/70">
+              Interested in systems programming, IoT telemetry, or cybersecurity?
+              The inbox is always open for ideas and collaborations.
+            </p>
+            <div className="flex flex-wrap items-center gap-3">
+              <Link
+                href="/contact"
+                className="group inline-flex items-center gap-2 rounded-full bg-background px-6 py-3 text-sm font-semibold text-foreground transition-opacity duration-200 hover:opacity-90 active:scale-[0.98]"
+              >
+                Get in touch
+                <ArrowRight
+                  size={15}
+                  className="transition-transform duration-200 group-hover:translate-x-1"
+                />
+              </Link>
+              <a
+                href="https://github.com/naidrahiqa"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-sm font-medium text-background/80 transition-colors hover:text-background"
+              >
+                <BrandIcon platform="github" size={15} />
+                GitHub
+                <ArrowUpRight size={13} />
+              </a>
+            </div>
           </div>
         </section>
       </ScrollReveal>
@@ -459,28 +508,19 @@ export default async function HomePage() {
   );
 }
 
-function SectionHeader({
+function SectionHeading({
   title,
-  note,
   action,
 }: {
   title: string;
-  note?: string;
   action?: ReactNode;
 }) {
   return (
-    <div className="flex flex-wrap items-end justify-between gap-4 border-b border-border pb-4">
-      <h2 className="font-display text-2xl font-extrabold uppercase tracking-tight text-foreground sm:text-3xl">
+    <div className="flex items-end justify-between gap-4 border-b border-border pb-3.5">
+      <h2 className="font-display text-2xl font-extrabold tracking-tight text-foreground sm:text-3xl">
         {title}
       </h2>
-      <div className="flex items-center gap-5">
-        {note && (
-          <p className="hidden font-mono text-[10px] uppercase tracking-[0.16em] text-muted sm:block">
-            {note}
-          </p>
-        )}
-        {action}
-      </div>
+      {action}
     </div>
   );
 }

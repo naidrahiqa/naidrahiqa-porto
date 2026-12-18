@@ -109,7 +109,7 @@ export function SchoolProjectsExplorer({ projects }: SchoolProjectsExplorerProps
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Cari judul, materi, atau topik..."
-              className="w-full rounded-xl border border-border bg-surface-2/40 px-8 py-2 text-xs text-foreground placeholder:text-muted/50 outline-none transition-colors focus:border-foreground/40 focus:bg-surface"
+              className="w-full rounded-xl border border-border bg-surface-2/40 px-8 py-2 text-xs text-foreground placeholder:text-muted outline-none transition-colors focus:border-accent/60 focus:bg-surface"
             />
             {search && (
               <button

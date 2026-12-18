@@ -70,23 +70,17 @@ export default async function ProjectsPage() {
 
   return (
     <div className="flex flex-col pb-8 pt-12 sm:pt-16">
-      <header className="max-w-3xl">
-        <div className="flex items-center gap-2.5">
-          <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-accent">
-            Archive
-          </span>
-          <span className="h-px w-8 bg-border" />
-          <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
-            {all.length} entries
-          </span>
-        </div>
-        <h1 className="mt-5 max-w-[20ch] font-display text-4xl font-extrabold uppercase leading-[0.92] tracking-[-0.03em] text-foreground sm:text-6xl">
+      <header className="max-w-2xl">
+        <h1 className="font-display text-4xl font-extrabold tracking-[-0.035em] text-foreground sm:text-6xl">
           Work &amp; repositories
         </h1>
         <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-muted">
-          School showcases organized by class and subject, weekly PKL field
-          journal, alongside personal builds in Linux kernels, IoT sensor
-          networks, and CTF utilities.
+          School showcases organized by class and subject, the weekly PKL field
+          journal, and personal builds in Linux kernels, IoT sensor networks,
+          and CTF utilities.
+        </p>
+        <p className="mt-4 font-mono text-[11px] text-muted">
+          {all.length} entries · {school.length} school · {repos.length} repositories
         </p>
       </header>
 
@@ -94,10 +88,25 @@ export default async function ProjectsPage() {
         <section className="mt-16">
           <SectionRow
             title="School"
-            note="Per class, subject & PKL journal"
+            action={
+              <Link
+                href="/projects/school"
+                className="group inline-flex items-center gap-1.5 text-xs font-medium text-muted transition-colors hover:text-foreground"
+              >
+                School archive
+                <ArrowRight
+                  size={13}
+                  className="transition-transform group-hover:translate-x-0.5"
+                />
+              </Link>
+            }
           />
+          <p className="mt-5 max-w-xl text-sm leading-relaxed text-muted">
+            Coursework and vocational labs from SMK Negeri 3 Jepara, grouped by
+            class and subject.
+          </p>
 
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-6 flex flex-col divide-y divide-border overflow-hidden rounded-2xl border border-border bg-surface">
             {classes.map((c) => (
               <ClassCard
                 key={c.cls}
@@ -110,33 +119,28 @@ export default async function ProjectsPage() {
 
           <Link
             href={`/projects/school/${PKL_DEFAULT_CLASS}/pkl`}
-            className="group mt-4 flex flex-col justify-between gap-4 rounded-2xl border border-border bg-surface p-5 transition-colors duration-200 hover:border-foreground/25 sm:flex-row sm:items-center sm:p-6"
+            className="group mt-4 flex flex-col justify-between gap-5 rounded-2xl border border-border bg-surface p-5 transition-colors duration-200 hover:border-foreground/25 sm:flex-row sm:items-center sm:p-6"
           >
             <div className="flex items-start gap-4">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-accent/30 bg-accent-fill text-accent">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent-fill text-accent">
                 <BookOpen size={18} />
               </span>
               <div>
-                <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-[0.16em]">
-                  <span className="text-accent">
-                    Kelas {PKL_DEFAULT_CLASS.toUpperCase()} · Jurnal Mingguan
-                  </span>
-                  <span className="h-px w-3 bg-border" />
-                  <span className="text-muted">
-                    {pklPosts.length} catatan
-                  </span>
-                </div>
-                <h3 className="mt-1 font-display text-base font-extrabold uppercase tracking-tight text-foreground transition-colors group-hover:text-accent sm:text-lg">
-                  Jurnal Kegiatan PKL (Praktik Kerja Lapangan)
+                <p className="text-xs text-muted">
+                  Kelas {PKL_DEFAULT_CLASS.toUpperCase()} · {pklPosts.length}{" "}
+                  catatan
+                </p>
+                <h3 className="mt-1 font-display text-base font-bold tracking-tight text-foreground transition-colors group-hover:text-accent sm:text-lg">
+                  Jurnal Kegiatan PKL
                 </h3>
-                <p className="mt-1 text-xs leading-relaxed text-muted">
-                  Catatan blog mingguan tentang kegiatan lapangan, instalasi,
-                  dan pembelajaran teknis selama PKL.
+                <p className="mt-1 max-w-xl text-[13px] leading-relaxed text-muted">
+                  Catatan mingguan kegiatan lapangan, instalasi, dan pembelajaran
+                  teknis selama Praktik Kerja Lapangan.
                 </p>
               </div>
             </div>
-            <span className="inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold text-foreground">
-              Lihat Jurnal PKL
+            <span className="inline-flex shrink-0 items-center gap-1.5 pl-15 text-xs font-semibold text-foreground sm:pl-0">
+              Lihat jurnal
               <ArrowRight
                 size={14}
                 className="transition-transform duration-200 group-hover:translate-x-1"
@@ -146,37 +150,19 @@ export default async function ProjectsPage() {
         </section>
       )}
 
-      {localBuilds.length > 0 && (
-        <section className="mt-16">
-          <SectionRow
-            title="Builds &amp; Notes"
-            note={`${localBuilds.length} ${localBuilds.length === 1 ? "project" : "projects"}`}
-          />
-          <p className="mt-4 max-w-xl text-[13px] leading-relaxed text-muted">
-            Local builds, experiments, and writeups shared on Telegram.
-          </p>
-          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {localBuilds.map((project) => (
-              <ProjectCard key={project.id} project={project} />
-            ))}
-          </div>
-        </section>
-      )}
-
       {repos.length > 0 && (
-        <section id="repositories" className="mt-16">
+        <section id="repositories" className="mt-20">
           <SectionRow
             title={repoTitle}
-            note={`${repos.length} public repositories`}
             action={
               <div className="flex items-center gap-4">
                 <a
                   href="https://github.com/naidrahiqa"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-muted transition-colors hover:text-foreground"
+                  className="group inline-flex items-center gap-1.5 text-xs font-medium text-muted transition-colors hover:text-foreground"
                 >
-                  <BrandIcon platform="github" size={12} />
+                  <BrandIcon platform="github" size={13} />
                   GitHub
                   <ArrowUpRight
                     size={12}
@@ -187,9 +173,9 @@ export default async function ProjectsPage() {
                   href="https://gitlab.com/naidrahiqa"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-muted transition-colors hover:text-foreground"
+                  className="group inline-flex items-center gap-1.5 text-xs font-medium text-muted transition-colors hover:text-foreground"
                 >
-                  <BrandIcon platform="gitlab" size={12} />
+                  <BrandIcon platform="gitlab" size={13} />
                   GitLab
                   <ArrowUpRight
                     size={12}
@@ -199,7 +185,7 @@ export default async function ProjectsPage() {
               </div>
             }
           />
-          <p className="mt-4 max-w-xl text-[13px] leading-relaxed text-muted">
+          <p className="mt-5 max-w-xl text-sm leading-relaxed text-muted">
             Kernels, Android tooling, IoT firmware, and web apps. Metadata is
             synced from {repoSourceText}, so languages, releases, stars, and
             topics stay current.
@@ -208,8 +194,30 @@ export default async function ProjectsPage() {
             projects={repos}
             profile={(profile as GitHubProfile | null) ?? null}
           />
-          <div className="mt-6">
+          <div className="mt-8">
             <ProjectFilter projects={repos} />
+          </div>
+        </section>
+      )}
+
+      {localBuilds.length > 0 && (
+        <section className="mt-20">
+          <SectionRow
+            title="Builds & notes"
+            action={
+              <span className="font-mono text-[11px] text-muted">
+                {localBuilds.length}{" "}
+                {localBuilds.length === 1 ? "project" : "projects"}
+              </span>
+            }
+          />
+          <p className="mt-5 max-w-xl text-sm leading-relaxed text-muted">
+            Local builds, experiments, and writeups shared on Telegram.
+          </p>
+          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {localBuilds.map((project) => (
+              <ProjectCard key={project.id} project={project} />
+            ))}
           </div>
         </section>
       )}
@@ -225,26 +233,17 @@ export default async function ProjectsPage() {
 
 function SectionRow({
   title,
-  note,
   action,
 }: {
   title: string;
-  note?: string;
   action?: ReactNode;
 }) {
   return (
-    <div className="flex flex-wrap items-end justify-between gap-4 border-b border-border pb-4">
-      <h2 className="font-display text-xl font-extrabold uppercase tracking-tight text-foreground sm:text-2xl">
+    <div className="flex flex-wrap items-end justify-between gap-4 border-b border-border pb-3.5">
+      <h2 className="font-display text-2xl font-extrabold tracking-tight text-foreground">
         {title}
       </h2>
-      <div className="flex items-center gap-5">
-        {note && (
-          <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
-            {note}
-          </span>
-        )}
-        {action}
-      </div>
+      {action}
     </div>
   );
 }

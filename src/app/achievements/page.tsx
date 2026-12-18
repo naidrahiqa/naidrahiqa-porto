@@ -21,22 +21,15 @@ export default async function AchievementsPage() {
   return (
     <div className="flex flex-col gap-10 pt-12 sm:pt-16">
       <header className="max-w-2xl">
-        <div className="flex items-center gap-2.5">
-          <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-accent">
-            Archive
-          </span>
-          <span className="h-px w-8 bg-border" />
-          <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
-            {total} entries
-          </span>
-        </div>
-        <h1 className="mt-5 font-display text-4xl font-extrabold uppercase leading-[0.92] tracking-[-0.03em] text-foreground sm:text-6xl">
-          Awards &amp;{" "}
-          <span className="text-foreground/30">milestones</span>
+        <h1 className="font-display text-4xl font-extrabold tracking-[-0.035em] text-foreground sm:text-6xl">
+          Awards &amp; <span className="text-accent">milestones</span>
         </h1>
         <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-muted">
           Competitions, technical certifications, and seminars collected along
           the way.
+        </p>
+        <p className="mt-4 font-mono text-[11px] text-muted">
+          {total} {total === 1 ? "entry" : "entries"}
         </p>
       </header>
 

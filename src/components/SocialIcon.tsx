@@ -30,11 +30,11 @@ export function SocialLink({
       rel={platform === "email" ? undefined : "noopener noreferrer"}
       className="group flex items-center gap-4 rounded-2xl border border-border bg-surface p-4 transition-colors duration-200 hover:border-foreground/25"
     >
-      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-border bg-accent-fill text-accent transition-colors duration-200 group-hover:border-accent/40">
-        <BrandIcon platform={platform} size={20} />
+      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent-fill text-accent">
+        <BrandIcon platform={platform} size={18} />
       </span>
       <span className="min-w-0">
-        <span className="block font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
+        <span className="block font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
           {platform}
         </span>
         <span className="mt-0.5 block truncate text-sm font-medium text-foreground">

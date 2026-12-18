@@ -155,62 +155,75 @@ export default async function ProjectDetailPage({
 
       {/* Header */}
       <header className="flex flex-col gap-4">
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-muted">
           {isPkl && pklMeta ? (
             <>
-              <span className="rounded-full border border-accent/30 bg-accent-fill px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-accent">
+              <span className="font-semibold text-accent">
                 {pklMeta.weekLabel}
               </span>
-              <span className="rounded-full border border-border bg-surface px-2.5 py-0.5 text-[11px] uppercase text-muted">
-                PKL · Kelas {(resolvedProject.class_level || PKL_DEFAULT_CLASS).toUpperCase()}
+              <span className="h-3 w-px bg-border" />
+              <span>
+                PKL · Kelas{" "}
+                {(resolvedProject.class_level || PKL_DEFAULT_CLASS).toUpperCase()}
               </span>
             </>
           ) : (
             <>
-              <span className="rounded-full border border-accent/30 px-2.5 py-0.5 text-[11px] uppercase tracking-wider text-accent">
+              <span className="font-medium capitalize text-accent">
                 {resolvedProject.category}
               </span>
-              {resolvedProject.category === "school" && resolvedProject.class_level && (
-                <span className="rounded-full border border-border bg-surface px-2.5 py-0.5 text-[11px] uppercase text-muted">
-                  class {resolvedProject.class_level}
-                </span>
-              )}
-              {resolvedProject.category === "school" && resolvedProject.subject && (
-                <span className="rounded-full border border-border bg-surface px-2.5 py-0.5 text-[11px] text-muted">
-                  {resolvedProject.subject}
-                </span>
-              )}
+              {resolvedProject.category === "school" &&
+                resolvedProject.class_level && (
+                  <>
+                    <span className="h-3 w-px bg-border" />
+                    <span>Kelas {resolvedProject.class_level.toUpperCase()}</span>
+                  </>
+                )}
+              {resolvedProject.category === "school" &&
+                resolvedProject.subject && (
+                  <>
+                    <span className="h-3 w-px bg-border" />
+                    <span>{resolvedProject.subject}</span>
+                  </>
+                )}
               {resolvedProject.language && (
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-muted">
-                  <span
-                    className="h-1.5 w-1.5 rounded-full"
-                    style={{ backgroundColor: languageColor(resolvedProject.language) }}
-                  />
-                  {resolvedProject.language}
-                </span>
+                <>
+                  <span className="h-3 w-px bg-border" />
+                  <span className="inline-flex items-center gap-1.5 font-mono">
+                    <span
+                      className="h-1.5 w-1.5 rounded-full"
+                      style={{
+                        backgroundColor: languageColor(resolvedProject.language),
+                      }}
+                    />
+                    {resolvedProject.language}
+                  </span>
+                </>
               )}
             </>
           )}
           {resolvedProject.repo_is_fork && (
-            <span className="rounded-full border border-border bg-surface px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-muted">
-              Fork
-            </span>
+            <>
+              <span className="h-3 w-px bg-border" />
+              <span>Fork</span>
+            </>
           )}
           {resolvedProject.repo_archived && (
-            <span className="rounded-full border border-border bg-surface px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-muted">
-              Archived
-            </span>
+            <>
+              <span className="h-3 w-px bg-border" />
+              <span>Archived</span>
+            </>
           )}
         </div>
-        <h1 className="font-display text-3xl font-bold uppercase tracking-tight sm:text-4xl">
+        <h1 className="font-display text-3xl font-extrabold leading-[1.05] tracking-[-0.03em] text-foreground sm:text-4xl">
           {resolvedProject.title}
         </h1>
         {resolvedProject.description && (
-          <p className="text-[15px] leading-relaxed text-muted sm:text-base">
+          <p className="max-w-2xl text-[15px] leading-relaxed text-muted sm:text-base">
             {resolvedProject.description}
           </p>
         )}
-        <div className="flex flex-wrap items-center gap-4 font-mono text-[11px] text-muted">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[11px] text-muted">
           {isPkl && pklMeta ? (
             <>
               <span className="inline-flex items-center gap-1.5">
@@ -247,7 +260,7 @@ export default async function ProjectDetailPage({
               href={resolvedProject.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 font-sans text-sm font-semibold text-accent hover:underline"
+              className="inline-flex items-center gap-1.5 font-sans text-xs font-semibold text-accent hover:underline"
             >
               <ExternalLink size={13} />
               {linkActionLabel(resolvedProject.link)}
@@ -258,7 +271,7 @@ export default async function ProjectDetailPage({
               href={repoHomepage}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 font-sans text-sm font-semibold text-accent hover:underline"
+              className="inline-flex items-center gap-1.5 font-sans text-xs font-semibold text-accent hover:underline"
             >
               <ExternalLink size={13} />
               Live demo
@@ -266,16 +279,9 @@ export default async function ProjectDetailPage({
           )}
         </div>
         {(resolvedProject.repo_topics?.length ?? 0) > 0 && (
-          <div className="flex flex-wrap gap-1.5">
-            {resolvedProject.repo_topics.map((topic) => (
-              <span
-                key={topic}
-                className="rounded-full bg-surface-2 px-2 py-0.5 font-mono text-[10px] tracking-wide text-muted"
-              >
-                {topic}
-              </span>
-            ))}
-          </div>
+          <p className="font-mono text-[11px] text-muted">
+            {resolvedProject.repo_topics.join(" · ")}
+          </p>
         )}
       </header>
 
@@ -300,7 +306,7 @@ export default async function ProjectDetailPage({
               href={`/projects/${prevPkl.project.slug}`}
               className="group flex flex-col rounded-2xl border border-border bg-surface p-5 transition-colors hover:border-foreground/25"
             >
-              <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+              <span className="inline-flex items-center gap-1.5 text-[11px] text-muted">
                 <ArrowLeft
                   size={12}
                   className="transition-transform group-hover:-translate-x-0.5"
@@ -320,7 +326,7 @@ export default async function ProjectDetailPage({
               href={`/projects/${nextPkl.project.slug}`}
               className="group flex flex-col items-end rounded-2xl border border-border bg-surface p-5 text-right transition-colors hover:border-foreground/25"
             >
-              <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+              <span className="inline-flex items-center gap-1.5 text-[11px] text-muted">
                 Selanjutnya · {nextPkl.weekLabel}
                 <ArrowRight
                   size={12}

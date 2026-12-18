@@ -62,7 +62,7 @@ export function LanguageBar({
                 style={{ backgroundColor: languageColor(slice.name) }}
               />
               <span>{slice.name}</span>
-              <span className="text-muted/70">{slice.percent}%</span>
+              <span className="text-muted">{slice.percent}%</span>
             </span>
           ))}
         </div>

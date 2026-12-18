@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -16,18 +16,13 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const plusJakarta = Plus_Jakarta_Sans({
-  variable: "--font-plus-jakarta",
-  subsets: ["latin"],
-});
-
 export const metadata: Metadata = {
   title: {
     default: "Naidrahiqa",
     template: "%s - Naidrahiqa",
   },
   description:
-    "Faqih Ardian Syah - Networking Student | Kernel Developer | IoT Builder | CyberSecurity Enthusiast",
+    "Faqih Ardian Syah - Networking student, kernel developer, IoT builder, and cybersecurity enthusiast.",
   keywords: [
     "Faqih Ardian Syah",
     "Naidrahiqa",
@@ -40,7 +35,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Naidrahiqa - Faqih Ardian Syah",
     description:
-      "TKJ Student, Kernel Developer, IoT Builder, and CyberSecurity Enthusiast. Portfolio and school project showcase.",
+      "Networking student, kernel developer, IoT builder, and cybersecurity enthusiast. School portfolio and open-source work.",
     type: "website",
     siteName: "Naidrahiqa",
     locale: "en_US",
@@ -49,7 +44,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Naidrahiqa - Faqih Ardian Syah",
     description:
-      "TKJ Student, Kernel Developer, IoT Builder, and CyberSecurity Enthusiast.",
+      "Networking student, kernel developer, IoT builder, and cybersecurity enthusiast.",
   },
   robots: {
     index: true,
@@ -70,13 +65,13 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${plusJakarta.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInit }} />
       </head>
-      <body className="noise min-h-full flex flex-col">
+      <body className="noise flex min-h-full flex-col">
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-foreground focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-background"
@@ -86,11 +81,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <CursorGlow />
         <ScrollProgress />
         <div className="grid-bg pointer-events-none fixed inset-0 -z-10" />
-        <div className="dot-grid pointer-events-none fixed inset-0 -z-10 opacity-15" />
         <Navbar />
         <main
           id="main"
-          className="flex-1 w-full max-w-5xl mx-auto px-5 sm:px-8 pb-20 page-enter"
+          className="page-enter mx-auto w-full max-w-5xl flex-1 px-5 pb-24 sm:px-8"
         >
           {children}
         </main>

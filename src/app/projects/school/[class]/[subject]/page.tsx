@@ -92,49 +92,40 @@ export default async function SchoolSubjectPage({
         </Link>
 
         <header className="max-w-3xl">
-          <div className="flex items-center gap-2.5">
-            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-accent">
-              Kelas {cls.toUpperCase()}
-            </span>
-            <span className="h-px w-6 bg-border" />
-            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
-              Praktik Kerja Lapangan
-            </span>
-          </div>
-          <h1 className="mt-4 font-display text-3xl font-extrabold uppercase leading-[0.95] tracking-tight text-foreground sm:text-5xl">
-            Jurnal Kegiatan PKL
+          <h1 className="font-display text-3xl font-extrabold tracking-[-0.03em] text-foreground sm:text-5xl">
+            Jurnal kegiatan <span className="text-accent">PKL</span>
           </h1>
           <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-muted">
             Catatan mingguan kegiatan di lapangan, dokumentasi teknis, serta
             pengalaman yang dipelajari selama menjalani Praktik Kerja Lapangan.
           </p>
 
-          <div className="mt-8 grid grid-cols-2 gap-6 border-y border-border py-4 sm:grid-cols-3">
+          <dl className="mt-8 grid grid-cols-2 gap-6 border-y border-border py-5 sm:grid-cols-3">
             <div>
-              <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-muted/70">
-                Total Catatan
-              </p>
-              <p className="mt-1 font-display text-base font-bold text-foreground">
-                {items.length} Catatan
-              </p>
+              <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+                Total catatan
+              </dt>
+              <dd className="mt-1.5 font-display text-lg font-bold text-foreground">
+                {items.length} catatan
+              </dd>
             </div>
             <div>
-              <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-muted/70">
-                Update Terakhir
-              </p>
-              <p className="mt-1 text-[13px] font-medium text-foreground/85">
+              <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+                Update terakhir
+              </dt>
+              <dd className="mt-1.5 text-sm font-medium text-foreground">
                 {latestUpdate ? formatDate(latestUpdate) : "Belum ada postingan"}
-              </p>
+              </dd>
             </div>
             <div className="col-span-2 sm:col-span-1">
-              <p className="font-mono text-[9px] uppercase tracking-[0.18em] text-muted/70">
+              <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
                 Format
-              </p>
-              <p className="mt-1 text-[13px] font-medium text-foreground/85">
-                Log Mingguan &amp; Dokumentasi
-              </p>
+              </dt>
+              <dd className="mt-1.5 text-sm font-medium text-foreground">
+                Log mingguan &amp; dokumentasi
+              </dd>
             </div>
-          </div>
+          </dl>
         </header>
 
         <PklTimeline items={items} />
@@ -156,13 +147,13 @@ export default async function SchoolSubjectPage({
       </Link>
 
       <header className="max-w-2xl">
-        <p className="text-xs uppercase tracking-wider text-accent">
-          {cls.toUpperCase()} · mapel
+        <p className="text-xs text-muted">
+          Kelas {cls.toUpperCase()} · mapel
         </p>
-        <h1 className="mt-2 font-display text-3xl font-bold uppercase tracking-tight sm:text-4xl">
+        <h1 className="mt-2 font-display text-3xl font-extrabold tracking-[-0.03em] sm:text-5xl">
           {displayName}
         </h1>
-        <p className="mt-3 text-muted">{items.length} showcase</p>
+        <p className="mt-3 text-sm text-muted">{items.length} showcase</p>
       </header>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

@@ -101,7 +101,7 @@ export function PklTimeline({ items }: { items: Project[] }) {
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Cari minggu atau kegiatan..."
             aria-label="Cari catatan PKL"
-            className="w-full rounded-full border border-border bg-surface py-2 pl-9 pr-8 text-xs text-foreground placeholder:text-muted/60 outline-none transition-colors focus:border-foreground/40"
+            className="w-full rounded-full border border-border bg-surface py-2 pl-9 pr-8 text-xs text-foreground placeholder:text-muted outline-none transition-colors focus:border-accent/60"
           />
           {search && (
             <button

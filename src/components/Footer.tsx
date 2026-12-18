@@ -9,15 +9,18 @@ export default async function Footer() {
     .order("sort_order");
 
   return (
-    <footer className="mt-auto border-t border-border/60 bg-surface/40 backdrop-blur-md">
+    <footer className="mt-auto border-t border-border">
       <div className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-5 py-10 sm:px-8 md:flex-row md:items-center md:justify-between">
         <div>
-          <p className="font-display text-sm font-extrabold uppercase text-foreground">
+          <p className="font-display text-sm font-bold tracking-tight text-foreground">
             naidrahiqa
+          </p>
+          <p className="mt-1 text-xs text-muted">
+            Faqih Ardian Syah · Jepara, Indonesia
           </p>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1.5">
           {contacts?.map((c) => (
             <a
               key={c.id}
@@ -25,16 +28,17 @@ export default async function Footer() {
               target="_blank"
               rel="noopener noreferrer"
               title={`${c.platform} - ${c.handle}`}
-              className="flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-surface text-muted transition-colors duration-200 hover:border-foreground/30 hover:text-foreground"
+              aria-label={`${c.platform} - ${c.handle}`}
+              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-surface text-muted transition-colors hover:border-foreground/30 hover:text-foreground"
             >
-              <SocialIcon platform={c.platform} size={16} />
+              <SocialIcon platform={c.platform} size={15} />
             </a>
           ))}
         </div>
 
-        <div className="flex items-center gap-4 text-xs font-mono text-muted">
-          <span>© {new Date().getFullYear()} FAQIH ARDIAN SYAH</span>
-        </div>
+        <p className="font-mono text-[11px] text-muted">
+          © {new Date().getFullYear()} Faqih Ardian Syah
+        </p>
       </div>
     </footer>
   );

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { Award, ExternalLink, FileText } from "lucide-react";
+import { ExternalLink, FileText } from "lucide-react";
 import { cn, isTrustedImageHost, storagePublicUrl } from "@/lib/utils";
 import { AchievementBadge } from "@/components/cards";
 import { PDFThumbnail } from "@/components/PDFThumbnail";
@@ -30,7 +30,8 @@ function toDirectUrl(url: string): string {
   const match = url.match(/drive\.google\.com\/file\/d\/([^/]+)\//);
   if (match) return `https://lh3.googleusercontent.com/d/${match[1]}=s0`;
   const match2 = url.match(/[?&]id=([^&]+)/);
-  if (match2 && url.includes("drive.google.com")) return `https://lh3.googleusercontent.com/d/${match2[1]}=s0`;
+  if (match2 && url.includes("drive.google.com"))
+    return `https://lh3.googleusercontent.com/d/${match2[1]}=s0`;
   return url;
 }
 
@@ -55,9 +56,9 @@ export function AchievementFilter({ items }: { items: Achievement[] }) {
 
   function renderThumbnail(a: Achievement) {
     if (!a.certificate_url) return null;
-    
-    const viewUrl = isLocalPath(a.certificate_url) 
-      ? storagePublicUrl(a.certificate_url) 
+
+    const viewUrl = isLocalPath(a.certificate_url)
+      ? storagePublicUrl(a.certificate_url)
       : a.certificate_url;
     const directUrl = toDirectUrl(viewUrl);
 
@@ -67,20 +68,20 @@ export function AchievementFilter({ items }: { items: Achievement[] }) {
           href={viewUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="block aspect-[3/2] overflow-hidden border-b border-border bg-surface-2"
+          className="block aspect-[16/10] overflow-hidden border-b border-border bg-surface-2"
         >
           <PDFThumbnail url={directUrl} className="h-full w-full" />
         </a>
       );
     }
-    
+
     if (isImageUrl(a.certificate_url)) {
       return (
         <a
           href={viewUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="block aspect-[3/2] overflow-hidden border-b border-border bg-surface-2"
+          className="block aspect-[16/10] overflow-hidden border-b border-border bg-surface-2"
         >
           <Image
             src={directUrl}
@@ -88,7 +89,7 @@ export function AchievementFilter({ items }: { items: Achievement[] }) {
             width={600}
             height={400}
             unoptimized={!isTrustedImageHost(directUrl)}
-            className="h-full w-full object-cover"
+            className="h-full w-full object-cover transition-transform duration-500 hover:scale-[1.03]"
           />
         </a>
       );
@@ -99,10 +100,10 @@ export function AchievementFilter({ items }: { items: Achievement[] }) {
         href={viewUrl}
         target="_blank"
         rel="noopener noreferrer"
-        className="flex aspect-[3/2] items-center justify-center gap-2 border-b border-border bg-surface-2 text-muted transition-colors hover:text-accent"
+        className="flex aspect-[16/10] items-center justify-center gap-2 border-b border-border bg-surface-2 text-muted transition-colors hover:text-accent"
       >
-        <FileText size={24} />
-        <span className="text-xs font-bold uppercase">View Certificate</span>
+        <FileText size={22} />
+        <span className="text-xs font-semibold">View certificate</span>
         <ExternalLink size={12} />
       </a>
     );
@@ -111,74 +112,75 @@ export function AchievementFilter({ items }: { items: Achievement[] }) {
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-wrap gap-2">
-        {filters.map((f, i) => (
+        {filters.map((f) => (
           <button
             key={f.key}
+            type="button"
             onClick={() => setActive(f.key)}
+            aria-pressed={active === f.key}
             className={cn(
-              "rounded-full border px-4 py-1.5 font-display text-xs font-bold uppercase tracking-wider transition-colors duration-200",
+              "rounded-full border px-4 py-1.5 text-xs font-medium transition-colors duration-150",
               active === f.key
                 ? "border-foreground bg-foreground text-background"
                 : "border-border bg-surface text-muted hover:border-foreground/30 hover:text-foreground"
             )}
           >
-            <span
-              className={cn(
-                "mr-1.5 font-mono",
-                active === f.key ? "text-on-accent/80" : "text-accent"
-              )}
-            >
-              {String(i + 1).padStart(2, "0")}.
-            </span>
             {f.label}
           </button>
         ))}
       </div>
 
-      <div className="grid gap-5 sm:grid-cols-2">
-        {filtered.map((a, i) => (
-          <div
-            key={a.id}
-            className="flex flex-col overflow-hidden rounded-2xl border border-border bg-surface transition-colors duration-200 hover:border-foreground/25"
-          >
-            {renderThumbnail(a)}
-            <div className="p-5">
-              <div className="flex items-center justify-between gap-3">
-                <AchievementBadge category={a.category} />
-                <span className="font-mono text-xs font-bold text-accent">
-                  {a.year}
-                </span>
-              </div>
-              <div className="flex items-start gap-3 mt-2">
-                <span className="mt-0.5 font-mono text-xs font-extrabold text-accent">
-                  #{String(i + 1).padStart(2, "0")}
-                </span>
-                <div className="min-w-0">
-                  <h3 className="font-display font-bold uppercase leading-snug tracking-tight text-foreground">
-                    {a.title}
-                  </h3>
-                  {a.event && <p className="mt-1 text-sm text-muted">{a.event}</p>}
+      {filtered.length > 0 ? (
+        <div className="grid gap-5 sm:grid-cols-2">
+          {filtered.map((a) => (
+            <article
+              key={a.id}
+              className="flex flex-col overflow-hidden rounded-2xl border border-border bg-surface transition-colors duration-200 hover:border-foreground/25"
+            >
+              {renderThumbnail(a)}
+              <div className="flex flex-1 flex-col p-5">
+                <div className="flex items-center justify-between gap-3">
+                  <AchievementBadge category={a.category} />
+                  <span className="font-mono text-[11px] text-muted">
+                    {a.year}
+                  </span>
                 </div>
+                <h3 className="mt-2.5 font-display text-[15px] font-bold leading-snug tracking-tight text-foreground">
+                  {a.title}
+                </h3>
+                {a.event && (
+                  <p className="mt-1 text-[13px] text-muted">{a.event}</p>
+                )}
+                {a.description && (
+                  <p className="mt-2.5 text-[13px] leading-relaxed text-muted">
+                    {a.description}
+                  </p>
+                )}
+                {a.certificate_url && (
+                  <a
+                    href={getViewUrl(
+                      a.certificate_url,
+                      isLocalPath(a.certificate_url)
+                        ? storagePublicUrl(a.certificate_url)
+                        : a.certificate_url
+                    )}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-auto inline-flex w-fit items-center gap-1.5 pt-4 text-xs font-semibold text-foreground transition-colors hover:text-accent"
+                  >
+                    <ExternalLink size={12} />
+                    View certificate
+                  </a>
+                )}
               </div>
-              {a.description && (
-                <p className="mt-2 text-sm leading-relaxed text-muted">{a.description}</p>
-              )}
-              {a.certificate_url && (
-                <a
-                  href={getViewUrl(a.certificate_url, isLocalPath(a.certificate_url) ? storagePublicUrl(a.certificate_url) : a.certificate_url)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-3 inline-flex w-fit items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-accent transition-colors hover:underline"
-                >
-                  <Award size={13} />
-                  Certificate
-                  <ExternalLink size={12} />
-                </a>
-              )}
-            </div>
-          </div>
-        ))}
-      </div>
+            </article>
+          ))}
+        </div>
+      ) : (
+        <p className="rounded-2xl border border-dashed border-border bg-surface/50 p-8 text-center text-sm text-muted">
+          Nothing in this category yet.
+        </p>
+      )}
     </div>
   );
 }

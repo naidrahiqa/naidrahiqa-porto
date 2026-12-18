@@ -70,31 +70,31 @@ export function GitHubOverview({
   const numberFormat = new Intl.NumberFormat("en-US");
 
   return (
-    <div className="mt-6 flex flex-col gap-5">
-      <div className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-4">
+    <div className="mt-6 flex flex-col gap-6">
+      <dl className="grid grid-cols-2 gap-x-6 gap-y-6 border-y border-border py-6 sm:grid-cols-4">
         {stats.map((stat) => (
-          <div key={stat.label} className="bg-surface px-4 py-3.5">
-            <p className="font-display text-xl font-extrabold tracking-tight text-foreground">
+          <div key={stat.label}>
+            <dd className="tnum font-display text-3xl font-extrabold tracking-tight text-foreground">
               {numberFormat.format(stat.value)}
-            </p>
-            <p className="mt-0.5 font-mono text-[9px] uppercase tracking-[0.16em] text-muted">
+            </dd>
+            <dt className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
               {stat.label}
-            </p>
+            </dt>
           </div>
         ))}
-      </div>
+      </dl>
 
       {languageCount > 0 && (
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted">
+            <span className="text-xs font-medium text-foreground">
               Language mix
             </span>
-            <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-muted">
+            <span className="font-mono text-[10px] text-muted">
               {lastSynced
                 ? `Synced ${formatRelativeTime(lastSynced)}`
                 : "Awaiting first sync"}
-              {memberSince ? ` / GitHub since ${memberSince}` : ""}
+              {memberSince ? ` · GitHub since ${memberSince}` : ""}
             </span>
           </div>
           <LanguageBar languages={totals} max={6} showLegend />

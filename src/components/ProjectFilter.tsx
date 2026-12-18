@@ -10,6 +10,12 @@ import type { Project } from "@/lib/types";
 const ALL = "All";
 const PAGE_SIZE = 9;
 
+const PILL_BASE =
+  "inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors duration-150";
+const PILL_ACTIVE = "border-foreground bg-foreground text-background";
+const PILL_IDLE =
+  "border-border bg-surface text-muted hover:border-foreground/30 hover:text-foreground";
+
 export function ProjectFilter({ projects }: { projects: Project[] }) {
   const [providerFilter, setProviderFilter] = useState<"all" | RepoProvider>(
     "all"
@@ -51,71 +57,69 @@ export function ProjectFilter({ projects }: { projects: Project[] }) {
 
   return (
     <div className="flex flex-col gap-5">
-      {showProviderTabs && (
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={() => {
-              setProviderFilter("all");
-              setActive(ALL);
-              setShowAll(false);
-            }}
-            className={cn(
-              "inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[11px] font-semibold transition-colors",
-              providerFilter === "all"
-                ? "border-foreground bg-foreground text-background"
-                : "border-border bg-surface text-muted hover:text-foreground"
-            )}
-          >
-            All Sources
-            <span className="font-mono text-[10px] opacity-70">
-              {projects.length}
-            </span>
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setProviderFilter("github");
-              setActive(ALL);
-              setShowAll(false);
-            }}
-            className={cn(
-              "inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[11px] font-semibold transition-colors",
-              providerFilter === "github"
-                ? "border-foreground bg-foreground text-background"
-                : "border-border bg-surface text-muted hover:text-foreground"
-            )}
-          >
-            <BrandIcon platform="github" size={12} />
-            GitHub
-            <span className="font-mono text-[10px] opacity-70">
-              {githubCount}
-            </span>
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              setProviderFilter("gitlab");
-              setActive(ALL);
-              setShowAll(false);
-            }}
-            className={cn(
-              "inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-[11px] font-semibold transition-colors",
-              providerFilter === "gitlab"
-                ? "border-foreground bg-foreground text-background"
-                : "border-border bg-surface text-muted hover:text-foreground"
-            )}
-          >
-            <BrandIcon platform="gitlab" size={12} />
-            GitLab
-            <span className="font-mono text-[10px] opacity-70">
-              {gitlabCount}
-            </span>
-          </button>
-        </div>
-      )}
-
       <div className="flex flex-wrap items-center gap-2">
+        {showProviderTabs && (
+          <>
+            <button
+              type="button"
+              onClick={() => {
+                setProviderFilter("all");
+                setActive(ALL);
+                setShowAll(false);
+              }}
+              aria-pressed={providerFilter === "all"}
+              className={cn(
+                PILL_BASE,
+                providerFilter === "all" ? PILL_ACTIVE : PILL_IDLE
+              )}
+            >
+              All sources
+              <span className="font-mono text-[10px] opacity-60">
+                {projects.length}
+              </span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setProviderFilter("github");
+                setActive(ALL);
+                setShowAll(false);
+              }}
+              aria-pressed={providerFilter === "github"}
+              className={cn(
+                PILL_BASE,
+                providerFilter === "github" ? PILL_ACTIVE : PILL_IDLE
+              )}
+            >
+              <BrandIcon platform="github" size={12} />
+              GitHub
+              <span className="font-mono text-[10px] opacity-60">
+                {githubCount}
+              </span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setProviderFilter("gitlab");
+                setActive(ALL);
+                setShowAll(false);
+              }}
+              aria-pressed={providerFilter === "gitlab"}
+              className={cn(
+                PILL_BASE,
+                providerFilter === "gitlab" ? PILL_ACTIVE : PILL_IDLE
+              )}
+            >
+              <BrandIcon platform="gitlab" size={12} />
+              GitLab
+              <span className="font-mono text-[10px] opacity-60">
+                {gitlabCount}
+              </span>
+            </button>
+            <span className="mx-1 hidden h-4 w-px bg-border sm:block" />
+          </>
+        )}
+
         {[ALL, ...languages].map((lang) => {
           const isActive = active === lang;
           return (
@@ -127,12 +131,7 @@ export function ProjectFilter({ projects }: { projects: Project[] }) {
                 setShowAll(false);
               }}
               aria-pressed={isActive}
-              className={cn(
-                "inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-[11px] font-semibold tracking-wide transition-colors duration-150",
-                isActive
-                  ? "border-foreground bg-foreground text-background"
-                  : "border-border bg-surface text-muted hover:border-foreground/30 hover:text-foreground"
-              )}
+              className={cn(PILL_BASE, isActive ? PILL_ACTIVE : PILL_IDLE)}
             >
               {lang !== ALL && (
                 <span
@@ -141,12 +140,7 @@ export function ProjectFilter({ projects }: { projects: Project[] }) {
                 />
               )}
               {lang}
-              <span
-                className={cn(
-                  "font-mono text-[10px]",
-                  isActive ? "text-background/60" : "text-muted/70"
-                )}
-              >
+              <span className="font-mono text-[10px] opacity-60">
                 {countFor(lang)}
               </span>
             </button>
@@ -165,7 +159,7 @@ export function ProjectFilter({ projects }: { projects: Project[] }) {
           <button
             type="button"
             onClick={() => setShowAll(true)}
-            className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-5 py-2.5 text-xs font-semibold text-foreground transition-colors hover:border-foreground/30"
+            className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-5 py-2.5 text-xs font-semibold text-foreground transition-colors hover:border-foreground/30 active:scale-[0.98]"
           >
             Show {remaining} more
             <span className="font-mono text-[10px] text-muted">
@@ -185,7 +179,7 @@ export function ProjectFilter({ projects }: { projects: Project[] }) {
                 .getElementById("repositories")
                 ?.scrollIntoView({ behavior: "smooth", block: "start" });
             }}
-            className="font-mono text-[10px] uppercase tracking-[0.16em] text-muted transition-colors hover:text-foreground"
+            className="text-xs font-medium text-muted transition-colors hover:text-foreground"
           >
             Show less
           </button>
