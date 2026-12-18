@@ -171,7 +171,7 @@ export default async function HomePage() {
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Link
               href="/projects"
-              className="group inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-3 text-sm font-semibold text-background transition-opacity duration-200 hover:opacity-90 active:scale-[0.98]"
+              className="group inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-3 text-sm font-semibold text-background transition-all duration-300 hover:-translate-y-0.5 hover:opacity-90 active:translate-y-0 active:scale-[0.98]"
             >
               Explore work
               <ArrowRight
@@ -181,7 +181,7 @@ export default async function HomePage() {
             </Link>
             <Link
               href="/contact"
-              className="inline-flex items-center rounded-full border border-border bg-surface px-6 py-3 text-sm font-semibold text-foreground transition-colors duration-200 hover:border-foreground/30 active:scale-[0.98]"
+              className="inline-flex items-center rounded-full border border-border bg-surface px-6 py-3 text-sm font-semibold text-foreground transition-all duration-300 hover:-translate-y-0.5 hover:border-foreground/30 active:translate-y-0 active:scale-[0.98]"
             >
               Get in touch
             </Link>
@@ -257,20 +257,22 @@ export default async function HomePage() {
       <section className="mt-20 sm:mt-24">
         <SectionHeading title="Stack" />
         <div className="mt-6 grid grid-cols-2 gap-x-8 gap-y-7 sm:mt-8 sm:grid-cols-3 lg:grid-cols-4">
-          {TECH.map((tech) => (
-            <div key={tech.name} className="group flex items-start gap-3">
-              <span className="mt-0.5 shrink-0 opacity-60 grayscale transition duration-200 group-hover:opacity-100 group-hover:grayscale-0">
-                <TechIcon name={tech.name} size={18} />
-              </span>
-              <div className="min-w-0">
-                <p className="font-display text-sm font-semibold tracking-tight text-foreground">
-                  {tech.name}
-                </p>
-                <p className="mt-0.5 text-xs leading-relaxed text-muted">
-                  {tech.desc}
-                </p>
+          {TECH.map((tech, i) => (
+            <ScrollReveal key={tech.name} delay={i * 35}>
+              <div className="group flex items-start gap-3">
+                <span className="mt-0.5 shrink-0 opacity-60 grayscale transition duration-300 group-hover:-translate-y-0.5 group-hover:opacity-100 group-hover:grayscale-0">
+                  <TechIcon name={tech.name} size={18} />
+                </span>
+                <div className="min-w-0">
+                  <p className="font-display text-sm font-semibold tracking-tight text-foreground">
+                    {tech.name}
+                  </p>
+                  <p className="mt-0.5 text-xs leading-relaxed text-muted">
+                    {tech.desc}
+                  </p>
+                </div>
               </div>
-            </div>
+            </ScrollReveal>
           ))}
         </div>
       </section>
@@ -344,8 +346,9 @@ export default async function HomePage() {
             Weekly notes from the PKL internship: installation work, network
             surveys, and what the field actually looks like day to day.
           </p>
-          <div className="mt-6 flex flex-col">
-            {pklPosts.map((post) => {
+          <ScrollReveal>
+            <div className="mt-6 flex flex-col">
+              {pklPosts.map((post) => {
               const project = post as Project;
               const cover = project.cover_image
                 ? resolveImageUrl(project.cover_image)
@@ -384,7 +387,8 @@ export default async function HomePage() {
                 </Link>
               );
             })}
-          </div>
+            </div>
+          </ScrollReveal>
         </section>
       )}
 
@@ -410,7 +414,7 @@ export default async function HomePage() {
           <div className="mt-6 grid gap-5 sm:mt-8 sm:grid-cols-2">
             {achievements.map((a, i) => (
               <ScrollReveal key={a.id} delay={i * 60}>
-                <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface transition-colors duration-200 hover:border-foreground/25">
+                <article className="card-lift flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface hover:border-foreground/25">
                   {a.certificate_url && (
                     <a
                       href={a.certificate_url}
@@ -482,7 +486,7 @@ export default async function HomePage() {
             <div className="flex flex-wrap items-center gap-3">
               <Link
                 href="/contact"
-                className="group inline-flex items-center gap-2 rounded-full bg-background px-6 py-3 text-sm font-semibold text-foreground transition-opacity duration-200 hover:opacity-90 active:scale-[0.98]"
+                className="group inline-flex items-center gap-2 rounded-full bg-background px-6 py-3 text-sm font-semibold text-foreground transition-all duration-300 hover:-translate-y-0.5 hover:opacity-90 active:translate-y-0 active:scale-[0.98]"
               >
                 Get in touch
                 <ArrowRight

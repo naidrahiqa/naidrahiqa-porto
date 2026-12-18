@@ -28,7 +28,7 @@ export function SocialLink({
       href={href}
       target={platform === "email" ? undefined : "_blank"}
       rel={platform === "email" ? undefined : "noopener noreferrer"}
-      className="group flex items-center gap-4 rounded-2xl border border-border bg-surface p-4 transition-colors duration-200 hover:border-foreground/25"
+      className="card-lift group flex items-center gap-4 rounded-2xl border border-border bg-surface p-4 hover:border-foreground/25"
     >
       <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent-fill text-accent">
         <BrandIcon platform={platform} size={18} />

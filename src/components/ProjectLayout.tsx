@@ -212,7 +212,7 @@ export function ProjectLayout({
         <div className="flex flex-col gap-8">
           {video}
           {!video && cover && (
-            <div className="overflow-hidden rounded-2xl border border-border bg-surface">
+            <div className="group overflow-hidden rounded-2xl border border-border bg-surface">
               <button
                 type="button"
                 onClick={() => setCoverLightbox(true)}
@@ -225,7 +225,7 @@ export function ProjectLayout({
                     fill
                     sizes="(max-width: 768px) 100vw, 768px"
                     unoptimized={!isTrustedImageHost(cover)}
-                    className="object-cover"
+                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
                   />
                 </div>
               </button>

@@ -127,7 +127,7 @@ export function ProjectCard({
   return (
     <Link
       href={`/projects/${project.slug}`}
-      className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface transition-colors duration-200 hover:border-foreground/25"
+      className="card-lift group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface hover:border-foreground/25"
     >
       <ProjectThumb project={project} />
 
@@ -184,7 +184,7 @@ export function FeaturedProject({ project }: { project: Project }) {
   return (
     <Link
       href={`/projects/${project.slug}`}
-      className="group grid overflow-hidden rounded-2xl border border-border bg-surface transition-colors duration-200 hover:border-foreground/25 md:grid-cols-[1.25fr_1fr]"
+      className="card-lift group grid overflow-hidden rounded-2xl border border-border bg-surface hover:border-foreground/25 md:grid-cols-[1.25fr_1fr]"
     >
       <div className="relative aspect-[16/10] overflow-hidden bg-surface-2 md:aspect-auto md:min-h-[320px]">
         {imgSrc ? (
@@ -272,7 +272,7 @@ export function RepoCard({ project }: { project: Project }) {
   return (
     <Link
       href={`/projects/${project.slug}`}
-      className="group flex h-full flex-col rounded-2xl border border-border bg-surface p-5 transition-colors duration-200 hover:border-foreground/25"
+      className="card-lift group flex h-full flex-col rounded-2xl border border-border bg-surface p-5 hover:border-foreground/25"
     >
       <div className="flex items-start justify-between gap-3">
         <h3
@@ -408,7 +408,7 @@ export function SubjectRow({
   return (
     <Link
       href={`/projects/school/${cls}/${slug}`}
-      className="group flex items-center justify-between gap-4 rounded-2xl border border-border bg-surface px-5 py-4 transition-colors duration-200 hover:border-foreground/25"
+      className="card-lift group flex items-center justify-between gap-4 rounded-2xl border border-border bg-surface px-5 py-4 hover:border-foreground/25"
     >
       <div className="min-w-0">
         <h3 className="break-words font-display text-[15px] font-bold tracking-tight text-foreground transition-colors group-hover:text-accent">

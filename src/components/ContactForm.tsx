@@ -137,7 +137,7 @@ export function ContactForm() {
         className={cn(
           "inline-flex w-fit items-center justify-center gap-2 rounded-full bg-foreground px-6 py-3",
           "text-sm font-semibold text-background",
-          "transition-all duration-200 hover:opacity-90 active:scale-[0.98]",
+          "transition-all duration-300 hover:-translate-y-0.5 hover:opacity-90 active:translate-y-0 active:scale-[0.98]",
           "disabled:pointer-events-none disabled:opacity-50"
         )}
       >

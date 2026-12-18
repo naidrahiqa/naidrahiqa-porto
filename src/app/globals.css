@@ -93,6 +93,16 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
 ::selection {
   background: color-mix(in srgb, var(--accent) 22%, transparent);
 }
@@ -115,19 +125,31 @@ body {
 
 /* Page backdrop */
 .grid-bg {
-  background: radial-gradient(
-    circle 900px at 50% -10%,
-    rgba(20, 20, 22, 0.025),
-    transparent 70%
-  );
+  background:
+    radial-gradient(
+      680px 420px at 12% 0%,
+      color-mix(in srgb, var(--accent) 6%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      circle 900px at 55% -10%,
+      rgba(20, 20, 22, 0.028),
+      transparent 72%
+    );
 }
 
 .dark .grid-bg {
-  background: radial-gradient(
-    circle 900px at 50% -10%,
-    rgba(255, 255, 255, 0.03),
-    transparent 70%
-  );
+  background:
+    radial-gradient(
+      680px 420px at 12% 0%,
+      color-mix(in srgb, var(--accent) 9%, transparent),
+      transparent 70%
+    ),
+    radial-gradient(
+      circle 900px at 55% -10%,
+      rgba(255, 255, 255, 0.035),
+      transparent 72%
+    );
 }
 
 /* Glass surfaces */
@@ -189,15 +211,39 @@ body {
 /* Scroll reveal */
 .reveal {
   opacity: 0;
-  transform: translateY(14px);
+  transform: translateY(18px) scale(0.995);
   transition:
-    opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .reveal.revealed {
   opacity: 1;
-  transform: translateY(0);
+  transform: translateY(0) scale(1);
+}
+
+/* Soft lift for interactive cards */
+.card-lift {
+  transition:
+    transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.25s ease,
+    box-shadow 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.25s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card-lift:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 22px 46px -30px rgba(20, 20, 22, 0.35);
+  }
+
+  .dark .card-lift:hover {
+    box-shadow: 0 22px 46px -28px rgba(0, 0, 0, 0.7);
+  }
+}
+
+.card-lift:active {
+  transform: translateY(-1px) scale(0.995);
 }
 
 /* Scroll progress, CSS scroll-driven (no scroll listener) */

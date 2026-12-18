@@ -135,7 +135,7 @@ export function AchievementFilter({ items }: { items: Achievement[] }) {
           {filtered.map((a) => (
             <article
               key={a.id}
-              className="flex flex-col overflow-hidden rounded-2xl border border-border bg-surface transition-colors duration-200 hover:border-foreground/25"
+              className="card-lift group flex flex-col overflow-hidden rounded-2xl border border-border bg-surface hover:border-foreground/25"
             >
               {renderThumbnail(a)}
               <div className="flex flex-1 flex-col p-5">

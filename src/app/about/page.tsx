@@ -189,7 +189,8 @@ export default async function AboutPage() {
       </div>
 
       {stack.length > 0 && (
-        <section className="grid gap-8 border-t border-border pt-10 lg:grid-cols-[220px_1fr] lg:gap-16">
+        <ScrollReveal>
+          <section className="grid gap-8 border-t border-border pt-10 lg:grid-cols-[220px_1fr] lg:gap-16">
           <div>
             <h2 className="font-display text-xl font-bold tracking-tight text-foreground">
               Language mix
@@ -218,11 +219,13 @@ export default async function AboutPage() {
               </div>
             ))}
           </div>
-        </section>
+          </section>
+        </ScrollReveal>
       )}
 
-      <section className="flex flex-col">
-        {[
+      <ScrollReveal>
+        <section className="flex flex-col">
+          {[
           {
             href: "/projects",
             label: "Work & repositories",
@@ -258,7 +261,8 @@ export default async function AboutPage() {
             </span>
           </Link>
         ))}
-      </section>
+        </section>
+      </ScrollReveal>
     </div>
   );
 }

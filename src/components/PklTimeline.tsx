@@ -235,7 +235,7 @@ export function PklTimeline({ items }: { items: Project[] }) {
 
                 <Link
                   href={`/projects/${project.slug}`}
-                  className="group flex flex-col gap-5 overflow-hidden rounded-2xl border border-border bg-surface p-5 transition-colors duration-200 hover:border-foreground/25 sm:flex-row sm:items-start sm:p-6"
+                  className="card-lift group flex flex-col gap-5 overflow-hidden rounded-2xl border border-border bg-surface p-5 hover:border-foreground/25 sm:flex-row sm:items-start sm:p-6"
                 >
                   <div className="flex min-w-0 flex-1 flex-col">
                     <div className="flex flex-wrap items-center gap-2.5 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
