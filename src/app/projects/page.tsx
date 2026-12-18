@@ -5,7 +5,7 @@ import { ArrowRight, ArrowUpRight, BookOpen } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { CLASS_LEVELS } from "@/lib/utils";
 import { isPklProject, PKL_DEFAULT_CLASS } from "@/lib/pkl";
-import { ClassCard, ProjectCard } from "@/components/cards";
+import { ClassCard, FeaturedProject, ProjectCard } from "@/components/cards";
 import { ProjectFilter } from "@/components/ProjectFilter";
 import { GitHubOverview } from "@/components/GitHubOverview";
 import { BrandIcon } from "@/components/BrandIcon";
@@ -84,8 +84,47 @@ export default async function ProjectsPage() {
         </p>
       </header>
 
+      <nav
+        aria-label="Project sections"
+        className="mt-8 flex flex-wrap items-center gap-2"
+      >
+        {classes.length > 0 && (
+          <a
+            href="#school"
+            className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-1.5 text-xs font-medium text-muted transition-colors hover:border-foreground/30 hover:text-foreground"
+          >
+            School
+            <span className="font-mono text-[10px] opacity-60">
+              {school.length}
+            </span>
+          </a>
+        )}
+        {repos.length > 0 && (
+          <a
+            href="#repositories"
+            className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-1.5 text-xs font-medium text-muted transition-colors hover:border-foreground/30 hover:text-foreground"
+          >
+            Repositories
+            <span className="font-mono text-[10px] opacity-60">
+              {repos.length}
+            </span>
+          </a>
+        )}
+        {localBuilds.length > 0 && (
+          <a
+            href="#builds"
+            className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-1.5 text-xs font-medium text-muted transition-colors hover:border-foreground/30 hover:text-foreground"
+          >
+            Builds &amp; notes
+            <span className="font-mono text-[10px] opacity-60">
+              {localBuilds.length}
+            </span>
+          </a>
+        )}
+      </nav>
+
       {classes.length > 0 && (
-        <section className="mt-16">
+        <section id="school" className="mt-16 scroll-mt-24">
           <SectionRow
             title="School"
             action={
@@ -151,7 +190,7 @@ export default async function ProjectsPage() {
       )}
 
       {repos.length > 0 && (
-        <section id="repositories" className="mt-20">
+        <section id="repositories" className="mt-20 scroll-mt-24">
           <SectionRow
             title={repoTitle}
             action={
@@ -201,7 +240,7 @@ export default async function ProjectsPage() {
       )}
 
       {localBuilds.length > 0 && (
-        <section className="mt-20">
+        <section id="builds" className="mt-20 scroll-mt-24">
           <SectionRow
             title="Builds & notes"
             action={
@@ -214,11 +253,17 @@ export default async function ProjectsPage() {
           <p className="mt-5 max-w-xl text-sm leading-relaxed text-muted">
             Local builds, experiments, and writeups shared on Telegram.
           </p>
-          <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {localBuilds.map((project) => (
-              <ProjectCard key={project.id} project={project} />
-            ))}
-          </div>
+          {localBuilds.length === 1 ? (
+            <div className="mt-6">
+              <FeaturedProject project={localBuilds[0]} />
+            </div>
+          ) : (
+            <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+              {localBuilds.map((project) => (
+                <ProjectCard key={project.id} project={project} />
+              ))}
+            </div>
+          )}
         </section>
       )}
 

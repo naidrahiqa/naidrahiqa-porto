@@ -211,6 +211,34 @@ export function ProjectLayout({
       return (
         <div className="flex flex-col gap-8">
           {video}
+          {!video && cover && (
+            <div className="overflow-hidden rounded-2xl border border-border bg-surface">
+              <button
+                type="button"
+                onClick={() => setCoverLightbox(true)}
+                className="block w-full text-left"
+              >
+                <div className="relative aspect-[16/9] w-full">
+                  <Image
+                    src={cover}
+                    alt={project.title}
+                    fill
+                    sizes="(max-width: 768px) 100vw, 768px"
+                    unoptimized={!isTrustedImageHost(cover)}
+                    className="object-cover"
+                  />
+                </div>
+              </button>
+            </div>
+          )}
+          {coverLightbox && cover && (
+            <ImageLightbox
+              src={cover}
+              alt={project.title}
+              href={coverHref || undefined}
+              onClose={() => setCoverLightbox(false)}
+            />
+          )}
           <ProjectGallery media={unembeddedMedia} />
           {contentElement}
         </div>

@@ -137,11 +137,17 @@ export default async function ProjectDetailPage({
 
   const repoHomepage = normalizeHomepage(resolvedProject.repo_homepage);
   const isRepoProject = Boolean(resolvedProject.repo_name);
+  const isLocalBuild =
+    resolvedProject.category === "personal" && !resolvedProject.repo_name;
 
   return (
     <div
       className={`mx-auto flex flex-col gap-8 pt-12 sm:pt-16 ${
-        isRepoProject ? "max-w-4xl" : "max-w-2xl"
+        isRepoProject
+          ? "max-w-4xl"
+          : isLocalBuild
+            ? "max-w-3xl"
+            : "max-w-2xl"
       }`}
     >
       {/* Back */}
