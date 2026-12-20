@@ -1,13 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { Check, Send } from "lucide-react";
+import { Check } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const FIELD_CLASS =
-  "w-full rounded-xl border border-border bg-surface px-4 py-3 text-sm text-foreground placeholder:text-muted transition-colors focus:border-accent/60 focus:outline-none focus:ring-2 focus:ring-accent/15";
+  "w-full rounded-xl border border-border bg-surface px-[18px] text-[13px] leading-4 text-foreground placeholder:text-muted transition-colors focus:border-accent/60 focus:outline-none focus:ring-2 focus:ring-accent/15";
 
-const LABEL_CLASS = "mb-1.5 block text-[13px] font-medium text-foreground";
+const LABEL_CLASS = "mb-[7px] block text-xs font-medium leading-[15px] text-foreground";
 
 export function ContactForm() {
   const [sending, setSending] = useState(false);
@@ -79,7 +79,7 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+    <form onSubmit={handleSubmit} className="flex flex-col gap-[22px]">
       <div>
         <label htmlFor="name" className={LABEL_CLASS}>
           Name
@@ -91,7 +91,7 @@ export function ContactForm() {
           required
           maxLength={100}
           placeholder="Your name"
-          className={FIELD_CLASS}
+          className={cn(FIELD_CLASS, "h-11")}
         />
       </div>
 
@@ -106,7 +106,7 @@ export function ContactForm() {
           required
           maxLength={200}
           placeholder="you@example.com"
-          className={FIELD_CLASS}
+          className={cn(FIELD_CLASS, "h-11")}
         />
       </div>
 
@@ -121,7 +121,7 @@ export function ContactForm() {
           maxLength={2000}
           rows={5}
           placeholder="Tell me about your project, question, or just say hi..."
-          className={cn(FIELD_CLASS, "resize-none")}
+          className={cn(FIELD_CLASS, "min-h-[138px] resize-none py-4")}
         />
       </div>
 
@@ -135,13 +135,12 @@ export function ContactForm() {
         type="submit"
         disabled={sending}
         className={cn(
-          "inline-flex w-fit items-center justify-center gap-2 rounded-full bg-foreground px-6 py-3",
+          "inline-flex h-[46px] w-fit items-center justify-center rounded-full bg-foreground px-8",
           "text-sm font-semibold text-background",
           "transition-all duration-300 hover:-translate-y-0.5 hover:opacity-90 active:translate-y-0 active:scale-[0.98]",
           "disabled:pointer-events-none disabled:opacity-50"
         )}
       >
-        <Send size={15} />
         {sending ? "Sending..." : "Send message"}
       </button>
     </form>

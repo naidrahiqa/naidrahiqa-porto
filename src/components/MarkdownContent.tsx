@@ -6,11 +6,43 @@ import remarkGfm from "remark-gfm";
 import { resolveImageUrl } from "@/lib/utils";
 import { ImageLightbox } from "@/components/ImageLightbox";
 
-export function MarkdownContent({ content }: { content: string }) {
+type MarkdownVariant =
+  | "default"
+  | "home-lead"
+  | "home-body"
+  | "about-lead"
+  | "about-body"
+  | "detail";
+
+const BASE_PROSE =
+  "prose dark:prose-invert max-w-none prose-headings:font-display prose-headings:font-bold prose-headings:tracking-tight prose-headings:text-foreground prose-strong:text-foreground prose-a:text-accent prose-a:no-underline hover:prose-a:underline prose-blockquote:border-accent prose-blockquote:text-muted prose-code:text-accent prose-pre:bg-surface prose-pre:border prose-pre:border-border prose-pre:rounded-xl";
+
+const VARIANT_PROSE: Record<MarkdownVariant, string> = {
+  default:
+    "prose-h1:text-[26px] prose-h1:leading-[32px] prose-h2:text-[18px] prose-h2:leading-[22px] sm:prose-h2:text-[22px] sm:prose-h2:leading-[27px] prose-h2:tracking-[-0.01em] prose-h3:text-base prose-h3:leading-5 prose-p:text-[13px] prose-p:leading-[22px] sm:prose-p:text-[15px] sm:prose-p:leading-[26px] prose-p:text-muted prose-li:text-[13px] prose-li:leading-[22px] sm:prose-li:text-[15px] sm:prose-li:leading-[26px] prose-li:text-muted prose-ul:my-2 prose-ol:my-2",
+  "home-lead":
+    "prose-p:text-[13px] prose-p:leading-[21px] sm:prose-p:text-[15px] sm:prose-p:leading-[26px] prose-p:text-muted prose-li:text-[13px] prose-li:leading-[21px] sm:prose-li:text-[15px] sm:prose-li:leading-[26px] prose-li:text-muted",
+  "home-body":
+    "prose-h2:mt-0 prose-h2:text-[15px] prose-h2:font-semibold prose-h2:leading-snug prose-h3:mt-0 prose-h3:text-sm prose-h3:font-semibold prose-p:text-sm prose-p:leading-[23px] prose-p:text-muted prose-li:text-sm prose-li:leading-[23px] prose-li:text-muted",
+  "about-lead":
+    "prose-p:text-lg prose-p:leading-[30px] prose-p:tracking-[-0.012em] prose-p:text-muted sm:prose-p:text-xl sm:prose-p:leading-8 prose-li:text-lg prose-li:leading-8 prose-li:text-muted",
+  "about-body":
+    "prose-p:text-[13px] prose-p:leading-[21px] prose-p:text-muted prose-li:text-[13px] prose-li:leading-[21px] prose-li:text-muted",
+  detail:
+    "prose-h2:mt-0 prose-h2:mb-3 prose-h2:text-[22px] prose-h2:leading-[27px] prose-h3:mt-5 prose-h3:text-base prose-p:text-[13px] prose-p:leading-[22px] sm:prose-p:text-[15px] sm:prose-p:leading-[26px] prose-p:text-muted prose-li:text-[13px] prose-li:leading-[22px] sm:prose-li:text-[15px] sm:prose-li:leading-[26px] prose-li:text-muted prose-ul:my-2 prose-ol:my-2",
+};
+
+export function MarkdownContent({
+  content,
+  variant = "default",
+}: {
+  content: string;
+  variant?: MarkdownVariant;
+}) {
   const [lightbox, setLightbox] = useState<{ src: string; alt: string } | null>(null);
 
   return (
-    <div className="prose dark:prose-invert max-w-none prose-headings:font-display prose-headings:font-bold prose-headings:tracking-tight prose-headings:text-foreground prose-h1:text-2xl prose-h2:text-xl prose-h3:text-lg prose-p:text-[15px] prose-p:leading-7 prose-p:text-muted prose-strong:text-foreground prose-li:text-muted prose-a:text-accent prose-a:no-underline hover:prose-a:underline prose-blockquote:border-accent prose-blockquote:text-muted prose-code:text-accent prose-pre:bg-surface prose-pre:border prose-pre:border-border prose-pre:rounded-xl">
+    <div className={`${BASE_PROSE} ${VARIANT_PROSE[variant]}`}>
       <ReactMarkdown
         remarkPlugins={[remarkGfm]}
         components={{

@@ -70,14 +70,14 @@ export function GitHubOverview({
   const numberFormat = new Intl.NumberFormat("en-US");
 
   return (
-    <div className="mt-6 flex flex-col gap-6">
-      <dl className="grid grid-cols-2 gap-x-6 gap-y-6 border-y border-border py-6 sm:grid-cols-4">
+    <div className="mt-7 flex flex-col gap-[18px]">
+      <dl className="grid grid-cols-2 gap-x-6 gap-y-5 border-y border-border py-4 sm:grid-cols-4 sm:gap-y-0">
         {stats.map((stat) => (
           <div key={stat.label}>
-            <dd className="tnum font-display text-3xl font-extrabold tracking-tight text-foreground">
+            <dd className="tnum font-display text-[32px] font-bold leading-9 tracking-[-0.015em] text-foreground">
               {numberFormat.format(stat.value)}
             </dd>
-            <dt className="mt-1 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+            <dt className="mt-1 font-mono text-[9.5px] font-medium uppercase leading-[13px] tracking-[0.1em] text-muted">
               {stat.label}
             </dt>
           </div>
@@ -87,10 +87,10 @@ export function GitHubOverview({
       {languageCount > 0 && (
         <div className="flex flex-col gap-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-xs font-medium text-foreground">
+            <span className="text-xs font-medium leading-4 text-foreground">
               Language mix
             </span>
-            <span className="font-mono text-[10px] text-muted">
+            <span className="font-mono text-[10px] leading-[14px] text-muted">
               {lastSynced
                 ? `Synced ${formatRelativeTime(lastSynced)}`
                 : "Awaiting first sync"}

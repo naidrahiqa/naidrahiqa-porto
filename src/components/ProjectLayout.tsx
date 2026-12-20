@@ -3,7 +3,12 @@
 import { useState } from "react";
 import Image from "next/image";
 import { ExternalLink } from "lucide-react";
-import { resolveImageUrl, getSourceHref, isTrustedImageHost } from "@/lib/utils";
+import {
+  cn,
+  resolveImageUrl,
+  getSourceHref,
+  isTrustedImageHost,
+} from "@/lib/utils";
 import { MarkdownContent } from "@/components/MarkdownContent";
 import { VideoEmbed } from "@/components/VideoEmbed";
 import { ProjectGallery } from "@/components/ProjectGallery";
@@ -12,6 +17,7 @@ import {
   isStructuredSchoolProject,
   SchoolProjectView,
 } from "@/components/SchoolProjectView";
+import { parseBuildContent } from "@/lib/project-content";
 import type { Project, ProjectMedia } from "@/lib/types";
 
 function MasonryGallery({ media }: { media: ProjectMedia[] }) {
@@ -145,6 +151,113 @@ export function ProjectLayout({
     return true;
   });
 
+  const coverBlock = cover ? (
+    <>
+      <div className="group overflow-hidden rounded-[18px] bg-surface-2 sm:rounded-3xl">
+        <button
+          type="button"
+          onClick={() => setCoverLightbox(true)}
+          className="block w-full text-left"
+        >
+          <div className="relative aspect-[768/430] w-full">
+            <Image
+              src={cover}
+              alt={project.title}
+              fill
+              sizes="(max-width: 768px) 100vw, 768px"
+              unoptimized={!isTrustedImageHost(cover)}
+              className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
+            />
+          </div>
+        </button>
+      </div>
+      {coverLightbox && (
+        <ImageLightbox
+          src={cover}
+          alt={project.title}
+          href={coverHref || undefined}
+          onClose={() => setCoverLightbox(false)}
+        />
+      )}
+    </>
+  ) : null;
+
+  const buildContent = !structuredData
+    ? parseBuildContent(project.content)
+    : null;
+
+  if (buildContent) {
+    return (
+      <div className="flex flex-col gap-10">
+        {coverBlock}
+        {video}
+        {buildContent.sections.map((section, index) => (
+          <section key={`${section.heading}-${index}`} className="flex flex-col">
+            <h2 className="font-display text-[18px] font-bold leading-[22px] tracking-[-0.01em] text-foreground sm:text-[22px] sm:leading-[27px]">
+              {section.heading}
+            </h2>
+            {section.detail ? (
+              <dl className="mt-3.5 grid max-w-[700px] grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-border">
+                {section.detail.map((item, itemIndex) => (
+                  <div
+                    key={`${item.label}-${itemIndex}`}
+                    className="min-w-0 bg-surface px-4 py-3.5 sm:px-6 sm:py-4"
+                  >
+                    <dt className="font-mono text-[8.5px] font-medium uppercase leading-[12px] tracking-[0.1em] text-muted sm:text-[9.5px] sm:leading-[13px]">
+                      {item.label}
+                    </dt>
+                    <dd className="mt-1.5 break-words text-xs font-semibold leading-[15px] text-foreground sm:mt-2 sm:text-sm sm:leading-[18px]">
+                      {item.value}
+                    </dd>
+                  </div>
+                ))}
+                {section.detail.length % 2 === 1 && (
+                  <div aria-hidden className="bg-surface" />
+                )}
+              </dl>
+            ) : section.links ? (
+              <div className="mt-4 grid max-w-[700px] grid-cols-1 gap-x-4 gap-y-2.5 sm:grid-cols-2">
+                {section.links.map((link, linkIndex) => {
+                  const highlighted = linkIndex === 1;
+                  return (
+                    <a
+                      key={`${link.href}-${linkIndex}`}
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={cn(
+                        "flex h-11 items-center justify-between gap-3 rounded-xl border px-[18px] text-[13px] font-semibold leading-[17px] transition-colors",
+                        highlighted
+                          ? "border-accent-fill bg-accent-fill text-accent hover:border-accent/30"
+                          : "border-border bg-surface text-foreground hover:border-foreground/25"
+                      )}
+                    >
+                      <span className="truncate">{link.label}</span>
+                      <span
+                        aria-hidden
+                        className={cn(
+                          "shrink-0 text-[15px] font-normal leading-none",
+                          highlighted ? "text-accent" : "text-muted"
+                        )}
+                      >
+                        ↗
+                      </span>
+                    </a>
+                  );
+                })}
+              </div>
+            ) : (
+              <div className="mt-3">
+                <MarkdownContent content={section.body} variant="detail" />
+              </div>
+            )}
+          </section>
+        ))}
+        <ProjectGallery media={unembeddedMedia} />
+      </div>
+    );
+  }
+
   switch (project.layout) {
     case "text-first":
       return (
@@ -165,34 +278,7 @@ export function ProjectLayout({
     case "cover-hero":
       return (
         <div className="flex flex-col gap-8">
-          {cover && (
-            <div className="overflow-hidden rounded-2xl border border-border bg-surface">
-              <button
-                type="button"
-                onClick={() => setCoverLightbox(true)}
-                className="block w-full text-left"
-              >
-                <div className="relative aspect-[16/9] w-full">
-                  <Image
-                    src={cover}
-                    alt={project.title}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 768px"
-                    unoptimized={!isTrustedImageHost(cover)}
-                    className="object-cover"
-                  />
-                </div>
-              </button>
-            </div>
-          )}
-          {coverLightbox && cover && (
-            <ImageLightbox
-              src={cover}
-              alt={project.title}
-              href={coverHref || undefined}
-              onClose={() => setCoverLightbox(false)}
-            />
-          )}
+          {coverBlock}
           <ProjectGallery media={unembeddedMedia} />
           {video}
           {contentElement}
@@ -211,34 +297,7 @@ export function ProjectLayout({
       return (
         <div className="flex flex-col gap-8">
           {video}
-          {!video && cover && (
-            <div className="group overflow-hidden rounded-2xl border border-border bg-surface">
-              <button
-                type="button"
-                onClick={() => setCoverLightbox(true)}
-                className="block w-full text-left"
-              >
-                <div className="relative aspect-[16/9] w-full">
-                  <Image
-                    src={cover}
-                    alt={project.title}
-                    fill
-                    sizes="(max-width: 768px) 100vw, 768px"
-                    unoptimized={!isTrustedImageHost(cover)}
-                    className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
-                  />
-                </div>
-              </button>
-            </div>
-          )}
-          {coverLightbox && cover && (
-            <ImageLightbox
-              src={cover}
-              alt={project.title}
-              href={coverHref || undefined}
-              onClose={() => setCoverLightbox(false)}
-            />
-          )}
+          {!video && coverBlock}
           <ProjectGallery media={unembeddedMedia} />
           {contentElement}
         </div>

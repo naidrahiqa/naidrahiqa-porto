@@ -1,19 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
+import { ArrowRight, GitFork, Star } from "lucide-react";
 import {
-  ArrowRight,
-  ArrowUpRight,
-  CircleDot,
-  GitFork,
-  Scale,
-  Star,
-  Tag,
-  Trophy,
-  GraduationCap,
-  MessageSquare,
-} from "lucide-react";
-import {
-  formatRelativeTime,
   isTrustedImageHost,
   languageColor,
   resolveImageUrl,
@@ -30,11 +18,9 @@ function resolveCover(cover: string | null | undefined): string | null {
 function GridFallback({
   label,
   language,
-  stars,
 }: {
   label: string;
   language?: string | null;
-  stars?: number | null;
 }) {
   return (
     <>
@@ -44,22 +30,14 @@ function GridFallback({
         style={{
           backgroundImage:
             "linear-gradient(to right, var(--border) 1px, transparent 1px), linear-gradient(to bottom, var(--border) 1px, transparent 1px)",
-          backgroundSize: "32px 32px",
+          backgroundSize: "24px 24px",
         }}
       />
-      <div className="relative flex h-full flex-col justify-between p-5">
-        <div className="flex items-center justify-between gap-3">
-          <span className="min-w-0 truncate font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
-            {label}
-          </span>
-          {(stars ?? 0) > 0 && (
-            <span className="inline-flex shrink-0 items-center gap-1 font-mono text-[10px] text-muted">
-              <Star size={11} />
-              {stars}
-            </span>
-          )}
-        </div>
-        <span className="inline-flex w-fit items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
+      <div className="relative flex h-full flex-col justify-between p-4">
+        <span className="min-w-0 truncate font-mono text-[9px] uppercase tracking-[0.1em] text-muted">
+          {label}
+        </span>
+        <span className="inline-flex w-fit items-center gap-1.5 rounded-full border border-border bg-surface px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.08em] text-muted">
           <span
             className="h-1.5 w-1.5 rounded-full"
             style={{
@@ -86,7 +64,7 @@ function ProjectThumb({ project }: { project: Project }) {
   const imgSrc = resolveCover(project.cover_image);
 
   return (
-    <div className="relative aspect-[16/10] overflow-hidden border-b border-border bg-surface-2">
+    <div className="relative h-[114px] shrink-0 overflow-hidden border-b border-border bg-surface-2">
       {imgSrc ? (
         <Image
           src={imgSrc}
@@ -97,18 +75,10 @@ function ProjectThumb({ project }: { project: Project }) {
           className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
         />
       ) : (
-        <>
-          <GridFallback
-            label={project.repo_name ?? project.subject ?? "Project"}
-            language={project.language}
-            stars={project.repo_stars}
-          />
-          <div className="absolute inset-0 flex items-center justify-center p-6">
-            <span className="line-clamp-2 text-center font-display text-lg font-bold tracking-tight text-foreground/75">
-              {project.title}
-            </span>
-          </div>
-        </>
+        <GridFallback
+          label={project.repo_name ?? project.subject ?? "Project"}
+          language={project.language}
+        />
       )}
     </div>
   );
@@ -131,62 +101,65 @@ export function ProjectCard({
     >
       <ProjectThumb project={project} />
 
-      <div className="flex flex-1 flex-col p-5">
-        <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
-          <span>{meta}</span>
+      <div className="flex flex-1 flex-col p-4">
+        <div className="flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.1em] text-muted">
+          <span className="truncate">{meta}</span>
           {subLabel && subLabel.toLowerCase() !== meta.toLowerCase() && (
             <>
-              <span className="h-px w-3 bg-border" />
-              <span>{subLabel}</span>
+              <span className="h-px w-2.5 shrink-0 bg-border" />
+              <span className="truncate">{subLabel}</span>
             </>
           )}
         </div>
 
-        <h3 className="mt-2 font-display text-[15px] font-bold leading-snug tracking-tight text-foreground transition-colors group-hover:text-accent">
+        <h3 className="mt-1.5 line-clamp-2 font-display text-[15px] font-semibold leading-snug tracking-tight text-foreground transition-colors group-hover:text-accent">
           {project.title}
         </h3>
 
-        <p className="mt-2 line-clamp-2 text-[13px] leading-relaxed text-muted">
+        <p className="mt-1.5 line-clamp-2 text-xs leading-[17px] text-muted">
           {project.description}
         </p>
 
-        <div className="mt-auto flex items-center justify-between gap-3 pt-5">
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-foreground">
-            {cta}
-            <ArrowRight
-              size={13}
-              className="transition-transform duration-200 group-hover:translate-x-1"
-            />
+        <span className="mt-auto inline-flex items-center gap-1.5 pt-3 text-[11.5px] font-semibold text-foreground transition-colors group-hover:text-accent">
+          {cta}
+          <span
+            aria-hidden
+            className="inline-block transition-transform duration-200 group-hover:translate-x-0.5"
+          >
+            →
           </span>
-          {project.repo_name && (
-            <span className="flex items-center gap-2 font-mono text-[10px] text-muted">
-              <span className="inline-flex items-center gap-1">
-                <Star size={11} />
-                {project.repo_stars ?? 0}
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <GitFork size={11} />
-                {project.repo_forks ?? 0}
-              </span>
-            </span>
-          )}
-        </div>
+        </span>
       </div>
     </Link>
   );
 }
 
-export function FeaturedProject({ project }: { project: Project }) {
+export function FeaturedProject({
+  project,
+  variant = "default",
+}: {
+  project: Project;
+  variant?: "default" | "compact";
+}) {
   const imgSrc = resolveCover(project.cover_image);
   const meta = projectMeta(project);
   const subLabel = project.language ? project.language.split("|")[0].trim() : "";
+  const compact = variant === "compact";
 
   return (
     <Link
       href={`/projects/${project.slug}`}
-      className="card-lift group grid overflow-hidden rounded-2xl border border-border bg-surface hover:border-foreground/25 md:grid-cols-[1.25fr_1fr]"
+      className={`card-lift group grid overflow-hidden rounded-2xl border border-border bg-surface hover:border-foreground/25 ${
+        compact
+          ? "md:grid-cols-[460px_minmax(0,1fr)]"
+          : "md:grid-cols-[560px_minmax(0,1fr)]"
+      }`}
     >
-      <div className="relative aspect-[16/10] overflow-hidden bg-surface-2 md:aspect-auto md:min-h-[320px]">
+      <div
+        className={`relative h-[174px] overflow-hidden bg-surface-2 sm:h-[220px] md:h-auto ${
+          compact ? "md:min-h-[250px]" : "md:min-h-[300px]"
+        }`}
+      >
         {imgSrc ? (
           <Image
             src={imgSrc}
@@ -201,69 +174,64 @@ export function FeaturedProject({ project }: { project: Project }) {
             <GridFallback
               label={project.repo_name ?? project.subject ?? "Project"}
               language={project.language}
-              stars={project.repo_stars}
             />
           </div>
         )}
       </div>
 
-      <div className="flex flex-col p-6 sm:p-8">
-        <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
-          <span>{meta}</span>
+      <div
+        className={`flex flex-col ${
+          compact ? "p-6 sm:py-8 sm:pl-12 sm:pr-10" : "p-4 sm:p-8"
+        }`}
+      >
+        <div className="flex items-center gap-2 font-mono text-[9.5px] uppercase leading-[13px] tracking-[0.1em] text-muted">
+          <span className="truncate">{meta}</span>
           {subLabel && subLabel.toLowerCase() !== meta.toLowerCase() && (
             <>
-              <span className="h-px w-3 bg-border" />
-              <span>{subLabel}</span>
+              <span className="h-px w-2.5 shrink-0 bg-border" />
+              <span className="truncate">{subLabel}</span>
             </>
           )}
         </div>
 
-        <h3 className="mt-3 font-display text-xl font-bold leading-tight tracking-tight text-foreground transition-colors group-hover:text-accent sm:text-2xl">
+        <h3
+          className={`mt-3 line-clamp-2 font-display font-bold tracking-[-0.015em] text-foreground transition-colors group-hover:text-accent ${
+            compact
+              ? "text-[20px] leading-[25px] sm:text-[25px] sm:leading-[30px]"
+              : "text-[19px] leading-[24px] sm:text-2xl sm:leading-[30px]"
+          }`}
+        >
           {project.title}
         </h3>
 
-        <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-muted">
+        <p
+          className={`mt-2.5 line-clamp-2 text-muted ${
+            compact
+              ? "text-[13px] leading-[20px] sm:text-sm sm:leading-[23px]"
+              : "text-xs leading-[18px] sm:text-sm sm:leading-[23px]"
+          }`}
+        >
           {project.description}
         </p>
 
-        <div className="mt-auto flex items-center justify-between gap-3 pt-6">
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-foreground">
-            Open project
-            <ArrowRight
-              size={13}
-              className="transition-transform duration-200 group-hover:translate-x-1"
-            />
+        <span className="mt-auto inline-flex items-center gap-1.5 pt-6 text-xs font-semibold text-foreground transition-colors group-hover:text-accent">
+          Open project
+          <span
+            aria-hidden
+            className="inline-block transition-transform duration-200 group-hover:translate-x-0.5"
+          >
+            →
           </span>
-          {project.repo_name && (
-            <span className="flex items-center gap-2 font-mono text-[10px] text-muted">
-              <span className="inline-flex items-center gap-1">
-                <Star size={11} />
-                {project.repo_stars ?? 0}
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <GitFork size={11} />
-                {project.repo_forks ?? 0}
-              </span>
-            </span>
-          )}
-        </div>
+        </span>
       </div>
     </Link>
   );
 }
 
 export function RepoCard({ project }: { project: Project }) {
-  const pushed = project.repo_pushed_at ?? project.updated_at;
-  const topics = project.repo_topics ?? [];
   const provider = repoProvider(project.link, project.repo_name);
   const providerLabel =
-    provider === "gitlab" ? "GitLab" : provider === "github" ? "GitHub" : null;
-  const status = project.repo_archived
-    ? "Archived"
-    : project.repo_is_fork
-      ? "Fork"
-      : null;
-  const badge = [providerLabel, status].filter(Boolean).join(" / ") || "Public";
+    provider === "gitlab" ? "GitLab" : provider === "github" ? "GitHub" : "Repo";
   const fullName = project.repo_name ?? project.slug;
   const shortName = fullName.includes("/")
     ? fullName.slice(fullName.indexOf("/") + 1)
@@ -272,21 +240,21 @@ export function RepoCard({ project }: { project: Project }) {
   return (
     <Link
       href={`/projects/${project.slug}`}
-      className="card-lift group flex h-full flex-col rounded-2xl border border-border bg-surface p-5 hover:border-foreground/25"
+      className="card-lift group flex h-full flex-col rounded-2xl border border-border bg-surface px-5 pb-4 pt-[18px] hover:border-foreground/25"
     >
       <div className="flex items-start justify-between gap-3">
         <h3
           title={fullName}
-          className="min-w-0 break-words font-mono text-[13px] font-semibold leading-snug tracking-tight text-foreground transition-colors group-hover:text-accent"
+          className="min-w-0 truncate font-mono text-[12.5px] font-semibold leading-[17px] tracking-[-0.01em] text-foreground transition-colors group-hover:text-accent"
         >
           {shortName}
         </h3>
-        <span className="shrink-0 font-mono text-[9px] uppercase tracking-[0.12em] text-muted">
-          {badge}
+        <span className="shrink-0 font-mono text-[9px] font-medium uppercase leading-[13px] tracking-[0.08em] text-muted">
+          {providerLabel}
         </span>
       </div>
 
-      <p className="mt-2.5 line-clamp-2 min-h-[2.6em] text-[13px] leading-relaxed text-muted">
+      <p className="mt-2 line-clamp-2 min-h-[38px] text-xs leading-[19px] text-muted">
         {project.description || "No description provided."}
       </p>
 
@@ -294,61 +262,38 @@ export function RepoCard({ project }: { project: Project }) {
         languages={project.repo_languages}
         fallback={project.language}
         max={4}
-        className="mt-4"
+        className="mt-1.5"
       />
 
-      <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1.5 font-mono text-[10px] text-muted">
+      <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10px] leading-[14px] text-muted">
         {project.language && (
           <span className="inline-flex items-center gap-1.5">
             <span
-              className="h-2 w-2 rounded-full"
+              className="h-1.5 w-1.5 rounded-full"
               style={{ backgroundColor: languageColor(project.language) }}
             />
             {project.language}
           </span>
         )}
         <span className="inline-flex items-center gap-1">
-          <Star size={11} />
+          <Star size={10} />
           {project.repo_stars ?? 0}
         </span>
         <span className="inline-flex items-center gap-1">
-          <GitFork size={11} />
+          <GitFork size={10} />
           {project.repo_forks ?? 0}
         </span>
-        {(project.repo_open_issues ?? 0) > 0 && (
-          <span className="inline-flex items-center gap-1">
-            <CircleDot size={11} />
-            {project.repo_open_issues}
-          </span>
-        )}
-        {project.repo_license && (
-          <span className="inline-flex items-center gap-1">
-            <Scale size={11} />
-            {project.repo_license}
-          </span>
-        )}
-        {project.repo_release_tag && (
-          <span className="inline-flex items-center gap-1">
-            <Tag size={11} />
-            {project.repo_release_tag}
-          </span>
-        )}
-        {pushed && <span>updated {formatRelativeTime(pushed)}</span>}
       </div>
 
-      {topics.length > 0 && (
-        <p className="mt-3 truncate font-mono text-[10px] text-muted/90">
-          {topics.slice(0, 3).join(" · ")}
-        </p>
-      )}
-
-      <div className="mt-auto flex items-center gap-1.5 pt-5 text-xs font-semibold text-foreground transition-colors group-hover:text-accent">
+      <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-[11.5px] font-semibold text-foreground transition-colors group-hover:text-accent">
         View project
-        <ArrowRight
-          size={12}
-          className="transition-transform duration-200 group-hover:translate-x-1"
-        />
-      </div>
+        <span
+          aria-hidden
+          className="inline-block transition-transform duration-200 group-hover:translate-x-0.5"
+        >
+          →
+        </span>
+      </span>
     </Link>
   );
 }
@@ -365,14 +310,14 @@ export function ClassCard({
   return (
     <Link
       href={`/projects/school/${cls}`}
-      className="group flex items-center gap-4 px-5 py-5 transition-colors hover:bg-surface-2/60 sm:gap-6 sm:px-6"
+      className="group flex h-[63px] items-center gap-6 px-6 transition-colors hover:bg-surface-2/60 sm:gap-9 sm:px-9"
     >
-      <span className="w-14 shrink-0 font-display text-4xl font-extrabold uppercase leading-none tracking-tight text-foreground/15 transition-colors group-hover:text-accent sm:w-20 sm:text-5xl">
+      <span className="w-10 shrink-0 font-display text-[42px] font-bold uppercase leading-[44px] tracking-[-0.02em] text-foreground/20 transition-colors group-hover:text-accent sm:w-12">
         {cls}
       </span>
       <div className="min-w-0 flex-1">
-        <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
-          <h3 className="font-display text-base font-bold tracking-tight text-foreground transition-colors group-hover:text-accent sm:text-lg">
+        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
+          <h3 className="font-display text-base font-semibold leading-5 tracking-tight text-foreground transition-colors group-hover:text-accent">
             Kelas {cls.toUpperCase()}
           </h3>
           <span className="text-xs text-muted">
@@ -380,16 +325,18 @@ export function ClassCard({
           </span>
         </div>
         {subjects.length > 0 && (
-          <p className="mt-1.5 truncate text-xs text-muted">
+          <p className="mt-1 truncate text-[11.5px] uppercase leading-4 text-muted">
             {subjects.slice(0, 4).join(" · ")}
             {subjects.length > 4 ? ` · +${subjects.length - 4}` : ""}
           </p>
         )}
       </div>
-      <ArrowUpRight
-        size={17}
-        className="shrink-0 text-muted transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent"
-      />
+      <span
+        aria-hidden
+        className="shrink-0 text-[18px] leading-5 text-muted transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent"
+      >
+        ↗
+      </span>
     </Link>
   );
 }
@@ -411,7 +358,7 @@ export function SubjectRow({
       className="card-lift group flex items-center justify-between gap-4 rounded-2xl border border-border bg-surface px-5 py-4 hover:border-foreground/25"
     >
       <div className="min-w-0">
-        <h3 className="break-words font-display text-[15px] font-bold tracking-tight text-foreground transition-colors group-hover:text-accent">
+        <h3 className="break-words font-display text-[15px] font-semibold tracking-tight text-foreground transition-colors group-hover:text-accent">
           {subject}
         </h3>
         <p className="mt-0.5 text-xs text-muted">
@@ -431,16 +378,9 @@ export function AchievementBadge({
 }: {
   category: Achievement["category"];
 }) {
-  const icons: Record<Achievement["category"], typeof Trophy> = {
-    competition: Trophy,
-    training: GraduationCap,
-    seminar: MessageSquare,
-  };
-  const Icon = icons[category] ?? MessageSquare;
   return (
-    <span className="inline-flex items-center gap-1.5 text-[11px] font-medium capitalize text-muted">
-      <Icon size={12} />
-      <span>{category}</span>
+    <span className="text-[11px] font-medium capitalize text-muted">
+      {category}
     </span>
   );
 }

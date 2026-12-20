@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, useEffect, useRef } from "react";
-import { Menu, X } from "lucide-react";
+import { X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
@@ -53,22 +53,22 @@ export default function Navbar() {
             : "border-b border-transparent bg-transparent"
         )}
       >
-        <div className="mx-auto flex h-16 w-full max-w-5xl items-center justify-between px-5 sm:px-8">
+        <div className="mx-auto flex h-16 w-full max-w-[1088px] items-center justify-between px-5 sm:px-8">
           <Link
             href="/"
-            className="font-display text-[15px] font-bold tracking-tight text-foreground transition-colors hover:text-accent"
+            className="font-display text-[15px] font-bold tracking-[-0.02em] text-foreground transition-colors hover:text-accent sm:text-base"
           >
             naidrahiqa
           </Link>
 
-          <nav className="hidden items-center gap-0.5 rounded-full border border-border bg-surface/70 p-1 md:flex">
+          <nav className="hidden h-[38px] items-center gap-0.5 rounded-full border border-border bg-surface px-[5px] md:flex">
             {links.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 aria-current={isActive(link.href) ? "page" : undefined}
                 className={cn(
-                  "rounded-full px-3.5 py-1.5 text-[13px] font-medium transition-colors",
+                  "rounded-full px-3.5 py-[5px] text-[13px] font-medium leading-[18px] transition-colors",
                   isActive(link.href)
                     ? "bg-foreground text-background"
                     : "text-muted hover:text-foreground"
@@ -79,23 +79,31 @@ export default function Navbar() {
             ))}
           </nav>
 
-          <div className="flex items-center gap-1">
+          <div className="flex items-center gap-2">
             <ThemeToggle />
             <button
               type="button"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-surface text-muted transition-colors hover:text-foreground md:hidden"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-border bg-surface text-foreground transition-colors hover:border-foreground/25 md:hidden"
               onClick={() => setOpen(!open)}
               aria-label="Toggle menu"
               aria-expanded={open}
             >
-              {open ? <X size={17} /> : <Menu size={17} />}
+              {open ? (
+                <X size={16} />
+              ) : (
+                <span aria-hidden className="flex flex-col items-center gap-[3px]">
+                  <span className="h-0.5 w-4 bg-current" />
+                  <span className="h-0.5 w-4 bg-current" />
+                  <span className="h-0.5 w-4 bg-current" />
+                </span>
+              )}
             </button>
           </div>
         </div>
 
         {open && (
           <nav className="glass-strong border-t border-border px-5 py-3 md:hidden">
-            <div className="mx-auto flex w-full max-w-5xl flex-col gap-0.5 sm:px-3">
+            <div className="mx-auto flex w-full max-w-[1088px] flex-col gap-0.5 sm:px-3">
               {links.map((link) => (
                 <Link
                   key={link.href}

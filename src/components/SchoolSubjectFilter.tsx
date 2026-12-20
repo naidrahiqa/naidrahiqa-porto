@@ -2,7 +2,7 @@
 
 import { useState, useMemo } from "react";
 import Link from "next/link";
-import { Search, X, Layers } from "lucide-react";
+import { Search, X } from "lucide-react";
 import { CLASS_LEVELS, cn, slugify } from "@/lib/utils";
 import { SubjectRow } from "@/components/cards";
 
@@ -28,18 +28,17 @@ export function SchoolSubjectFilter({
 
   return (
     <div className="flex flex-col gap-6">
-      {/* Class Level Switcher Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="flex items-center gap-1 rounded-full border border-border bg-surface p-1">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex w-fit flex-wrap items-center gap-1 rounded-full border border-border bg-surface p-1">
           {CLASS_LEVELS.map((cls) => (
             <Link
               key={cls}
               href={`/projects/school/${cls}`}
               className={cn(
-                "rounded-full px-3.5 py-1.5 text-xs font-semibold transition-colors",
+                "inline-flex h-7 items-center rounded-full px-3 text-[11.5px] font-medium leading-none transition-colors",
                 currentClass === cls
                   ? "bg-foreground text-background"
-                  : "text-muted hover:bg-surface-2 hover:text-foreground"
+                  : "text-muted hover:text-foreground"
               )}
             >
               Kelas {cls.toUpperCase()}
@@ -47,24 +46,25 @@ export function SchoolSubjectFilter({
           ))}
         </div>
 
-        {/* Real-time Subject Search */}
-        <div className="relative w-full sm:w-64">
+        <div className="relative w-full sm:w-[248px]">
           <Search
-            size={14}
-            className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted"
+            size={13}
+            className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted"
           />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Cari mapel..."
-            className="w-full rounded-xl border border-border bg-surface px-8 py-2 text-xs text-foreground placeholder:text-muted outline-none transition-colors focus:border-accent/60"
+            aria-label="Cari mata pelajaran"
+            className="h-9 w-full rounded-full border border-border bg-surface py-0 pl-9 pr-8 text-xs text-foreground outline-none transition-colors placeholder:text-muted focus:border-accent/60"
           />
           {search && (
             <button
               type="button"
               onClick={() => setSearch("")}
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-muted hover:text-foreground"
+              aria-label="Hapus pencarian"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-muted transition-colors hover:text-foreground"
             >
               <X size={13} />
             </button>
@@ -72,8 +72,7 @@ export function SchoolSubjectFilter({
         </div>
       </div>
 
-      {/* Subject rows */}
-      <div className="flex flex-col gap-3">
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {filtered.map((g) => (
           <SubjectRow
             key={slugify(g.name)}
@@ -83,23 +82,22 @@ export function SchoolSubjectFilter({
             itemCount={g.itemCount}
           />
         ))}
-
-        {filtered.length === 0 && (
-          <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-border bg-surface/50 p-8 text-center text-muted">
-            <Layers size={28} className="mb-2 text-muted/40" />
-            <p className="text-sm font-semibold text-foreground">
-              Tidak ada mapel yang cocok dengan &quot;{search}&quot;
-            </p>
-            <button
-              type="button"
-              onClick={() => setSearch("")}
-              className="mt-2 text-xs font-semibold text-accent hover:underline"
-            >
-              Reset pencarian
-            </button>
-          </div>
-        )}
       </div>
+
+      {filtered.length === 0 && (
+        <div className="rounded-2xl border border-dashed border-border bg-surface/50 p-8 text-center">
+          <p className="text-sm font-semibold text-foreground">
+            Tidak ada mapel yang cocok dengan &quot;{search}&quot;
+          </p>
+          <button
+            type="button"
+            onClick={() => setSearch("")}
+            className="mt-2 text-xs font-semibold text-accent hover:underline"
+          >
+            Reset pencarian
+          </button>
+        </div>
+      )}
     </div>
   );
 }

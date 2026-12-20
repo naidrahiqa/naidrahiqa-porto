@@ -25,7 +25,7 @@ export function CopyClone({ url }: { url: string }) {
   }
 
   return (
-    <div className="flex items-center gap-2 rounded-xl border border-border bg-background px-3 py-2">
+    <div className="flex items-center gap-2 rounded-xl border border-border bg-background px-3.5 py-2.5">
       <Terminal size={13} className="shrink-0 text-muted" />
       <code className="min-w-0 flex-1 truncate font-mono text-[11px] text-muted">
         git clone {url}

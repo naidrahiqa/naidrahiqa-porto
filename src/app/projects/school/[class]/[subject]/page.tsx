@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { CLASS_LEVELS, formatDate, slugify } from "@/lib/utils";
 import { isPklSubjectSlug } from "@/lib/pkl";
@@ -84,73 +83,78 @@ export default async function SchoolSubjectPage({
   if (isPkl) {
     const latestUpdate =
       items.length > 0
-        ? items.reduce((latest, item) =>
-            item.created_at > latest ? item.created_at : latest
-          , items[0].created_at)
+        ? items.reduce(
+            (latest, item) =>
+              item.created_at > latest ? item.created_at : latest,
+            items[0].created_at
+          )
         : null;
 
     return (
-      <div className="flex flex-col gap-10 pt-12 sm:pt-16">
+      <div className="flex flex-col pb-8 pt-12 sm:pt-14">
         <Link
           href={`/projects/school/${cls}`}
-          className="inline-flex w-fit items-center gap-2 text-sm text-muted transition-colors hover:text-accent"
+          className="inline-flex w-fit items-center text-sm leading-[18px] text-muted transition-colors hover:text-foreground"
         >
-          <ArrowLeft size={14} />
-          Kelas {cls.toUpperCase()}
+          ← Kelas {cls.toUpperCase()}
         </Link>
 
-        <header className="max-w-3xl">
-          <h1 className="font-display text-3xl font-extrabold tracking-[-0.03em] text-foreground sm:text-5xl">
-            Jurnal kegiatan <span className="text-accent">PKL</span>
+        <header className="mt-7">
+          <p className="font-mono text-[11px] uppercase leading-[15px] tracking-[0.08em] text-accent">
+            PKL · Kelas {cls.toUpperCase()}
+          </p>
+          <h1 className="mt-2 font-display text-[40px] font-bold leading-[1.02] tracking-[-0.035em] text-foreground sm:text-[56px] sm:leading-[62px]">
+            Jurnal kegiatan PKL
           </h1>
-          <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-muted">
+          <p className="mt-3.5 max-w-[610px] text-[15px] leading-6 text-muted">
             Catatan mingguan kegiatan di lapangan, dokumentasi teknis, serta
             pengalaman yang dipelajari selama menjalani Praktik Kerja Lapangan.
           </p>
 
-          <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-6 border-y border-border py-5 sm:grid-cols-4">
+          <dl className="mt-9 grid grid-cols-2 gap-x-6 gap-y-5 border-y border-border py-5 sm:grid-cols-4 sm:gap-y-0">
             <div>
-              <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+              <dd className="tnum font-display text-[32px] font-bold leading-9 tracking-[-0.015em] text-foreground">
+                {items.length}
+              </dd>
+              <dt className="mt-1 font-mono text-[9.5px] font-medium uppercase leading-[13px] tracking-[0.1em] text-muted">
                 Total catatan
               </dt>
-              <dd className="mt-1.5 font-display text-lg font-bold text-foreground">
-                {items.length} catatan
-              </dd>
             </div>
             <div>
-              <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+              <dd className="tnum font-display text-[32px] font-bold leading-9 tracking-[-0.015em] text-foreground">
+                {PKL_ATTENDANCE.presentDays}
+              </dd>
+              <dt className="mt-1 font-mono text-[9.5px] font-medium uppercase leading-[13px] tracking-[0.1em] text-muted">
                 Hari hadir
               </dt>
-              <dd className="mt-1.5 font-display text-lg font-bold text-foreground">
-                {PKL_ATTENDANCE.presentDays} hari
-              </dd>
             </div>
             <div>
-              <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
-                Izin / sakit / alpa
-              </dt>
-              <dd className="mt-1.5 font-display text-lg font-bold text-foreground">
+              <dd className="tnum font-display text-[32px] font-bold leading-9 tracking-[-0.015em] text-foreground">
                 {PKL_ATTENDANCE.permittedDays +
                   PKL_ATTENDANCE.sickDays +
-                  PKL_ATTENDANCE.absentDays}{" "}
-                hari
+                  PKL_ATTENDANCE.absentDays}
               </dd>
+              <dt className="mt-1 font-mono text-[9.5px] font-medium uppercase leading-[13px] tracking-[0.1em] text-muted">
+                Izin / sakit / alpa
+              </dt>
             </div>
             <div>
-              <dt className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+              <dd className="font-display text-[20px] font-bold leading-9 tracking-[-0.01em] text-foreground sm:text-[22px]">
+                {latestUpdate ? formatDate(latestUpdate) : "Belum ada"}
+              </dd>
+              <dt className="mt-1 font-mono text-[9.5px] font-medium uppercase leading-[13px] tracking-[0.1em] text-muted">
                 Update terakhir
               </dt>
-              <dd className="mt-1.5 text-sm font-medium text-foreground">
-                {latestUpdate ? formatDate(latestUpdate) : "Belum ada postingan"}
-              </dd>
             </div>
           </dl>
-          <p className="mt-2.5 font-mono text-[10px] text-muted">
+          <p className="mt-2.5 font-mono text-[10px] leading-[14px] text-muted">
             Kehadiran dari daftar hadir PKL per {PKL_ATTENDANCE.asOf}.
           </p>
         </header>
 
-        <PklTimeline items={items} />
+        <div className="mt-10">
+          <PklTimeline items={items} />
+        </div>
       </div>
     );
   }
@@ -159,26 +163,27 @@ export default async function SchoolSubjectPage({
     subject === "lainnya" ? "Lainnya" : (items[0].subject || subject);
 
   return (
-    <div className="flex flex-col gap-10 pt-12 sm:pt-16">
+    <div className="flex flex-col pb-8 pt-12 sm:pt-14">
       <Link
         href={`/projects/school/${cls}`}
-        className="inline-flex w-fit items-center gap-2 text-sm text-muted transition-colors hover:text-accent"
+        className="inline-flex w-fit items-center text-sm leading-[18px] text-muted transition-colors hover:text-foreground"
       >
-        <ArrowLeft size={14} />
-        Kelas {cls.toUpperCase()}
+        ← Kelas {cls.toUpperCase()}
       </Link>
 
-      <header className="max-w-2xl">
-        <p className="text-xs text-muted">
-          Kelas {cls.toUpperCase()} · mapel
+      <header className="mt-7">
+        <p className="font-mono text-[11px] uppercase leading-[15px] tracking-[0.08em] text-accent">
+          Kelas {cls.toUpperCase()} · Mapel
         </p>
-        <h1 className="mt-2 font-display text-3xl font-extrabold tracking-[-0.03em] sm:text-5xl">
+        <h1 className="mt-2 font-display text-[40px] font-bold leading-[1.02] tracking-[-0.035em] text-foreground sm:text-[56px] sm:leading-[62px]">
           {displayName}
         </h1>
-        <p className="mt-3 text-sm text-muted">{items.length} showcase</p>
+        <p className="mt-3.5 text-[15px] leading-6 text-muted">
+          {items.length} showcase tugas dan praktikum pada mata pelajaran ini.
+        </p>
       </header>
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-9 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {items.map((p) => (
           <ProjectCard key={p.id} project={p} />
         ))}

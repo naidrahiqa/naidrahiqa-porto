@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, BookOpen } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { CLASS_LEVELS, slugify } from "@/lib/utils";
 import { isPklSubjectSlug, PKL_DEFAULT_CLASS } from "@/lib/pkl";
@@ -38,32 +37,30 @@ export default async function SchoolClassPage({
 
   if (items.length === 0 && !showPklBanner) {
     return (
-      <div className="flex flex-col gap-10 pt-12 sm:pt-16">
+      <div className="flex flex-col pb-8 pt-12 sm:pt-14">
         <Link
           href="/projects"
-          className="inline-flex w-fit items-center gap-2 text-sm text-muted transition-colors hover:text-accent"
+          className="inline-flex w-fit items-center text-sm leading-[18px] text-muted transition-colors hover:text-foreground"
         >
-          <ArrowLeft size={14} />
-          Semua Proyek
+          ← Projects
         </Link>
-        <header className="max-w-2xl">
-          <h1 className="font-display text-3xl font-extrabold tracking-[-0.03em] sm:text-5xl">
-            Proyek Sekolah Kelas{" "}
-            <span className="text-accent">{cls.toUpperCase()}</span>
+        <header className="mt-7">
+          <h1 className="font-display text-[40px] font-bold leading-[1.02] tracking-[-0.035em] text-foreground sm:text-[56px] sm:leading-[62px]">
+            Kelas {cls.toUpperCase()}
           </h1>
         </header>
-        <div className="rounded-2xl border border-dashed border-border bg-surface/50 p-12 text-center">
-          <p className="font-display text-lg font-bold text-foreground">
+        <div className="mt-10 rounded-2xl border border-dashed border-border bg-surface/50 p-10 text-center">
+          <p className="font-display text-base font-semibold text-foreground">
             Belum ada proyek untuk Kelas {cls.toUpperCase()}
           </p>
-          <p className="mt-2 text-sm text-muted">
+          <p className="mt-1.5 text-[13px] leading-[21px] text-muted">
             Proyek sekolah untuk kelas ini akan segera diunggah.
           </p>
           <Link
             href="/projects"
-            className="mt-6 inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-2.5 text-xs font-semibold text-background transition-opacity hover:opacity-90"
+            className="mt-5 inline-flex h-10 items-center rounded-full bg-foreground px-5 text-xs font-semibold text-background transition-opacity hover:opacity-90"
           >
-            Lihat Proyek Lainnya
+            Lihat Projects lainnya
           </Link>
         </div>
       </div>
@@ -100,58 +97,76 @@ export default async function SchoolClassPage({
   }));
 
   return (
-    <div className="flex flex-col gap-10 pt-12 sm:pt-16">
+    <div className="flex flex-col pb-8 pt-12 sm:pt-14">
       <Link
-        href="/projects"
-        className="inline-flex w-fit items-center gap-2 text-sm text-muted transition-colors hover:text-accent"
+        href="/projects/school"
+        className="inline-flex w-fit items-center text-sm leading-[18px] text-muted transition-colors hover:text-foreground"
       >
-        <ArrowLeft size={14} />
-        Semua kelas
+        ← School
       </Link>
 
-      <header className="max-w-2xl">
-        <h1 className="font-display text-3xl font-extrabold tracking-[-0.03em] sm:text-5xl">
-          Kelas <span className="text-accent">{cls.toUpperCase()}</span>
+      <header className="mt-7">
+        <h1 className="font-display text-[40px] font-bold leading-[1.02] tracking-[-0.035em] text-foreground sm:text-[56px] sm:leading-[62px]">
+          Kelas {cls.toUpperCase()}
         </h1>
-        <p className="mt-4 font-mono text-[11px] text-muted">
-          {regularGroups.length} mapel · {items.length - pklItems.length} showcase
+        <p className="mt-3.5 max-w-[560px] text-[15px] leading-6 text-muted">
+          Showcase tugas, praktikum, dan dokumentasi kegiatan belajar Kelas{" "}
+          {cls.toUpperCase()}.
+        </p>
+        <p className="mt-3 font-mono text-[11px] leading-[15px] text-muted">
+          {regularGroups.length} mapel · {items.length - pklItems.length}{" "}
+          showcase
         </p>
       </header>
 
       {showPklBanner && (
         <Link
           href={`/projects/school/${cls}/pkl`}
-          className="group flex flex-col justify-between gap-5 rounded-2xl border border-border bg-surface p-6 transition-colors duration-200 hover:border-foreground/25 sm:flex-row sm:items-center"
+          className="group mt-10 flex flex-col justify-between gap-4 rounded-2xl border border-border bg-surface px-6 py-[18px] transition-colors duration-200 hover:border-foreground/25 sm:min-h-24 sm:flex-row sm:items-center sm:gap-6"
         >
-          <div className="flex items-start gap-4">
-            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent-fill text-accent">
-              <BookOpen size={18} />
+          <div className="flex min-w-0 items-center gap-4">
+            <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-accent-fill font-mono text-[9px] font-semibold leading-none tracking-[0.02em] text-accent">
+              PKL
             </span>
-            <div>
-              <p className="text-xs text-muted">
-                Jurnal mingguan · {pklItems.length} catatan
+            <div className="min-w-0">
+              <p className="text-xs leading-4 text-muted">
+                Kelas {cls.toUpperCase()} · {pklItems.length} catatan
               </p>
-              <h2 className="mt-1 font-display text-lg font-bold tracking-tight text-foreground transition-colors group-hover:text-accent">
-                Kegiatan PKL (Praktik Kerja Lapangan)
+              <h2 className="mt-1 font-display text-[17px] font-bold leading-[21px] tracking-[-0.01em] text-foreground transition-colors group-hover:text-accent">
+                Jurnal Kegiatan PKL
               </h2>
-              <p className="mt-1 max-w-xl text-[13px] leading-relaxed text-muted">
-                Timeline blog kegiatan mingguan, dokumentasi pekerjaan, dan
-                pembelajaran lapangan.
+              <p className="mt-1 truncate text-xs leading-4 text-muted">
+                Catatan mingguan kegiatan lapangan, instalasi, dan pembelajaran
+                teknis selama Praktik Kerja Lapangan.
               </p>
             </div>
           </div>
-          <span className="inline-flex shrink-0 items-center gap-1.5 pl-15 text-xs font-semibold text-foreground sm:pl-0">
-            Buka jurnal
-            <ArrowRight
-              size={14}
-              className="transition-transform duration-200 group-hover:translate-x-1"
-            />
+          <span className="inline-flex shrink-0 items-center gap-1.5 text-xs font-semibold text-foreground">
+            Lihat jurnal
+            <span
+              aria-hidden
+              className="inline-block transition-transform duration-200 group-hover:translate-x-0.5"
+            >
+              →
+            </span>
           </span>
         </Link>
       )}
 
       {subjectGroupList.length > 0 && (
-        <SchoolSubjectFilter currentClass={cls} groups={subjectGroupList} />
+        <section className="mt-14">
+          <div className="flex flex-wrap items-end justify-between gap-4 border-b border-border pb-2.5">
+            <h2 className="font-display text-[28px] font-bold leading-[32px] tracking-[-0.025em] text-foreground">
+              Mata pelajaran
+            </h2>
+            <span className="font-mono text-[11px] leading-[15px] text-muted">
+              {subjectGroupList.length} subjects
+            </span>
+          </div>
+          <div className="mt-6">
+            <SchoolSubjectFilter currentClass={cls} groups={subjectGroupList} />
+          </div>
+        </section>
       )}
     </div>
   );

@@ -267,6 +267,13 @@ accent, hairline borders, real data over filler.
 
 ## Changes Log
 
+### 2026-12-20
+- Whole public UI aligned to `design/naidrahiqa-ui-v2.figcraft` (Geist + Geist Mono, paper palette, hairline borders, pill nav/controls, 16px cards, soft reveal motion): homepage, about, contact, projects hub, project detail, achievements, school class/subject/PKL pages, 404 and error screens
+- UI v2 board switched to Geist/Geist Mono and ambient blob frames removed; rejected Field Manual artifacts deleted
+- Project detail parses `## Detail` bullets and `## Link` markdown into hairline fact grid and 2-column link rows (`src/lib/project-content.ts`), plus sticky mobile action bar
+- Loading skeletons rebuilt for about, projects, project detail, and school routes to match v2 wireframes
+- Tests: 77 passed; lint 0 errors (7 intentional `<img>` warnings)
+
 ### 2026-12-12
 - PKL journal completed: intro card, weekly entries, inline photos per day (`text-first`), image sizing via migrations 023-025
 - Placeholder cleanup (migration 026): intro cover replaced with a real photo, profile tagline filled in, featured projects switched to three school projects with covers

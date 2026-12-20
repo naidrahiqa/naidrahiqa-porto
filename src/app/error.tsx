@@ -16,11 +16,13 @@ export default function Error({
 
   return (
     <div className="flex min-h-[60vh] flex-col items-start justify-center gap-6 py-16">
-      <p className="font-mono text-sm text-accent">Error 500</p>
-      <h1 className="max-w-[18ch] font-display text-4xl font-extrabold leading-[0.95] tracking-[-0.03em] text-foreground sm:text-6xl">
+      <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-accent">
+        Error 500
+      </p>
+      <h1 className="max-w-[18ch] font-display text-[40px] font-bold leading-[1.02] tracking-[-0.035em] text-foreground sm:text-[56px] sm:leading-[62px]">
         Something broke on the way
       </h1>
-      <p className="max-w-md text-[15px] leading-relaxed text-muted">
+      <p className="max-w-md text-[15px] leading-6 text-muted">
         An unexpected error stopped this page from rendering. You can retry, or
         head back home.
       </p>
@@ -28,13 +30,13 @@ export default function Error({
         <button
           type="button"
           onClick={reset}
-          className="inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-3 text-sm font-semibold text-background transition-opacity hover:opacity-90 active:scale-[0.98]"
+          className="inline-flex h-[46px] items-center rounded-full bg-foreground px-7 text-sm font-semibold text-background transition-opacity hover:opacity-90 active:scale-[0.98]"
         >
           Try again
         </button>
         <Link
           href="/"
-          className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-6 py-3 text-sm font-semibold text-foreground transition-colors hover:border-foreground/30 active:scale-[0.98]"
+          className="inline-flex h-[46px] items-center rounded-full border border-border bg-surface px-7 text-sm font-semibold text-foreground transition-colors hover:border-foreground/30 active:scale-[0.98]"
         >
           Back home
         </Link>

@@ -1,22 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import {
-  ArrowLeft,
-  ArrowRight,
-  Calendar,
-  Clock,
-  ExternalLink,
-  GitFork,
-  Star,
-} from "lucide-react";
+import { ArrowLeft, ArrowRight, GitFork, Star } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
-import {
-  formatDate,
-  formatRelativeTime,
-  languageColor,
-  slugify,
-} from "@/lib/utils";
+import { formatDate, formatRelativeTime, slugify } from "@/lib/utils";
 import {
   isPklProject,
   isPklSubjectSlug,
@@ -137,145 +124,131 @@ export default async function ProjectDetailPage({
 
   const repoHomepage = normalizeHomepage(resolvedProject.repo_homepage);
   const isRepoProject = Boolean(resolvedProject.repo_name);
-  const isLocalBuild =
-    resolvedProject.category === "personal" && !resolvedProject.repo_name;
   const externalLinkLabel = resolvedProject.link
     ? linkActionLabel(resolvedProject.link)
     : null;
   const hasActionBar = Boolean(resolvedProject.link || repoHomepage);
 
-  const barButtonBase =
-    "inline-flex h-11 min-w-0 flex-1 items-center justify-center gap-2 rounded-full px-4 text-xs font-semibold transition-all duration-200 active:scale-[0.98]";
+  const categoryLabel = resolvedProject.category;
+  const descriptor = isRepoProject
+    ? resolvedProject.language || "Open source"
+    : resolvedProject.language || "Local build";
 
   return (
     <div
-      className={`mx-auto flex flex-col gap-8 pt-12 sm:pt-16 ${
-        isRepoProject
-          ? "max-w-4xl"
-          : isLocalBuild
-            ? "max-w-3xl"
-            : "max-w-2xl"
-      } ${hasActionBar ? "pb-24 md:pb-0" : ""}`}
+      className={`mx-auto flex w-full max-w-[768px] flex-col pt-12 sm:pt-[52px] ${
+        hasActionBar ? "pb-28 md:pb-16" : "pb-16"
+      }`}
     >
-      {/* Back */}
       <Link
         href={backHref}
-        className="inline-flex w-fit items-center gap-2 text-sm text-muted transition-colors hover:text-accent"
+        className="inline-flex w-fit items-center text-sm leading-[18px] text-muted transition-colors hover:text-foreground"
       >
-        <ArrowLeft size={14} />
-        {backLabel}
+        ← {backLabel}
       </Link>
 
-      {/* Header */}
-      <header className="flex flex-col gap-4">
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-muted">
+      <header className="mt-[22px] flex flex-col">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11.5px] leading-[15px] sm:text-xs sm:leading-4">
           {isPkl && pklMeta ? (
             <>
               <span className="font-semibold text-accent">
                 {pklMeta.weekLabel}
               </span>
-              <span className="h-3 w-px bg-border" />
-              <span>
+              <span className="h-1 w-1 rounded-full bg-muted" />
+              <span className="text-muted">
                 PKL · Kelas{" "}
                 {(resolvedProject.class_level || PKL_DEFAULT_CLASS).toUpperCase()}
               </span>
             </>
           ) : (
             <>
-              <span className="font-medium capitalize text-accent">
-                {resolvedProject.category}
+              <span className="font-semibold capitalize text-accent">
+                {categoryLabel}
               </span>
-              {resolvedProject.category === "school" &&
-                resolvedProject.class_level && (
-                  <>
-                    <span className="h-3 w-px bg-border" />
-                    <span>Kelas {resolvedProject.class_level.toUpperCase()}</span>
-                  </>
-                )}
-              {resolvedProject.category === "school" &&
-                resolvedProject.subject && (
-                  <>
-                    <span className="h-3 w-px bg-border" />
-                    <span>{resolvedProject.subject}</span>
-                  </>
-                )}
-              {resolvedProject.language && (
+              {resolvedProject.category === "school" ? (
                 <>
-                  <span className="h-3 w-px bg-border" />
-                  <span className="inline-flex items-center gap-1.5 font-mono">
-                    <span
-                      className="h-1.5 w-1.5 rounded-full"
-                      style={{
-                        backgroundColor: languageColor(resolvedProject.language),
-                      }}
-                    />
-                    {resolvedProject.language}
+                  <span className="h-1 w-1 rounded-full bg-muted" />
+                  <span className="text-muted">
+                    {[
+                      resolvedProject.class_level
+                        ? `Kelas ${resolvedProject.class_level.toUpperCase()}`
+                        : null,
+                      resolvedProject.subject,
+                    ]
+                      .filter(Boolean)
+                      .join(" · ")}
                   </span>
+                </>
+              ) : (
+                <>
+                  <span className="h-1 w-1 rounded-full bg-muted" />
+                  <span className="text-muted">{descriptor}</span>
                 </>
               )}
             </>
           )}
           {resolvedProject.repo_is_fork && (
             <>
-              <span className="h-3 w-px bg-border" />
-              <span>Fork</span>
+              <span className="h-1 w-1 rounded-full bg-muted" />
+              <span className="text-muted">Fork</span>
             </>
           )}
           {resolvedProject.repo_archived && (
             <>
-              <span className="h-3 w-px bg-border" />
-              <span>Archived</span>
+              <span className="h-1 w-1 rounded-full bg-muted" />
+              <span className="text-muted">Archived</span>
             </>
           )}
         </div>
-        <h1 className="font-display text-3xl font-extrabold leading-[1.05] tracking-[-0.03em] text-foreground sm:text-4xl">
+
+        <h1 className="mt-3 font-display text-[28px] font-bold leading-[31px] tracking-[-0.02em] text-foreground sm:text-[38px] sm:leading-[44px] sm:tracking-[-0.025em]">
           {resolvedProject.title}
         </h1>
+
         {resolvedProject.description && (
-          <p className="max-w-2xl text-[15px] leading-relaxed text-muted sm:text-base">
+          <p className="mt-4 max-w-[700px] text-[13.5px] leading-[21px] text-muted sm:text-base sm:leading-[26px]">
             {resolvedProject.description}
           </p>
         )}
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[11px] text-muted">
+
+        <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1.5 sm:mt-[22px]">
           {isPkl && pklMeta ? (
-            <>
-              <span className="inline-flex items-center gap-1.5">
-                <Calendar size={12} />
-                {pklMeta.period ?? formatDate(resolvedProject.created_at)}
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <Clock size={12} />
-                {pklMeta.readingTimeMinutes} menit baca
-              </span>
-            </>
+            <span className="inline-flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10.5px] leading-[14px] text-muted sm:text-[11px] sm:leading-[15px]">
+              <span>{pklMeta.period ?? formatDate(resolvedProject.created_at)}</span>
+              <span>{pklMeta.readingTimeMinutes} menit baca</span>
+            </span>
           ) : (
-            <time>{formatDate(resolvedProject.created_at)}</time>
+            <time className="font-mono text-[10.5px] leading-[14px] text-muted sm:text-[11px] sm:leading-[15px]">
+              {formatDate(resolvedProject.created_at)}
+            </time>
           )}
+
           {resolvedProject.repo_name && (
-            <span className="inline-flex items-center gap-1">
-              <Star size={12} />
-              {resolvedProject.repo_stars ?? 0}
-            </span>
+            <>
+              <span className="inline-flex items-center gap-1 font-mono text-[10.5px] leading-[14px] text-muted sm:text-[11px] sm:leading-[15px]">
+                <Star size={11} />
+                {resolvedProject.repo_stars ?? 0}
+              </span>
+              <span className="inline-flex items-center gap-1 font-mono text-[10.5px] leading-[14px] text-muted sm:text-[11px] sm:leading-[15px]">
+                <GitFork size={11} />
+                {resolvedProject.repo_forks ?? 0}
+              </span>
+              {resolvedProject.repo_pushed_at && (
+                <span className="font-mono text-[10.5px] leading-[14px] text-muted sm:text-[11px] sm:leading-[15px]">
+                  updated {formatRelativeTime(resolvedProject.repo_pushed_at)}
+                </span>
+              )}
+            </>
           )}
-          {resolvedProject.repo_name && (
-            <span className="inline-flex items-center gap-1">
-              <GitFork size={12} />
-              {resolvedProject.repo_forks ?? 0}
-            </span>
-          )}
-          {resolvedProject.repo_pushed_at && (
-            <span>
-              updated {formatRelativeTime(resolvedProject.repo_pushed_at)}
-            </span>
-          )}
+
           {resolvedProject.link && externalLinkLabel && (
             <a
               href={resolvedProject.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 font-sans text-xs font-semibold text-accent hover:underline"
+              className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold leading-4 text-accent transition-colors hover:text-accent/80 sm:text-xs sm:leading-[17px]"
             >
-              <ExternalLink size={13} />
+              <span aria-hidden>↗</span>
               {externalLinkLabel}
             </a>
           )}
@@ -284,108 +257,118 @@ export default async function ProjectDetailPage({
               href={repoHomepage}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 font-sans text-xs font-semibold text-accent hover:underline"
+              className="inline-flex items-center gap-1.5 text-[11.5px] font-semibold leading-4 text-accent transition-colors hover:text-accent/80 sm:text-xs sm:leading-[17px]"
             >
-              <ExternalLink size={13} />
+              <span aria-hidden>↗</span>
               Live demo
             </a>
           )}
         </div>
+
         {(resolvedProject.repo_topics?.length ?? 0) > 0 && (
-          <p className="font-mono text-[11px] text-muted">
+          <p className="mt-2 font-mono text-[11px] text-muted">
             {resolvedProject.repo_topics.join(" · ")}
           </p>
         )}
       </header>
 
-      {resolvedProject.repo_name && (
-        <RepoFacts project={resolvedProject as Project} />
-      )}
+      <div className="mt-4 flex flex-col gap-8">
+        {resolvedProject.repo_name && (
+          <RepoFacts project={resolvedProject as Project} />
+        )}
 
-      {/* Layout content */}
-      <ProjectLayout
-        project={resolvedProject as Project}
-        media={resolvedMedia as ProjectMedia[]}
-      />
+        <ProjectLayout
+          project={resolvedProject as Project}
+          media={resolvedMedia as ProjectMedia[]}
+        />
 
-      {/* PKL Prev/Next Week Navigation */}
-      {isPkl && (prevPkl || nextPkl) && (
-        <nav
-          aria-label="Navigasi jurnal mingguan PKL"
-          className="mt-4 grid gap-4 border-t border-border pt-8 sm:grid-cols-2"
-        >
-          {prevPkl ? (
-            <Link
-              href={`/projects/${prevPkl.project.slug}`}
-              className="group flex flex-col rounded-2xl border border-border bg-surface p-5 transition-colors hover:border-foreground/25"
-            >
-              <span className="inline-flex items-center gap-1.5 text-[11px] text-muted">
-                <ArrowLeft
-                  size={12}
-                  className="transition-transform group-hover:-translate-x-0.5"
-                />
-                Sebelumnya · {prevPkl.weekLabel}
-              </span>
-              <span className="mt-2 font-display text-sm font-bold tracking-tight text-foreground transition-colors group-hover:text-accent">
-                {prevPkl.project.title}
-              </span>
-            </Link>
-          ) : (
-            <div className="hidden sm:block" />
-          )}
+        {isPkl && (prevPkl || nextPkl) && (
+          <nav
+            aria-label="Navigasi jurnal mingguan PKL"
+            className="mt-2 grid gap-4 border-t border-border pt-8 sm:grid-cols-2"
+          >
+            {prevPkl ? (
+              <Link
+                href={`/projects/${prevPkl.project.slug}`}
+                className="group flex flex-col rounded-2xl border border-border bg-surface p-5 transition-colors hover:border-foreground/25"
+              >
+                <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase leading-[14px] tracking-[0.08em] text-muted">
+                  <ArrowLeft
+                    size={12}
+                    className="transition-transform group-hover:-translate-x-0.5"
+                  />
+                  Sebelumnya · {prevPkl.weekLabel}
+                </span>
+                <span className="mt-2 font-display text-sm font-bold tracking-tight text-foreground transition-colors group-hover:text-accent">
+                  {prevPkl.project.title}
+                </span>
+              </Link>
+            ) : (
+              <div className="hidden sm:block" />
+            )}
 
-          {nextPkl && (
-            <Link
-              href={`/projects/${nextPkl.project.slug}`}
-              className="group flex flex-col items-end rounded-2xl border border-border bg-surface p-5 text-right transition-colors hover:border-foreground/25"
-            >
-              <span className="inline-flex items-center gap-1.5 text-[11px] text-muted">
-                Selanjutnya · {nextPkl.weekLabel}
-                <ArrowRight
-                  size={12}
-                  className="transition-transform group-hover:translate-x-0.5"
-                />
-              </span>
-              <span className="mt-2 font-display text-sm font-bold tracking-tight text-foreground transition-colors group-hover:text-accent">
-                {nextPkl.project.title}
-              </span>
-            </Link>
-          )}
-        </nav>
-      )}
+            {nextPkl && (
+              <Link
+                href={`/projects/${nextPkl.project.slug}`}
+                className="group flex flex-col items-end rounded-2xl border border-border bg-surface p-5 text-right transition-colors hover:border-foreground/25"
+              >
+                <span className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase leading-[14px] tracking-[0.08em] text-muted">
+                  Selanjutnya · {nextPkl.weekLabel}
+                  <ArrowRight
+                    size={12}
+                    className="transition-transform group-hover:translate-x-0.5"
+                  />
+                </span>
+                <span className="mt-2 font-display text-sm font-bold tracking-tight text-foreground transition-colors group-hover:text-accent">
+                  {nextPkl.project.title}
+                </span>
+              </Link>
+            )}
+          </nav>
+        )}
+      </div>
 
-      {/* Mobile action bar */}
       {hasActionBar && (
         <div
           role="group"
           aria-label="Project actions"
-          className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/90 px-5 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3 backdrop-blur-md md:hidden"
+          className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/94 px-5 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3.5 backdrop-blur-md md:hidden"
         >
-          <div className="mx-auto flex w-full max-w-3xl items-center gap-2">
-            {repoHomepage && (
-              <a
-                href={repoHomepage}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`${barButtonBase} bg-foreground text-background hover:-translate-y-0.5 hover:opacity-90`}
-              >
-                <ExternalLink size={14} className="shrink-0" />
-                <span className="truncate">Live demo</span>
-              </a>
-            )}
-            {resolvedProject.link && externalLinkLabel && (
+          <div className="mx-auto flex w-full max-w-[768px] items-center gap-2">
+            {resolvedProject.link && externalLinkLabel ? (
               <a
                 href={resolvedProject.link}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`${barButtonBase} ${
+                className={`inline-flex h-12 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-full px-4 text-[13.5px] font-semibold transition-transform active:scale-[0.98] ${
                   repoHomepage
-                    ? "border border-border bg-surface text-foreground hover:-translate-y-0.5 hover:border-foreground/30"
-                    : "bg-foreground text-background hover:-translate-y-0.5 hover:opacity-90"
+                    ? "border border-border bg-surface text-foreground"
+                    : "bg-foreground text-background"
                 }`}
               >
-                <ExternalLink size={14} className="shrink-0" />
+                <span aria-hidden>↗</span>
                 <span className="truncate">{externalLinkLabel}</span>
+              </a>
+            ) : repoHomepage ? (
+              <a
+                href={repoHomepage}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-12 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-full bg-foreground px-4 text-[13.5px] font-semibold text-background transition-transform active:scale-[0.98]"
+              >
+                <span aria-hidden>↗</span>
+                <span className="truncate">Live demo</span>
+              </a>
+            ) : null}
+            {resolvedProject.link && repoHomepage && (
+              <a
+                href={repoHomepage}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex h-12 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-full bg-foreground px-4 text-[13.5px] font-semibold text-background transition-transform active:scale-[0.98]"
+              >
+                <span aria-hidden>↗</span>
+                <span className="truncate">Live demo</span>
               </a>
             )}
           </div>

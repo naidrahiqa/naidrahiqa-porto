@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { ArrowUpDown, ChevronDown, Search, X } from "lucide-react";
 import { RepoCard } from "@/components/cards";
-import { BrandIcon } from "@/components/BrandIcon";
 import { repoProvider, type RepoProvider } from "@/lib/github-meta";
 import { cn, languageColor } from "@/lib/utils";
 import type { Project } from "@/lib/types";
@@ -14,7 +13,7 @@ const PAGE_SIZE = 9;
 type SortKey = "latest" | "stars" | "name";
 
 const PILL_BASE =
-  "inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors duration-150";
+  "inline-flex h-[30px] items-center gap-1.5 rounded-full border px-3 text-[11.5px] font-medium leading-none transition-colors duration-150";
 const PILL_ACTIVE = "border-foreground bg-foreground text-background";
 const PILL_IDLE =
   "border-border bg-surface text-muted hover:border-foreground/30 hover:text-foreground";
@@ -106,12 +105,12 @@ export function ProjectFilter({ projects }: { projects: Project[] }) {
   }
 
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="relative w-full sm:max-w-xs">
+        <div className="relative w-full sm:w-[288px]">
           <Search
             size={14}
-            className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted"
+            className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted"
           />
           <input
             type="text"
@@ -122,7 +121,7 @@ export function ProjectFilter({ projects }: { projects: Project[] }) {
             }}
             placeholder="Search repositories..."
             aria-label="Search repositories"
-            className="w-full rounded-full border border-border bg-surface py-2 pl-9 pr-8 text-xs text-foreground outline-none transition-colors placeholder:text-muted focus:border-accent/60"
+            className="h-9 w-full rounded-full border border-border bg-surface py-0 pl-10 pr-8 text-xs text-foreground outline-none transition-colors placeholder:text-muted focus:border-accent/60"
           />
           {search && (
             <button
@@ -141,8 +140,8 @@ export function ProjectFilter({ projects }: { projects: Project[] }) {
 
         <div className="relative w-fit">
           <ArrowUpDown
-            size={13}
-            className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted"
+            size={12}
+            className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted"
           />
           <select
             value={sort}
@@ -151,20 +150,20 @@ export function ProjectFilter({ projects }: { projects: Project[] }) {
               resetPaging();
             }}
             aria-label="Sort repositories"
-            className="appearance-none rounded-full border border-border bg-surface py-2 pl-9 pr-8 text-xs font-medium text-foreground outline-none transition-colors focus:border-accent/60"
+            className="h-9 appearance-none rounded-full border border-border bg-surface py-0 pl-10 pr-9 text-xs font-medium text-foreground outline-none transition-colors focus:border-accent/60"
           >
             <option value="latest">Latest update</option>
             <option value="stars">Most stars</option>
             <option value="name">Name A-Z</option>
           </select>
           <ChevronDown
-            size={13}
-            className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-muted"
+            size={12}
+            className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-muted"
           />
         </div>
       </div>
 
-      <div className="flex flex-wrap items-center gap-2">
+      <div className="mt-4 flex flex-wrap items-center gap-2">
         {showProviderTabs && (
           <>
             <button
@@ -181,7 +180,12 @@ export function ProjectFilter({ projects }: { projects: Project[] }) {
               )}
             >
               All sources
-              <span className="font-mono text-[10px] opacity-60">
+              <span
+                className={cn(
+                  "font-mono text-[10px] font-normal",
+                  providerFilter === "all" ? "opacity-75" : "opacity-60"
+                )}
+              >
                 {projects.length}
               </span>
             </button>
@@ -198,9 +202,13 @@ export function ProjectFilter({ projects }: { projects: Project[] }) {
                 providerFilter === "github" ? PILL_ACTIVE : PILL_IDLE
               )}
             >
-              <BrandIcon platform="github" size={12} />
               GitHub
-              <span className="font-mono text-[10px] opacity-60">
+              <span
+                className={cn(
+                  "font-mono text-[10px] font-normal",
+                  providerFilter === "github" ? "opacity-75" : "opacity-60"
+                )}
+              >
                 {githubCount}
               </span>
             </button>
@@ -217,13 +225,16 @@ export function ProjectFilter({ projects }: { projects: Project[] }) {
                 providerFilter === "gitlab" ? PILL_ACTIVE : PILL_IDLE
               )}
             >
-              <BrandIcon platform="gitlab" size={12} />
               GitLab
-              <span className="font-mono text-[10px] opacity-60">
+              <span
+                className={cn(
+                  "font-mono text-[10px] font-normal",
+                  providerFilter === "gitlab" ? "opacity-75" : "opacity-60"
+                )}
+              >
                 {gitlabCount}
               </span>
             </button>
-            <span className="mx-1 hidden h-4 w-px bg-border sm:block" />
           </>
         )}
 
@@ -247,7 +258,12 @@ export function ProjectFilter({ projects }: { projects: Project[] }) {
                 />
               )}
               {lang}
-              <span className="font-mono text-[10px] opacity-60">
+              <span
+                className={cn(
+                  "font-mono text-[10px] font-normal",
+                  isActive ? "opacity-75" : "opacity-60"
+                )}
+              >
                 {countFor(lang)}
               </span>
             </button>
@@ -255,21 +271,21 @@ export function ProjectFilter({ projects }: { projects: Project[] }) {
         })}
       </div>
 
-      <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {visible.map((project) => (
           <RepoCard key={project.id} project={project} />
         ))}
       </div>
 
       {remaining > 0 && (
-        <div className="flex justify-center">
+        <div className="mt-[30px] flex justify-center">
           <button
             type="button"
             onClick={() => setShowAll(true)}
-            className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-5 py-2.5 text-xs font-semibold text-foreground transition-colors hover:border-foreground/30 active:scale-[0.98]"
+            className="inline-flex h-[38px] items-center gap-3 rounded-full border border-border bg-surface px-6 text-[11.5px] font-semibold text-foreground transition-colors hover:border-foreground/30 active:scale-[0.98]"
           >
             Show {remaining} more
-            <span className="font-mono text-[10px] text-muted">
+            <span className="font-mono text-[10px] font-normal text-muted">
               {visible.length}/{sorted.length}
             </span>
           </button>
@@ -277,7 +293,7 @@ export function ProjectFilter({ projects }: { projects: Project[] }) {
       )}
 
       {showAll && sorted.length > PAGE_SIZE && (
-        <div className="flex justify-center">
+        <div className="mt-5 flex justify-center">
           <button
             type="button"
             onClick={() => {
@@ -294,7 +310,7 @@ export function ProjectFilter({ projects }: { projects: Project[] }) {
       )}
 
       {sorted.length === 0 && (
-        <p className="rounded-2xl border border-border bg-surface p-8 text-center text-sm text-muted">
+        <p className="mt-5 rounded-2xl border border-border bg-surface p-8 text-center text-sm text-muted">
           No repositories match{query ? ` "${search.trim()}"` : ""} in this
           filter.
         </p>

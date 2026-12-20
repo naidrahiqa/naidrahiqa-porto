@@ -25,6 +25,9 @@ import { parsePklMeta } from "@/lib/pkl";
 import { MarkdownContent } from "@/components/MarkdownContent";
 import type { Project } from "@/lib/types";
 
+const CONTROL_PILL =
+  "inline-flex h-9 items-center gap-1.5 rounded-full border px-4 text-[11.5px] font-medium leading-none transition-colors active:scale-[0.98]";
+
 export function PklTimeline({ items }: { items: Project[] }) {
   const [search, setSearch] = useState("");
   const [order, setOrder] = useState<"chronological" | "newest">("chronological");
@@ -75,10 +78,10 @@ export function PklTimeline({ items }: { items: Project[] }) {
         <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl border border-border bg-surface text-muted">
           <BookOpen size={18} />
         </div>
-        <h2 className="mt-4 font-display text-lg font-bold tracking-tight text-foreground">
+        <h2 className="mt-4 font-display text-base font-semibold tracking-tight text-foreground">
           Belum ada catatan kegiatan mingguan
         </h2>
-        <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted">
+        <p className="mx-auto mt-1.5 max-w-md text-[13px] leading-[21px] text-muted">
           Jurnal mingguan selama Praktik Kerja Lapangan akan muncul di sini
           setiap kali postingan baru dipublikasikan dari panel admin.
         </p>
@@ -87,12 +90,11 @@ export function PklTimeline({ items }: { items: Project[] }) {
   }
 
   return (
-    <div className="flex flex-col gap-8">
-      {/* Controls */}
+    <div className="flex flex-col gap-7">
       <div className="flex flex-wrap items-center justify-between gap-3 print:hidden">
-        <div className="relative w-full sm:w-72">
+        <div className="relative w-full sm:w-[288px]">
           <Search
-            size={14}
+            size={13}
             className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-muted"
           />
           <input
@@ -101,14 +103,14 @@ export function PklTimeline({ items }: { items: Project[] }) {
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Cari minggu atau kegiatan..."
             aria-label="Cari catatan PKL"
-            className="w-full rounded-full border border-border bg-surface py-2 pl-9 pr-8 text-xs text-foreground placeholder:text-muted outline-none transition-colors focus:border-accent/60"
+            className="h-9 w-full rounded-full border border-border bg-surface py-0 pl-9 pr-8 text-xs text-foreground outline-none transition-colors placeholder:text-muted focus:border-accent/60"
           />
           {search && (
             <button
               type="button"
               onClick={() => setSearch("")}
               aria-label="Hapus pencarian"
-              className="absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-foreground"
+              className="absolute right-3 top-1/2 -translate-y-1/2 text-muted transition-colors hover:text-foreground"
             >
               <X size={13} />
             </button>
@@ -123,7 +125,7 @@ export function PklTimeline({ items }: { items: Project[] }) {
                 prev === "chronological" ? "newest" : "chronological"
               )
             }
-            className="inline-flex items-center gap-2 rounded-full border border-border bg-surface px-4 py-2 font-mono text-[10px] uppercase tracking-[0.14em] text-muted transition-colors hover:border-foreground/30 hover:text-foreground active:scale-[0.98]"
+            className={cn(CONTROL_PILL, "border-border bg-surface text-muted hover:border-foreground/30 hover:text-foreground")}
           >
             <ArrowUpDown size={12} />
             {order === "chronological" ? "Urut: Minggu Awal" : "Urut: Terbaru"}
@@ -133,7 +135,7 @@ export function PklTimeline({ items }: { items: Project[] }) {
             type="button"
             onClick={() => setReportMode((prev) => !prev)}
             className={cn(
-              "inline-flex items-center gap-1.5 rounded-full border px-4 py-2 font-mono text-[10px] uppercase tracking-[0.14em] transition-colors active:scale-[0.98]",
+              CONTROL_PILL,
               reportMode
                 ? "border-foreground bg-foreground text-background"
                 : "border-border bg-surface text-muted hover:border-foreground/30 hover:text-foreground"
@@ -147,7 +149,10 @@ export function PklTimeline({ items }: { items: Project[] }) {
             <button
               type="button"
               onClick={() => window.print()}
-              className="inline-flex items-center gap-1.5 rounded-full bg-accent px-4 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-on-accent transition-opacity hover:opacity-90 active:scale-[0.98]"
+              className={cn(
+                CONTROL_PILL,
+                "border-foreground bg-foreground text-background transition-opacity hover:opacity-90"
+              )}
             >
               <Printer size={12} />
               Cetak / Simpan PDF
@@ -156,9 +161,8 @@ export function PklTimeline({ items }: { items: Project[] }) {
         </div>
       </div>
 
-      {/* Full Report Mode (for reading all weeks or printing/exporting PDF) */}
       {reportMode ? (
-        <div className="flex flex-col gap-8">
+        <div className="flex flex-col gap-6">
           {sortedAndFiltered.map(({ project, meta }, idx) => {
             const coverSrc = project.cover_image
               ? resolveImageUrl(project.cover_image)
@@ -170,8 +174,8 @@ export function PklTimeline({ items }: { items: Project[] }) {
                 className="flex flex-col gap-4 rounded-2xl border border-border bg-surface p-6 sm:p-8 print:break-inside-avoid print:border-black/20"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-4">
-                  <div className="flex flex-wrap items-center gap-2.5 font-mono text-xs uppercase tracking-wider">
-                    <span className="rounded-full border border-accent/30 bg-accent-fill px-3 py-0.5 font-bold text-accent">
+                  <div className="flex flex-wrap items-center gap-2.5 font-mono text-[10px] leading-[14px]">
+                    <span className="rounded-full bg-accent-fill px-2.5 py-1 font-medium uppercase tracking-[0.06em] text-accent">
                       {meta.weekLabel || `Minggu ${idx + 1}`}
                     </span>
                     <span className="text-muted">
@@ -180,13 +184,13 @@ export function PklTimeline({ items }: { items: Project[] }) {
                   </div>
                   <Link
                     href={`/projects/${project.slug}`}
-                    className="font-mono text-[10px] uppercase tracking-wider text-accent hover:underline print:hidden"
+                    className="text-[11.5px] font-semibold text-accent hover:underline print:hidden"
                   >
                     Halaman detail →
                   </Link>
                 </div>
 
-                <h2 className="font-display text-xl font-bold tracking-tight text-foreground sm:text-2xl">
+                <h2 className="font-display text-[22px] font-bold leading-[27px] tracking-[-0.015em] text-foreground">
                   {project.title}
                 </h2>
 
@@ -208,15 +212,16 @@ export function PklTimeline({ items }: { items: Project[] }) {
                     <MarkdownContent content={project.content} />
                   </div>
                 ) : (
-                  <p className="text-sm text-muted">{meta.excerpt}</p>
+                  <p className="text-[13px] leading-[22px] text-muted">
+                    {meta.excerpt}
+                  </p>
                 )}
               </article>
             );
           })}
         </div>
       ) : sortedAndFiltered.length > 0 ? (
-        /* Timeline feed */
-        <ol className="relative ml-3 flex flex-col gap-6 border-l border-border pl-6 sm:ml-4 sm:pl-8">
+        <ol className="relative ml-3 flex flex-col gap-5 border-l border-border pl-6 sm:ml-4 sm:pl-8">
           {sortedAndFiltered.map(({ project, meta }, idx) => {
             const coverSrc = project.cover_image
               ? resolveImageUrl(project.cover_image)
@@ -228,8 +233,7 @@ export function PklTimeline({ items }: { items: Project[] }) {
 
             return (
               <li key={project.id} className="relative">
-                {/* Timeline node */}
-                <span className="absolute -left-[37px] top-6 flex h-6 w-6 items-center justify-center rounded-full border border-border bg-background font-mono text-[9px] font-bold text-muted sm:-left-[45px]">
+                <span className="absolute -left-[37px] top-6 flex h-6 w-6 items-center justify-center rounded-full border border-border bg-background font-mono text-[9px] font-medium leading-none text-muted sm:-left-[45px]">
                   {badgeNumber}
                 </span>
 
@@ -238,8 +242,8 @@ export function PklTimeline({ items }: { items: Project[] }) {
                   className="card-lift group flex flex-col gap-5 overflow-hidden rounded-2xl border border-border bg-surface p-5 hover:border-foreground/25 sm:flex-row sm:items-start sm:p-6"
                 >
                   <div className="flex min-w-0 flex-1 flex-col">
-                    <div className="flex flex-wrap items-center gap-2.5 font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
-                      <span className="rounded-full border border-accent/30 bg-accent-fill px-2.5 py-0.5 font-semibold text-accent">
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 font-mono text-[9.5px] uppercase leading-[13px] tracking-[0.08em] text-muted">
+                      <span className="rounded-full bg-accent-fill px-2.5 py-1 font-medium text-accent">
                         {meta.weekLabel}
                       </span>
                       <span className="inline-flex items-center gap-1">
@@ -258,29 +262,25 @@ export function PklTimeline({ items }: { items: Project[] }) {
                       )}
                     </div>
 
-                    <h3 className="mt-3 font-display text-lg font-bold leading-snug tracking-tight text-foreground transition-colors group-hover:text-accent sm:text-xl">
+                    <h3 className="mt-3 font-display text-lg font-semibold leading-snug tracking-tight text-foreground transition-colors group-hover:text-accent sm:text-xl">
                       {project.title}
                     </h3>
 
-                    <p className="mt-2 line-clamp-3 text-[13px] leading-relaxed text-muted sm:text-sm">
+                    <p className="mt-2 line-clamp-3 text-[13px] leading-[21px] text-muted">
                       {meta.excerpt}
                     </p>
 
-                    <div className="mt-4 inline-flex items-center gap-1.5 pt-1 text-xs font-semibold text-foreground">
+                    <div className="mt-4 inline-flex items-center gap-1.5 text-[11.5px] font-semibold text-foreground">
                       Baca catatan lengkap
                       <ArrowRight
                         size={13}
-                        className="transition-transform duration-200 group-hover:translate-x-1"
+                        className="transition-transform duration-200 group-hover:translate-x-0.5"
                       />
                     </div>
                   </div>
 
                   {coverSrc && (
-                    <div
-                      className={cn(
-                        "relative aspect-[16/10] w-full shrink-0 overflow-hidden rounded-xl border border-border bg-surface-2 sm:w-48 md:w-56"
-                      )}
-                    >
+                    <div className="relative aspect-[16/10] w-full shrink-0 overflow-hidden rounded-xl border border-border bg-surface-2 sm:w-48 md:w-56">
                       <Image
                         src={coverSrc}
                         alt={project.title}
@@ -298,7 +298,7 @@ export function PklTimeline({ items }: { items: Project[] }) {
         </ol>
       ) : (
         <div className="rounded-2xl border border-dashed border-border bg-surface/50 p-8 text-center">
-          <p className="font-display text-sm font-bold text-foreground">
+          <p className="font-display text-sm font-semibold text-foreground">
             Tidak ada catatan yang cocok dengan &quot;{search}&quot;
           </p>
           <button

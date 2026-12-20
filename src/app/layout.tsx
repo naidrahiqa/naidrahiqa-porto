@@ -99,7 +99,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Navbar />
         <main
           id="main"
-          className="page-enter mx-auto w-full max-w-5xl flex-1 px-5 pb-24 sm:px-8"
+          className="page-enter mx-auto w-full max-w-[1088px] flex-1 px-5 pb-16 sm:px-8 sm:pb-20"
         >
           {children}
         </main>

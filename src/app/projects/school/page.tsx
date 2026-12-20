@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
 import { createClient } from "@/lib/supabase/server";
 import { CLASS_LEVELS } from "@/lib/utils";
 import { ClassCard } from "@/components/cards";
@@ -41,36 +40,40 @@ export default async function SchoolProjectsHubPage() {
   ).size;
 
   return (
-    <div className="flex flex-col gap-12 pt-12 sm:pt-16">
+    <div className="flex flex-col pb-8 pt-12 sm:pt-14">
       <Link
         href="/projects"
-        className="inline-flex w-fit items-center gap-2 text-sm text-muted transition-colors hover:text-foreground"
+        className="inline-flex w-fit items-center text-sm leading-[18px] text-muted transition-colors hover:text-foreground"
       >
-        <ArrowLeft size={14} />
-        Semua proyek
+        ← Projects
       </Link>
 
-      <header className="max-w-2xl">
-        <h1 className="font-display text-4xl font-extrabold tracking-[-0.035em] text-foreground sm:text-5xl">
-          Tugas &amp; praktikum{" "}
-          <span className="text-accent">sekolah</span>
+      <header className="mt-7">
+        <h1 className="font-display text-[40px] font-bold leading-[1.02] tracking-[-0.035em] text-foreground sm:text-[56px] sm:leading-[62px]">
+          Tugas &amp; praktikum sekolah
         </h1>
-        <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-muted">
+        <p className="mt-3.5 max-w-[610px] text-[15px] leading-6 text-muted">
           Dokumentasi praktikum kejuruan Teknik Komputer dan Jaringan (TKJ),
           modul administrasi sistem, keamanan jaringan, tugas kelompok, serta
           jobsheet pembelajaran di SMK Negeri 3 Jepara.
         </p>
-        <p className="mt-4 font-mono text-[11px] text-muted">
+        <p className="mt-3 font-mono text-[11px] leading-[15px] text-muted">
           {projects.length} showcase · {totalSubjects} mata pelajaran ·{" "}
           {classSummaries.filter((c) => c.itemCount > 0).length} tingkat kelas
         </p>
       </header>
 
-      <section className="flex flex-col gap-4">
-        <h2 className="font-display text-2xl font-extrabold tracking-tight text-foreground">
-          Direktori per kelas
-        </h2>
-        <div className="flex flex-col divide-y divide-border overflow-hidden rounded-2xl border border-border bg-surface">
+      <section className="mt-14">
+        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-border pb-2.5">
+          <h2 className="font-display text-[28px] font-bold leading-[32px] tracking-[-0.025em] text-foreground">
+            Direktori per kelas
+          </h2>
+        </div>
+        <p className="mt-5 max-w-[650px] text-sm leading-[22px] text-muted">
+          Pilih tingkat kelas untuk melihat mata pelajaran dan showcase yang
+          tersedia.
+        </p>
+        <div className="mt-5 flex flex-col divide-y divide-border overflow-hidden rounded-2xl border border-border bg-surface">
           {classSummaries.map((c) => (
             <ClassCard
               key={c.cls}
@@ -82,17 +85,22 @@ export default async function SchoolProjectsHubPage() {
         </div>
       </section>
 
-      <section className="flex flex-col gap-6">
-        <div>
-          <h2 className="font-display text-2xl font-extrabold tracking-tight text-foreground">
+      <section className="mt-14">
+        <div className="flex flex-wrap items-end justify-between gap-4 border-b border-border pb-2.5">
+          <h2 className="font-display text-[28px] font-bold leading-[32px] tracking-[-0.025em] text-foreground">
             Semua showcase tugas
           </h2>
-          <p className="mt-2 text-sm text-muted">
-            Filter berdasarkan kelas, mata pelajaran, atau cari langsung.
-          </p>
+          <span className="font-mono text-[11px] leading-[15px] text-muted">
+            {projects.length} projects
+          </span>
         </div>
+        <p className="mt-5 max-w-[650px] text-sm leading-[22px] text-muted">
+          Filter berdasarkan kelas, mata pelajaran, atau cari langsung.
+        </p>
 
-        <SchoolProjectsExplorer projects={projects} />
+        <div className="mt-7">
+          <SchoolProjectsExplorer projects={projects} />
+        </div>
       </section>
     </div>
   );

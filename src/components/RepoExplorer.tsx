@@ -512,14 +512,14 @@ export function RepoExplorer({ identity }: { identity: RepoIdentity }) {
   return (
     <div className="flex flex-col overflow-hidden rounded-2xl border border-border bg-background">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-border bg-surface px-4 py-3">
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-1">
           <button
             type="button"
             onClick={() => setActiveTab("commits")}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-mono text-xs font-semibold transition-colors ${
+            className={`inline-flex h-8 items-center gap-1.5 rounded-full px-3.5 text-[11.5px] font-medium transition-colors ${
               activeTab === "commits"
                 ? "bg-foreground text-background"
-                : "text-muted hover:bg-surface-2 hover:text-foreground"
+                : "text-muted hover:text-foreground"
             }`}
           >
             <GitCommit size={13} />
@@ -541,10 +541,10 @@ export function RepoExplorer({ identity }: { identity: RepoIdentity }) {
           <button
             type="button"
             onClick={() => setActiveTab("files")}
-            className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 font-mono text-xs font-semibold transition-colors ${
+            className={`inline-flex h-8 items-center gap-1.5 rounded-full px-3.5 text-[11.5px] font-medium transition-colors ${
               activeTab === "files"
                 ? "bg-foreground text-background"
-                : "text-muted hover:bg-surface-2 hover:text-foreground"
+                : "text-muted hover:text-foreground"
             }`}
           >
             <Code2 size={13} />

@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { ExternalLink, BookOpen, CheckCircle2, Sparkles } from "lucide-react";
+import { ExternalLink, BookOpen } from "lucide-react";
 import { resolveImageUrl, getSourceHref, isTrustedImageHost } from "@/lib/utils";
 import { ImageLightbox } from "@/components/ImageLightbox";
 import { MarkdownContent } from "@/components/MarkdownContent";
@@ -64,11 +64,11 @@ export function SchoolProjectView({
       {/* INTRO / LATAR BELAKANG */}
       {data.intro && data.intro.trim() && (
         <section className="rounded-2xl border border-border bg-surface p-6 sm:p-7">
-          <div className="mb-4 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-accent">
+          <div className="mb-4 flex items-center gap-2 font-mono text-[9.5px] font-medium uppercase leading-[13px] tracking-[0.08em] text-accent">
             <BookOpen size={13} />
             <span>Latar Belakang &amp; Pengantar</span>
           </div>
-          <MarkdownContent content={data.intro} />
+          <MarkdownContent content={data.intro} variant="detail" />
         </section>
       )}
 
@@ -86,15 +86,14 @@ export function SchoolProjectView({
               {/* Header Poin */}
               <header className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex items-center gap-3">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-surface-2 font-mono text-[11px] font-bold text-accent">
+                  <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-border bg-surface-2 font-mono text-[10px] font-medium text-accent">
                     {numberLabel}
                   </span>
-                  <h2 className="font-display text-xl font-bold uppercase tracking-tight text-foreground sm:text-2xl">
+                  <h2 className="font-display text-[19px] font-bold leading-6 tracking-[-0.015em] text-foreground sm:text-[22px] sm:leading-[27px]">
                     {point.title}
                   </h2>
                 </div>
-                <div className="flex items-center gap-1.5 text-[11px] font-mono text-muted">
-                  <CheckCircle2 size={13} className="text-accent" />
+                <div className="flex items-center gap-1.5 text-[10px] font-mono text-muted">
                   <span>
                     {hasImages
                       ? `${point.images.length} Dokumentasi`
@@ -106,7 +105,7 @@ export function SchoolProjectView({
               {/* Uraian Teks / Penjelasan Poin */}
               {point.text && point.text.trim() && (
                 <div className="mb-6">
-                  <MarkdownContent content={point.text} />
+                  <MarkdownContent content={point.text} variant="detail" />
                 </div>
               )}
 
@@ -186,11 +185,10 @@ export function SchoolProjectView({
       {/* KESIMPULAN & REFLEKSI */}
       {data.conclusion && data.conclusion.trim() && (
         <section className="rounded-2xl border border-border bg-surface p-6 sm:p-7">
-          <div className="mb-4 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-accent">
-            <Sparkles size={13} />
+          <div className="mb-4 flex items-center gap-2 font-mono text-[9.5px] font-medium uppercase leading-[13px] tracking-[0.08em] text-accent">
             <span>Kesimpulan &amp; Refleksi</span>
           </div>
-          <MarkdownContent content={data.conclusion} />
+          <MarkdownContent content={data.conclusion} variant="detail" />
         </section>
       )}
 

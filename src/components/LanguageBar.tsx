@@ -51,7 +51,7 @@ export function LanguageBar({
       </div>
 
       {showLegend && (
-        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10px] text-muted">
+        <div className="flex flex-wrap items-center gap-x-3.5 gap-y-1 font-mono text-[9.5px] leading-[14px] text-muted">
           {slices.map((slice, index) => (
             <span
               key={`${slice.name}-${index}`}
