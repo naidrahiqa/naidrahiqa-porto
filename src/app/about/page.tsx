@@ -124,29 +124,30 @@ export default async function AboutPage() {
   )[0];
   const latestJournalMeta = latestJournal ? parsePklMeta(latestJournal) : null;
 
-  const initial = profile?.nickname?.trim().charAt(0) || profile?.name?.trim().charAt(0) || "F";
+  const initial = profile?.name?.trim().charAt(0) || "F";
 
   return (
-    <div className="flex flex-col pb-8 pt-12 sm:pt-14">
+    <div className="-mb-16 flex flex-col pt-12 sm:-mb-20 sm:pt-[54px]">
       <header>
-        <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_400px] lg:items-start lg:gap-6">
-          <h1 className="font-display text-[40px] font-bold leading-[1.02] tracking-[-0.035em] text-foreground sm:text-[56px] sm:leading-[62px]">
-            Who is <span className="text-accent">Naidra?</span>
+        <div className="grid gap-8 lg:-mt-1.5 lg:grid-cols-[minmax(0,1fr)_400px] lg:items-start lg:gap-6">
+          <h1 className="flex flex-wrap items-baseline gap-x-6 font-display text-[40px] font-bold leading-[1.02] tracking-[-0.035em] text-foreground sm:gap-x-[34.5px] sm:text-[56px] sm:leading-[62px] lg:mt-1.5">
+            <span>Who is</span>
+            <span className="text-accent">Naidra?</span>
           </h1>
 
           {profile && (
-            <div className="flex items-center gap-5 rounded-[20px] border border-border bg-surface p-6 pb-7">
-              <div className="flex h-[88px] w-[88px] shrink-0 items-center justify-center rounded-[18px] bg-accent font-display text-[40px] font-bold leading-none text-[#F4F4F5]">
+            <div className="flex items-start gap-5 rounded-[20px] border border-border bg-surface px-[23px] pb-[26px] pt-[23px]">
+              <div className="flex h-[88px] w-[88px] shrink-0 items-center justify-center rounded-[18px] bg-accent font-display text-[40px] font-bold leading-[48px] text-[#F4F4F5]">
                 {initial}
               </div>
-              <div className="min-w-0">
+              <div className="mt-0.5 min-w-0">
                 <h2 className="font-display text-[20px] font-bold leading-[24px] tracking-[-0.01em] text-foreground">
                   {profile.name}
                 </h2>
-                <p className="mt-1 text-[11.5px] leading-[17px] text-muted">
+                <p className="mt-1 max-w-[236px] text-[11.5px] leading-[17px] text-muted">
                   {profile.tagline}
                 </p>
-                <p className="mt-2 text-xs leading-4 text-muted">
+                <p className="mt-2.5 text-xs leading-[15px] text-muted">
                   Jepara, Indonesia
                 </p>
               </div>
@@ -154,7 +155,7 @@ export default async function AboutPage() {
           )}
         </div>
 
-        <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-6 border-y border-border pb-2.5 pt-3.5 sm:grid-cols-4 sm:gap-y-0">
+        <dl className="mt-8 grid grid-cols-2 gap-x-6 gap-y-6 border-y border-border pb-[9px] pt-[13px] sm:grid-cols-4 sm:gap-x-0 sm:gap-y-0">
           {stats.map((stat) => (
             <div key={stat.label}>
               <dd className="tnum font-display text-[32px] font-bold leading-[36px] tracking-[-0.02em] text-foreground">
@@ -168,21 +169,21 @@ export default async function AboutPage() {
         </dl>
       </header>
 
-      <div className="mt-12 flex flex-col gap-11 sm:mt-14 sm:gap-[52px]">
+      <div className="mt-12 flex flex-col gap-11 sm:mt-[57px] sm:gap-[52px]">
         {leadSection && (
           <div className="max-w-[840px]">
             <MarkdownContent content={leadSection.content} variant="about-lead" />
           </div>
         )}
         {restSections.length > 0 && (
-          <div className="grid max-w-[912px] gap-x-12 gap-y-8 sm:grid-cols-2">
+          <div className="grid max-w-[912px] gap-x-12 gap-y-8 sm:grid-cols-2 lg:grid-cols-[420px_440px] lg:gap-x-[52px]">
             {restSections.map((section, idx) => (
               <ScrollReveal key={section.id} delay={idx * 60}>
-                <article className="border-t border-border pt-4">
+                <article className="border-t border-border pt-[15px]">
                   <h2 className="font-display text-sm font-semibold leading-[17px] text-foreground">
                     {section.heading}
                   </h2>
-                  <div className="mt-2">
+                  <div className="mt-[9px]">
                     <MarkdownContent
                       content={section.content}
                       variant="about-body"
@@ -195,49 +196,53 @@ export default async function AboutPage() {
         )}
       </div>
 
-      <ScrollReveal className="mt-6">
+      <ScrollReveal className="mt-4 sm:mt-[15px]">
         <section
           aria-label="Currently"
           className="grid overflow-hidden rounded-3xl bg-foreground text-background lg:grid-cols-[520px_minmax(0,1fr)]"
         >
-          <div className="px-9 pb-9 pt-7">
+          <div className="px-9 pb-9 pt-[26px]">
             <span aria-hidden className="block h-1.5 w-11 rounded-[3px] bg-accent" />
             <p className="mt-3 font-mono text-[9.5px] font-medium uppercase leading-[13px] tracking-[0.12em] text-[#A1A1AA]">
               Currently
             </p>
-            <p className="mt-3 max-w-[340px] font-display text-[23px] font-semibold leading-[30px] tracking-[-0.012em] text-[#F4F4F5]">
+            <p className="mt-[13px] max-w-[340px] font-display text-[23px] font-semibold leading-[30px] tracking-[-0.012em] text-[#F4F4F5]">
               {focusStatement}
             </p>
           </div>
 
-          <div className="border-t border-[#2A2A2E] px-8 pb-3 pt-8 lg:border-l lg:border-t-0">
+          <div className="relative border-t border-[#2A2A2E] px-8 pb-8 pt-8 lg:border-t-0 lg:pb-[11px] lg:pr-16">
+            <span
+              aria-hidden
+              className="absolute bottom-7 left-0 top-7 hidden w-px bg-[#2A2A2E] lg:block"
+            />
             <div>
               <p className="font-mono text-[9.5px] font-medium uppercase leading-[13px] tracking-[0.1em] text-[#A1A1AA]">
                 Fieldwork
               </p>
               <Link
                 href="/projects/school/xii/pkl"
-                className="mt-2.5 block w-fit font-display text-base font-semibold leading-[19px] tracking-[-0.008em] text-[#F4F4F5] transition-colors hover:text-accent"
+                className="mt-[11px] block w-fit font-display text-base font-semibold leading-[19px] tracking-[-0.008em] text-[#F4F4F5] transition-colors hover:text-accent"
               >
                 PKL journal
                 {latestJournalMeta ? ` · ${latestJournalMeta.weekLabel}` : ""}
               </Link>
-              <p className="mt-1 text-xs leading-[15px] text-[#A1A1AA]">
+              <p className="mt-[5px] text-xs leading-[15px] text-[#A1A1AA]">
                 PT Aqrapana Daya Mandiri
               </p>
             </div>
 
-            <div className="mt-3.5 border-t border-[#2A2A2E] pt-3.5">
+            <div className="mt-[13px] border-t border-[#2A2A2E] pt-[13px]">
               <p className="font-mono text-[9.5px] font-medium uppercase leading-[13px] tracking-[0.1em] text-[#A1A1AA]">
                 Open source
               </p>
               <Link
                 href="/projects#repositories"
-                className="mt-2.5 block w-fit font-display text-base font-semibold leading-[19px] tracking-[-0.008em] text-[#F4F4F5] transition-colors hover:text-accent"
+                className="mt-[11px] block w-fit font-display text-base font-semibold leading-[19px] tracking-[-0.008em] text-[#F4F4F5] transition-colors hover:text-accent"
               >
                 {repos.length} public repositories
               </Link>
-              <p className="mt-1 text-xs leading-[15px] text-[#A1A1AA]">
+              <p className="mt-[5px] text-xs leading-[15px] text-[#A1A1AA]">
                 {stack.length > 0
                   ? `Mostly ${stack
                       .slice(0, 2)
@@ -251,32 +256,37 @@ export default async function AboutPage() {
       </ScrollReveal>
 
       {stack.length > 0 && (
-        <ScrollReveal>
+        <ScrollReveal className="mt-12 sm:mt-[68px]">
           <section className="grid gap-8 lg:grid-cols-[272px_minmax(0,1fr)] lg:gap-0">
-            <div className="lg:pr-10">
+            <div className="pt-0.5 lg:pr-10">
               <h2 className="font-display text-[24px] font-bold leading-[29px] tracking-[-0.02em] text-foreground">
                 Language mix
               </h2>
-              <p className="mt-2.5 max-w-[230px] text-[13px] leading-[20px] text-muted">
-                Counted from synced metadata across {repos.length} public
-                repositories, not a self-reported list.
+              <p className="mt-[11px] max-w-[230px] text-[13px] leading-[20px] text-muted">
+                Counted from synced
+                <br />
+                metadata across {repos.length} public
+                <br />
+                repositories, not a
+                <br />
+                self-reported list.
               </p>
             </div>
-            <div className="grid grid-cols-1 gap-x-3.5 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-x-3.5 gap-y-3 sm:grid-cols-2 lg:grid-cols-3 lg:pr-4">
               {stack.map(([name, count]) => (
                 <div
                   key={name}
-                  className="border-t border-border pt-6"
+                  className="border-t border-border pt-[25px]"
                 >
-                  <div className="flex items-baseline justify-between gap-3">
-                    <span className="inline-flex min-w-0 items-center gap-2 text-[13px] font-medium leading-4 text-foreground">
+                  <div className="flex items-baseline justify-between gap-3 pr-px">
+                    <span className="inline-flex min-w-0 items-center gap-2 self-end text-[13px] font-medium leading-4 text-foreground">
                       <span
-                        className="h-2 w-2 shrink-0 rounded-full"
+                        className="relative top-[3px] ml-0.5 h-2 w-2 shrink-0 rounded-full"
                         style={{ backgroundColor: languageColor(name) }}
                       />
                       <span className="truncate">{name}</span>
                     </span>
-                    <span className="flex shrink-0 items-baseline gap-1.5">
+                    <span className="flex shrink-0 items-baseline gap-[3px]">
                       <span className="tnum font-display text-[24px] font-bold leading-[29px] tracking-[-0.015em] text-foreground">
                         {count}
                       </span>
@@ -285,11 +295,11 @@ export default async function AboutPage() {
                       </span>
                     </span>
                   </div>
-                  <div className="mt-2.5 h-1 overflow-hidden rounded-[2px] bg-surface-2">
+                  <div className="mt-[11px] h-1 overflow-hidden rounded-[2px] bg-surface-2">
                     <div
                       className="h-full rounded-[2px]"
                       style={{
-                        width: `${Math.max(6, Math.round((count / maxStackCount) * 100))}%`,
+                        width: `${Math.max(6, (count / maxStackCount) * 100)}%`,
                         backgroundColor: languageColor(name),
                       }}
                     />
@@ -301,9 +311,9 @@ export default async function AboutPage() {
         </ScrollReveal>
       )}
 
-      <ScrollReveal>
+      <ScrollReveal className="mt-12 sm:mt-[68px]">
         <section className="flex flex-col">
-          <p className="mb-5 font-mono text-[9.5px] font-medium uppercase leading-[13px] tracking-[0.12em] text-muted">
+          <p className="mb-[21px] font-mono text-[9.5px] font-medium uppercase leading-[13px] tracking-[0.12em] text-muted">
             Explore
           </p>
           {[
@@ -326,18 +336,18 @@ export default async function AboutPage() {
             <Link
               key={item.href}
               href={item.href}
-              className="group flex items-center justify-between gap-4 border-t border-border py-5 last:border-b"
+              className="group flex items-center justify-between gap-4 border-t border-border pb-[22px] pr-3 pt-[17px]"
             >
               <span className="font-display text-[18px] font-bold leading-[22px] tracking-[-0.012em] text-foreground transition-colors group-hover:text-accent">
                 {item.label}
               </span>
-              <span className="flex items-center gap-6 sm:gap-14">
-                <span className="font-mono text-[11px] leading-[15px] text-muted">
+              <span className="flex items-center gap-5 sm:gap-[58px]">
+                <span className="shrink-0 font-mono text-[11px] leading-[15px] text-muted sm:w-[66px]">
                   {item.note}
                 </span>
                 <span
                   aria-hidden
-                  className="inline-block text-[18px] leading-[22px] text-foreground transition-transform duration-200 group-hover:translate-x-1"
+                  className="relative -top-0.5 inline-block w-[18px] shrink-0 text-center text-[18px] leading-[22px] text-foreground transition-transform duration-200 group-hover:translate-x-1"
                 >
                   →
                 </span>

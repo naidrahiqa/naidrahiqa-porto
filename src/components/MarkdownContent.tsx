@@ -25,9 +25,9 @@ const VARIANT_PROSE: Record<MarkdownVariant, string> = {
   "home-body":
     "prose-h2:mt-0 prose-h2:text-[15px] prose-h2:font-semibold prose-h2:leading-snug prose-h3:mt-0 prose-h3:text-sm prose-h3:font-semibold prose-p:text-sm prose-p:leading-[23px] prose-p:text-muted prose-li:text-sm prose-li:leading-[23px] prose-li:text-muted",
   "about-lead":
-    "prose-p:text-lg prose-p:leading-[30px] prose-p:tracking-[-0.012em] prose-p:text-muted sm:prose-p:text-xl sm:prose-p:leading-8 prose-li:text-lg prose-li:leading-8 prose-li:text-muted",
+    "prose-p:my-0 prose-p:text-lg prose-p:leading-[30px] prose-p:tracking-[-0.012em] prose-p:text-muted sm:prose-p:text-xl sm:prose-p:leading-8 prose-li:text-lg prose-li:leading-8 prose-li:text-muted",
   "about-body":
-    "prose-p:text-[13px] prose-p:leading-[21px] prose-p:text-muted prose-li:text-[13px] prose-li:leading-[21px] prose-li:text-muted",
+    "prose-p:my-0 prose-p:text-[13px] prose-p:leading-[21px] prose-p:text-muted prose-li:text-[13px] prose-li:leading-[21px] prose-li:text-muted",
   detail:
     "prose-h2:mt-0 prose-h2:mb-3 prose-h2:text-[22px] prose-h2:leading-[27px] prose-h3:mt-5 prose-h3:text-base prose-p:text-[13px] prose-p:leading-[22px] sm:prose-p:text-[15px] sm:prose-p:leading-[26px] prose-p:text-muted prose-li:text-[13px] prose-li:leading-[22px] sm:prose-li:text-[15px] sm:prose-li:leading-[26px] prose-li:text-muted prose-ul:my-2 prose-ol:my-2",
 };

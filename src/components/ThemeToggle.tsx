@@ -37,7 +37,7 @@ export function ThemeToggle() {
       aria-label="Toggle theme"
       className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-border bg-surface text-muted transition-colors hover:border-foreground/25 hover:text-foreground active:scale-[0.96]"
     >
-      {dark ? <Sun size={15} /> : <Moon size={15} />}
+      {dark ? <Sun size={12} /> : <Moon size={12} />}
     </button>
   );
 }

@@ -24,7 +24,7 @@ export default async function ContactPage() {
     .order("sort_order");
 
   return (
-    <div className="flex flex-col gap-12 pt-12 sm:gap-[52px] sm:pt-14">
+    <div className="flex flex-col gap-12 pb-12 pt-12 sm:gap-[52px] sm:pb-[22px] sm:pt-[54px]">
       <header>
         <h1 className="font-display text-[40px] font-bold leading-[1.02] tracking-[-0.035em] text-foreground sm:text-[56px] sm:leading-[62px]">
           Let&apos;s connect
@@ -64,11 +64,11 @@ export default async function ContactPage() {
             )}
           </div>
 
-          <dl className="mt-11 flex flex-col">
+          <dl className="mt-[46px] flex flex-col">
             {DETAILS.map(([key, value]) => (
               <div
                 key={key}
-                className="flex items-center justify-between gap-4 border-t border-border py-[13px] last:border-b"
+                className="flex h-[42px] items-center justify-between gap-4 border-t border-border last:h-[43px] last:border-b"
               >
                 <dt className="font-mono text-[9.5px] font-medium uppercase leading-[13px] tracking-[0.08em] text-muted">
                   {key}

@@ -123,40 +123,10 @@ p {
   border-radius: 3px;
 }
 
-/* Page backdrop */
-.grid-bg {
-  background:
-    radial-gradient(
-      680px 420px at 12% 0%,
-      color-mix(in srgb, var(--accent) 6%, transparent),
-      transparent 70%
-    ),
-    radial-gradient(
-      circle 900px at 55% -10%,
-      rgba(20, 20, 22, 0.028),
-      transparent 72%
-    );
-}
-
-.dark .grid-bg {
-  background:
-    radial-gradient(
-      680px 420px at 12% 0%,
-      color-mix(in srgb, var(--accent) 9%, transparent),
-      transparent 70%
-    ),
-    radial-gradient(
-      circle 900px at 55% -10%,
-      rgba(255, 255, 255, 0.035),
-      transparent 72%
-    );
-}
-
 /* Glass surfaces */
 .glass,
 .glass-strong {
   background: var(--glass-bg);
-  border: 1px solid var(--glass-border);
 }
 
 @media (min-width: 768px) {
@@ -176,19 +146,6 @@ p {
     background: var(--background);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
-  }
-}
-
-/* Film grain, fixed layer only */
-@media (min-width: 768px) {
-  .noise::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    opacity: 0.018;
-    pointer-events: none;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-    z-index: 9999;
   }
 }
 
@@ -244,36 +201,6 @@ p {
 
 .card-lift:active {
   transform: translateY(-1px) scale(0.995);
-}
-
-/* Scroll progress, CSS scroll-driven (no scroll listener) */
-@supports (animation-timeline: scroll()) {
-  .scroll-progress > div {
-    animation: scroll-progress linear both;
-    animation-timeline: scroll(root block);
-    transform-origin: 0 50%;
-  }
-
-  @keyframes scroll-progress {
-    from {
-      transform: scaleX(0);
-    }
-    to {
-      transform: scaleX(1);
-    }
-  }
-}
-
-@supports not (animation-timeline: scroll()) {
-  .scroll-progress {
-    display: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .scroll-progress {
-    display: none;
-  }
 }
 
 /* Number tabular */

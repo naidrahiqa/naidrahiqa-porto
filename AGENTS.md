@@ -272,6 +272,7 @@ accent, hairline borders, real data over filler.
 - UI v2 board switched to Geist/Geist Mono and ambient blob frames removed; rejected Field Manual artifacts deleted
 - Project detail parses `## Detail` bullets and `## Link` markdown into hairline fact grid and 2-column link rows (`src/lib/project-content.ts`), plus sticky mobile action bar
 - Loading skeletons rebuilt for about, projects, project detail, and school routes to match v2 wireframes
+- Precision pass against board 08/07: About header/card/stats/bio/Currently/Language mix/Explore geometry, `F` avatar initial, zeroed prose paragraph margins, footer content-width divider with mono copyright, centered 512x38 nav pill, flat background (removed CursorGlow, ScrollProgress, grid-bg, noise), language palette tuned to board
 - Tests: 77 passed; lint 0 errors (7 intentional `<img>` warnings)
 
 ### 2026-12-12
