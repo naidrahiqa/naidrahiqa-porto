@@ -31,7 +31,7 @@ export function LanguageBar({
     .join(", ");
 
   return (
-    <div className={cn("flex flex-col gap-2", className)}>
+    <div className={cn("flex flex-col gap-[10px]", className)}>
       <div
         role="img"
         aria-label={`Languages: ${label}`}

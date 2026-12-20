@@ -93,7 +93,7 @@ export default async function HomePage() {
       .from("achievements")
       .select("*")
       .order("sort_order")
-      .limit(4),
+      .limit(2),
     supabase.from("achievements").select("id"),
     supabase
       .from("about_sections")
@@ -189,7 +189,7 @@ export default async function HomePage() {
   return (
     <div className="flex flex-col">
       {/* HERO */}
-      <section className="grid gap-9 pb-9 pt-11 sm:pb-14 lg:grid-cols-[minmax(0,1fr)_260px] lg:items-start lg:gap-12 lg:pt-[86px]">
+      <section className="grid gap-9 pb-[26px] pt-11 sm:pb-14 lg:grid-cols-[minmax(0,1fr)_260px] lg:items-start lg:gap-12 lg:pt-[86px]">
         <div className="flex flex-col items-start">
           <h1 className="font-display text-[42px] font-bold uppercase leading-[40px] tracking-[-0.045em] text-foreground sm:text-[74px] sm:leading-[68px]">
             <span className="block">
@@ -198,10 +198,10 @@ export default async function HomePage() {
             <span className="block">SYAH</span>
           </h1>
 
-          <div className="mt-7 flex flex-wrap items-center gap-3 sm:mt-16">
+          <div className="mt-[26px] flex flex-wrap items-center gap-3 sm:mt-16">
             <Link
               href="/projects"
-              className="group inline-flex h-[42px] items-center gap-2 rounded-full bg-foreground px-6 text-[13px] font-semibold text-background transition-all duration-300 hover:-translate-y-0.5 hover:opacity-90 active:translate-y-0 active:scale-[0.98] sm:h-[46px] sm:px-[26px] sm:text-sm"
+              className="group inline-flex h-[42px] min-w-[152px] items-center justify-center gap-2 rounded-full bg-foreground px-6 text-[13px] font-semibold text-background transition-all duration-300 hover:-translate-y-0.5 hover:opacity-90 active:translate-y-0 active:scale-[0.98] sm:h-[46px] sm:min-w-[166px] sm:px-[26px] sm:text-sm"
             >
               Explore work
               <span
@@ -213,7 +213,7 @@ export default async function HomePage() {
             </Link>
             <Link
               href="/contact"
-              className="inline-flex h-[42px] items-center rounded-full border border-border bg-surface px-6 text-[13px] font-semibold text-foreground transition-all duration-300 hover:-translate-y-0.5 hover:border-foreground/30 active:translate-y-0 active:scale-[0.98] sm:h-[46px] sm:px-[26px] sm:text-sm"
+              className="inline-flex h-[42px] min-w-[132px] items-center justify-center rounded-full border border-border bg-surface px-6 text-[13px] font-semibold text-foreground transition-all duration-300 hover:-translate-y-0.5 hover:border-foreground/30 active:translate-y-0 active:scale-[0.98] sm:h-[46px] sm:min-w-[146px] sm:px-[26px] sm:text-sm"
             >
               Get in touch
             </Link>
@@ -221,7 +221,7 @@ export default async function HomePage() {
         </div>
 
         <aside aria-label="Portfolio stats">
-          <ul className="flex flex-col divide-y divide-border">
+          <ul className="flex flex-col">
             {[
               { value: totalRepos, label: "Repositories" },
               { value: totalSchoolProjects, label: "School projects" },
@@ -229,13 +229,13 @@ export default async function HomePage() {
             ].map((stat) => (
               <li
                 key={stat.label}
-                className="flex items-baseline justify-between gap-4 py-3 first:pt-0 last:pb-0 lg:py-3"
+                className="flex items-center justify-between gap-4 border-border pb-[6px] last:pb-0 lg:pb-2 lg:last:pb-2 lg:[&:first-child]:pt-[10px] [&:not(:first-child)]:border-t [&:not(:first-child)]:pt-[11px]"
               >
                 <Counter
                   target={stat.value}
-                  className="tnum font-display text-[34px] font-bold leading-[38px] tracking-[-0.02em] text-foreground lg:text-[38px] lg:leading-[42px]"
+                  className="tnum font-display text-[34px] font-bold leading-[38px] tracking-[-0.015em] text-foreground lg:text-[38px] lg:leading-[42px] lg:tracking-[-0.02em]"
                 />
-                <span className="font-mono text-[8.5px] font-medium uppercase leading-[11.5px] tracking-[0.09em] text-muted lg:text-[9px] lg:leading-[12px] lg:tracking-[0.11em]">
+                <span className="relative -top-px font-mono text-[8.5px] font-medium uppercase leading-[11.5px] tracking-[0.09em] text-muted lg:text-[9px] lg:leading-[12px] lg:tracking-[0.11em]">
                   {stat.label}
                 </span>
               </li>
@@ -244,13 +244,13 @@ export default async function HomePage() {
         </aside>
       </section>
 
-      <dl className="grid grid-cols-2 gap-x-6 gap-y-5 border-y border-border py-4 sm:grid-cols-4 sm:gap-y-0">
+      <dl className="grid grid-cols-[192px_minmax(0,1fr)] gap-y-4 border-y border-border pb-[12px] pt-[15px] sm:grid-cols-4 sm:gap-x-0 sm:gap-y-0 sm:pb-[15px] sm:pt-[17px]">
         {SPECS.map(([key, value]) => (
           <div key={key}>
-            <dt className="font-mono text-[8.5px] font-medium uppercase tracking-[0.09em] text-muted sm:text-[9.5px] sm:tracking-[0.1em]">
+            <dt className="font-mono text-[8.5px] font-medium uppercase leading-[12px] tracking-[0.09em] text-muted sm:text-[9.5px] sm:leading-[13px] sm:tracking-[0.1em]">
               {key}
             </dt>
-            <dd className="mt-1 text-xs font-semibold leading-[17px] text-foreground sm:text-[13px]">
+            <dd className="mt-[3px] text-xs font-semibold leading-[15px] text-foreground sm:mt-[5px] sm:text-[13px] sm:leading-[17px]">
               {value}
             </dd>
           </div>
@@ -259,10 +259,10 @@ export default async function HomePage() {
 
       {/* ABOUT */}
       {resolvedAboutSections.length > 0 && (
-        <section id="about" className="mt-20 sm:mt-24">
+        <section id="about" className="mt-[63px] sm:mt-[99px]">
           <SectionHeading title="About" />
           {leadAbout && (
-            <div className="mt-7 max-w-[780px]">
+            <div className="mt-[19px] max-w-[780px] sm:mt-[26.5px]">
               <MarkdownContent content={leadAbout.content} variant="home-lead" />
             </div>
           )}
@@ -270,11 +270,11 @@ export default async function HomePage() {
             <div className="mt-7 grid gap-x-12 gap-y-8 sm:grid-cols-2">
               {restAbout.map((s, i) => (
                 <ScrollReveal key={s.id} delay={i * 60}>
-                  <article className="border-t border-border pt-4">
-                    <h3 className="font-display text-[15px] font-semibold leading-[19px] tracking-tight text-foreground">
+                  <article className="border-t border-border pt-[15px]">
+                    <h3 className="font-display text-[15px] font-semibold leading-[19px] tracking-normal text-foreground">
                       {s.heading}
                     </h3>
-                    <div className="mt-2">
+                    <div className="mt-[9px]">
                       <MarkdownContent content={s.content} variant="home-body" />
                     </div>
                   </article>
@@ -286,9 +286,9 @@ export default async function HomePage() {
       )}
 
       {/* STACK */}
-      <section className="mt-20 sm:mt-24">
+      <section className="mt-16 sm:mt-[65px]">
         <SectionHeading title="Stack" />
-        <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-7 sm:grid-cols-4 sm:gap-x-6">
+        <div className="mt-[11px] grid grid-cols-2 gap-x-8 gap-y-[22px] sm:mt-[28.5px] sm:grid-cols-4 sm:gap-x-0 sm:gap-y-[30px]">
           {TECH.map((tech, i) => (
             <ScrollReveal key={tech.name} delay={i * 30}>
               <div className="flex items-start gap-3">
@@ -296,10 +296,10 @@ export default async function HomePage() {
                   {tech.name.charAt(0).toUpperCase()}
                 </span>
                 <div className="min-w-0">
-                  <p className="font-display text-sm font-semibold leading-[18px] tracking-tight text-foreground">
+                  <p className="font-display text-sm font-semibold leading-[18px] tracking-normal text-foreground">
                     {tech.name}
                   </p>
-                  <p className="mt-0.5 text-xs leading-4 text-muted">
+                  <p className="mt-0.5 truncate text-xs leading-4 text-muted">
                     {tech.desc}
                   </p>
                 </div>
@@ -310,13 +310,13 @@ export default async function HomePage() {
       </section>
 
       {/* PROJECTS */}
-      <section id="projects" className="mt-20 sm:mt-24">
+      <section id="projects" className="mt-16 sm:mt-[78px]">
         <SectionHeading
           title="Selected work"
           action={
             <Link
               href="/projects"
-              className="group inline-flex items-center gap-1.5 text-xs font-medium text-muted transition-colors hover:text-foreground"
+              className="group inline-flex items-center gap-1.5 text-xs font-medium leading-[16px] text-muted transition-colors hover:text-foreground"
             >
               All projects
               <span
@@ -330,7 +330,7 @@ export default async function HomePage() {
         />
 
         {leadProject ? (
-          <div className="mt-7 flex flex-col gap-4">
+          <div className="mt-[20.5px] flex flex-col gap-4 sm:mt-[28.5px]">
             <ScrollReveal>
               <FeaturedProject project={leadProject as Project} />
             </ScrollReveal>
@@ -354,13 +354,13 @@ export default async function HomePage() {
 
       {/* LATEST REPOSITORIES */}
       {latestRepos.length > 0 && (
-        <section id="repositories" className="mt-20 sm:mt-24">
+        <section id="repositories" className="mt-16 sm:mt-[54px]">
           <SectionHeading
             title="Latest repositories"
             action={
               <Link
                 href="/projects#repositories"
-                className="group inline-flex items-center gap-1.5 text-xs font-medium text-muted transition-colors hover:text-foreground"
+                className="group inline-flex items-center gap-1.5 text-xs font-medium leading-[16px] text-muted transition-colors hover:text-foreground"
               >
                 All repositories
                 <span
@@ -372,13 +372,13 @@ export default async function HomePage() {
               </Link>
             }
           />
-          <p className="mt-6 max-w-[640px] text-sm leading-[22px] text-muted">
+          <p className="mt-6 max-w-[640px] text-sm leading-[22px] text-muted sm:mt-[22.5px]">
             Recently updated open-source work, synced from GitHub and GitLab.
           </p>
-          <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="mt-5 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-[23px]">
             {latestRepos.map((repo, i) => (
               <ScrollReveal key={repo.id} delay={i * 60} className="h-full">
-                <RepoCard project={repo} />
+                <RepoCard project={repo} tall />
               </ScrollReveal>
             ))}
           </div>
@@ -387,13 +387,13 @@ export default async function HomePage() {
 
       {/* FIELD NOTES */}
       {pklPosts && pklPosts.length > 0 && (
-        <section id="journal" className="mt-20 sm:mt-24">
+        <section id="journal" className="mt-16 sm:mt-[96px]">
           <SectionHeading
             title="Field notes"
             action={
               <Link
                 href="/projects/school/xii/pkl"
-                className="group inline-flex items-center gap-1.5 text-xs font-medium text-muted transition-colors hover:text-foreground"
+                className="group inline-flex items-center gap-1.5 text-xs font-medium leading-[16px] text-muted transition-colors hover:text-foreground"
               >
                 All journal
                 <span
@@ -405,7 +405,7 @@ export default async function HomePage() {
               </Link>
             }
           />
-          <p className="mt-6 max-w-[640px] text-sm leading-[22px] text-muted">
+          <p className="mt-6 max-w-[640px] text-sm leading-[22px] text-muted sm:mt-[20.5px]">
             Weekly notes from the PKL internship: installation work, network
             surveys, and what the field actually looks like day to day.
           </p>
@@ -421,17 +421,17 @@ export default async function HomePage() {
                   <Link
                     key={project.id}
                     href={`/projects/${project.slug}`}
-                    className="group grid grid-cols-[1fr_auto] items-start gap-5 border-t border-border py-3 transition-colors last:border-b sm:gap-8"
+                    className="group grid grid-cols-[1fr_auto] items-start gap-5 border-t border-border pb-[10px] pt-[11px] transition-colors last:border-b sm:gap-8"
                   >
                     <div className="min-w-0">
                       <p className="font-mono text-[9.5px] font-medium uppercase leading-[13px] tracking-[0.1em] text-muted">
                         {meta.weekLabel}
                         {meta.period ? ` · ${meta.period}` : ""}
                       </p>
-                      <h3 className="mt-1.5 font-display text-[16px] font-bold leading-[20px] tracking-[-0.01em] text-foreground transition-colors group-hover:text-accent sm:text-[18px] sm:leading-[22px]">
+                      <h3 className="mt-1.5 font-display text-[16px] font-bold leading-[20px] tracking-[-0.01em] text-foreground transition-colors group-hover:text-accent sm:mt-[7px] sm:text-[18px] sm:leading-[22px]">
                         {project.title}
                       </h3>
-                      <p className="mt-1.5 line-clamp-2 max-w-[720px] text-[12.5px] leading-[19px] text-muted">
+                      <p className="mt-1.5 line-clamp-2 max-w-[720px] text-[12.5px] leading-[19px] text-muted sm:mt-[6px]">
                         {project.description}
                       </p>
                     </div>
@@ -456,13 +456,13 @@ export default async function HomePage() {
       )}
 
       {/* ACHIEVEMENTS */}
-      <section id="achievements" className="mt-20 sm:mt-24">
+      <section id="achievements" className="mt-16 sm:mt-[77px]">
         <SectionHeading
           title="Achievements"
           action={
             <Link
               href="/achievements"
-              className="group inline-flex items-center gap-1.5 text-xs font-medium text-muted transition-colors hover:text-foreground"
+              className="group inline-flex items-center gap-1.5 text-xs font-medium leading-[16px] text-muted transition-colors hover:text-foreground"
             >
               View all
               <span
@@ -476,16 +476,16 @@ export default async function HomePage() {
         />
 
         {achievements && achievements.length > 0 ? (
-          <div className="mt-8 grid gap-6 sm:grid-cols-2">
+          <div className="mt-[20.5px] grid gap-6 sm:mt-[30.5px] sm:grid-cols-2">
             {achievements.map((a, i) => (
               <ScrollReveal key={a.id} delay={i * 60}>
-                <article className="card-lift flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface hover:border-foreground/25">
+                <article className="card-lift flex h-full min-h-[232px] flex-col overflow-hidden rounded-2xl border border-border bg-surface hover:border-foreground/25">
                   {a.certificate_url && (
                     <a
                       href={a.certificate_url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="block h-[118px] overflow-hidden border-b border-border bg-surface-2"
+                      className="block h-[118px] shrink-0 overflow-hidden bg-surface-2"
                     >
                       {a.certificate_url.toLowerCase().endsWith(".pdf") ? (
                         <PDFThumbnail
@@ -502,17 +502,17 @@ export default async function HomePage() {
                       )}
                     </a>
                   )}
-                  <div className="flex flex-1 flex-col p-5 pt-3.5">
+                  <div className="flex flex-1 flex-col px-[19px] pb-[2px] pt-[13px]">
                     <div className="flex items-center justify-between gap-3">
                       <AchievementBadge category={a.category} />
                       <span className="font-mono text-[11px] leading-[14px] text-muted">
                         {a.year}
                       </span>
                     </div>
-                    <h3 className="mt-2 font-display text-[15px] font-semibold leading-[19px] tracking-tight text-foreground">
+                    <h3 className="mt-2 font-display text-[15px] font-semibold leading-[19px] tracking-normal text-foreground">
                       {a.title}
                     </h3>
-                    <p className="mt-1.5 line-clamp-2 text-xs leading-4 text-muted">
+                    <p className="mt-[5px] line-clamp-2 text-xs leading-4 text-muted">
                       {a.event}
                     </p>
                     {a.certificate_url && (
@@ -520,7 +520,7 @@ export default async function HomePage() {
                         href={a.certificate_url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="mt-auto inline-flex items-center gap-1.5 pt-4 text-[11.5px] font-semibold leading-[15px] text-foreground transition-colors hover:text-accent"
+                        className="mt-auto inline-flex items-center gap-1.5 text-[11.5px] font-semibold leading-[15px] text-foreground transition-colors hover:text-accent"
                       >
                         <span aria-hidden>↗</span>
                         View certificate
@@ -541,20 +541,22 @@ export default async function HomePage() {
 
       {/* CTA */}
       <ScrollReveal>
-        <section className="mt-16 grid gap-8 overflow-hidden rounded-3xl bg-foreground px-7 py-9 text-background sm:mt-[70px] sm:px-11 sm:py-10 lg:grid-cols-[minmax(0,1fr)_390px] lg:items-start lg:gap-8">
+        <section className="mt-16 grid gap-8 overflow-hidden rounded-3xl bg-[#141416] px-7 py-9 text-[#F4F4F5] sm:mt-[70px] sm:px-11 sm:py-10 lg:min-h-[230px] lg:grid-cols-[240px_390px] lg:justify-between lg:gap-0 lg:pl-11 lg:pr-[82px]">
           <h2 className="max-w-[240px] font-display text-[28px] font-bold uppercase leading-[1.06] tracking-[-0.02em] sm:text-[33px] sm:leading-[35px]">
-            Let&apos;s build something that lasts
+            <span className="block">Let&apos;s build</span>
+            <span className="block">something</span>
+            <span className="block">that lasts</span>
           </h2>
-          <div className="flex flex-col items-start">
-            <p className="max-w-[390px] text-sm leading-[23px] text-background/75">
+          <div className="flex flex-col items-start lg:pt-[2px]">
+            <p className="max-w-[390px] text-sm leading-[23px] text-[#C7C7CE]">
               Interested in systems programming, IoT telemetry, or
               cybersecurity? The inbox is always open for ideas and
               collaborations.
             </p>
-            <div className="mt-6 flex flex-wrap items-center gap-5 sm:mt-8">
+            <div className="mt-6 flex flex-wrap items-center gap-5 sm:mt-[33px] sm:gap-7">
               <Link
                 href="/contact"
-                className="group inline-flex h-11 items-center gap-2 rounded-full border border-background/15 bg-foreground px-7 text-[13.5px] font-semibold text-background transition-all duration-300 hover:-translate-y-0.5 hover:border-background/30 active:translate-y-0 active:scale-[0.98]"
+                className="group inline-flex h-11 min-w-[164px] items-center justify-center gap-2 rounded-full border border-white/15 bg-[#141416] px-7 text-[13.5px] font-semibold text-[#F4F4F5] transition-all duration-300 hover:-translate-y-0.5 hover:border-white/30 active:translate-y-0 active:scale-[0.98]"
               >
                 Get in touch
                 <span
@@ -568,7 +570,7 @@ export default async function HomePage() {
                 href="https://github.com/naidrahiqa"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-[13px] font-medium text-background/80 transition-colors hover:text-background"
+                className="relative top-px inline-flex items-center gap-1.5 text-[13px] font-medium leading-[18px] text-[#E4E4E7] transition-colors hover:text-white"
               >
                 GitHub <span aria-hidden>↗</span>
               </a>
@@ -588,11 +590,15 @@ function SectionHeading({
   action?: ReactNode;
 }) {
   return (
-    <div className="flex items-end justify-between gap-4 border-b border-border pb-2.5">
-      <h2 className="font-display text-[28px] font-bold leading-[32px] tracking-[-0.025em] text-foreground sm:text-[30px] sm:leading-[34px]">
+    <div className="flex items-baseline justify-between gap-4 border-b border-border pb-2.5">
+      <h2 className="font-display text-[28px] font-bold leading-[32.2px] tracking-[-0.025em] text-foreground sm:text-[30px] sm:leading-[34.5px]">
         {title}
       </h2>
-      {action}
+      {action ? (
+        <span className="relative -top-[3px] shrink-0 text-xs leading-[16px]">
+          {action}
+        </span>
+      ) : null}
     </div>
   );
 }

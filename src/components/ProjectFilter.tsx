@@ -13,7 +13,7 @@ const PAGE_SIZE = 9;
 type SortKey = "latest" | "stars" | "name";
 
 const PILL_BASE =
-  "inline-flex h-[30px] items-center gap-1.5 rounded-full border px-3 text-[11.5px] font-medium leading-none transition-colors duration-150";
+  "inline-flex h-[30px] items-center gap-1.5 rounded-full border px-3.5 text-[11.5px] font-medium leading-none transition-colors duration-150";
 const PILL_ACTIVE = "border-foreground bg-foreground text-background";
 const PILL_IDLE =
   "border-border bg-surface text-muted hover:border-foreground/30 hover:text-foreground";
@@ -138,7 +138,7 @@ export function ProjectFilter({ projects }: { projects: Project[] }) {
           )}
         </div>
 
-        <div className="relative w-fit">
+        <div className="relative w-full sm:w-[168px]">
           <ArrowUpDown
             size={12}
             className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-muted"
@@ -150,7 +150,7 @@ export function ProjectFilter({ projects }: { projects: Project[] }) {
               resetPaging();
             }}
             aria-label="Sort repositories"
-            className="h-9 appearance-none rounded-full border border-border bg-surface py-0 pl-10 pr-9 text-xs font-medium text-foreground outline-none transition-colors focus:border-accent/60"
+            className="h-9 w-full appearance-none rounded-full border border-border bg-surface py-0 pl-10 pr-9 text-xs font-medium text-foreground outline-none transition-colors focus:border-accent/60"
           >
             <option value="latest">Latest update</option>
             <option value="stars">Most stars</option>
@@ -271,7 +271,7 @@ export function ProjectFilter({ projects }: { projects: Project[] }) {
         })}
       </div>
 
-      <div className="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-5 grid gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-[23px]">
         {visible.map((project) => (
           <RepoCard key={project.id} project={project} />
         ))}

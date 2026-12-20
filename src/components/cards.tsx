@@ -64,7 +64,7 @@ function ProjectThumb({ project }: { project: Project }) {
   const imgSrc = resolveCover(project.cover_image);
 
   return (
-    <div className="relative h-[114px] shrink-0 overflow-hidden border-b border-border bg-surface-2">
+    <div className="relative h-[114px] shrink-0 overflow-hidden bg-surface-2">
       {imgSrc ? (
         <Image
           src={imgSrc}
@@ -97,12 +97,12 @@ export function ProjectCard({
   return (
     <Link
       href={`/projects/${project.slug}`}
-      className="card-lift group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface hover:border-foreground/25"
+      className="card-lift group flex h-full min-h-[232px] flex-col overflow-hidden rounded-2xl border border-border bg-surface hover:border-foreground/25"
     >
       <ProjectThumb project={project} />
 
-      <div className="flex flex-1 flex-col p-4">
-        <div className="flex items-center gap-2 font-mono text-[9px] uppercase tracking-[0.1em] text-muted">
+      <div className="flex flex-1 flex-col px-[19px] pb-[11px] pt-[7px]">
+        <div className="flex items-center gap-2 font-mono text-[9px] uppercase leading-[12.6px] tracking-[0.1em] text-muted">
           <span className="truncate">{meta}</span>
           {subLabel && subLabel.toLowerCase() !== meta.toLowerCase() && (
             <>
@@ -112,15 +112,15 @@ export function ProjectCard({
           )}
         </div>
 
-        <h3 className="mt-1.5 line-clamp-2 font-display text-[15px] font-semibold leading-snug tracking-tight text-foreground transition-colors group-hover:text-accent">
+        <h3 className="mt-[3.5px] line-clamp-2 font-display text-[15px] font-semibold leading-[19px] tracking-normal text-foreground transition-colors group-hover:text-accent">
           {project.title}
         </h3>
 
-        <p className="mt-1.5 line-clamp-2 text-xs leading-[17px] text-muted">
+        <p className="mt-[5px] line-clamp-2 text-xs leading-[17px] text-muted">
           {project.description}
         </p>
 
-        <span className="mt-auto inline-flex items-center gap-1.5 pt-3 text-[11.5px] font-semibold text-foreground transition-colors group-hover:text-accent">
+        <span className="mt-auto inline-flex items-center gap-1.5 text-[11px] font-semibold leading-[14px] text-foreground transition-colors group-hover:text-accent">
           {cta}
           <span
             aria-hidden
@@ -151,15 +151,11 @@ export function FeaturedProject({
       href={`/projects/${project.slug}`}
       className={`card-lift group grid overflow-hidden rounded-2xl border border-border bg-surface hover:border-foreground/25 ${
         compact
-          ? "md:grid-cols-[460px_minmax(0,1fr)]"
-          : "md:grid-cols-[560px_minmax(0,1fr)]"
+          ? "md:min-h-[250px] md:grid-cols-[460px_minmax(0,1fr)]"
+          : "md:h-[300px] md:grid-cols-[560px_minmax(0,1fr)]"
       }`}
     >
-      <div
-        className={`relative h-[174px] overflow-hidden bg-surface-2 sm:h-[220px] md:h-auto ${
-          compact ? "md:min-h-[250px]" : "md:min-h-[300px]"
-        }`}
-      >
+      <div className="relative h-[174px] overflow-hidden bg-surface-2 sm:h-[220px] md:h-auto">
         {imgSrc ? (
           <Image
             src={imgSrc}
@@ -180,11 +176,13 @@ export function FeaturedProject({
       </div>
 
       <div
-        className={`flex flex-col ${
-          compact ? "p-6 sm:py-8 sm:pl-12 sm:pr-10" : "p-4 sm:p-8"
-        }`}
+        className={
+          compact
+            ? "flex flex-col pb-[8px] pl-[15px] pr-[26px] pt-[15px] sm:pb-[21px] sm:pl-[47px] sm:pr-[45px] sm:pt-[31px]"
+            : "flex flex-col pb-[8px] pl-[15px] pr-[26px] pt-[15px] sm:pb-[39px] sm:pl-[23px] sm:pr-[48px] sm:pt-[27px]"
+        }
       >
-        <div className="flex items-center gap-2 font-mono text-[9.5px] uppercase leading-[13px] tracking-[0.1em] text-muted">
+        <div className="flex items-center gap-2 font-mono text-[8.5px] uppercase leading-[12px] tracking-[0.1em] text-muted sm:text-[9.5px] sm:leading-[13px]">
           <span className="truncate">{meta}</span>
           {subLabel && subLabel.toLowerCase() !== meta.toLowerCase() && (
             <>
@@ -195,26 +193,32 @@ export function FeaturedProject({
         </div>
 
         <h3
-          className={`mt-3 line-clamp-2 font-display font-bold tracking-[-0.015em] text-foreground transition-colors group-hover:text-accent ${
+          className={`line-clamp-3 font-display font-bold text-foreground transition-colors group-hover:text-accent ${
             compact
-              ? "text-[20px] leading-[25px] sm:text-[25px] sm:leading-[30px]"
-              : "text-[19px] leading-[24px] sm:text-2xl sm:leading-[30px]"
+              ? "mt-2 text-[20px] leading-[25px] tracking-normal sm:mt-[15px] sm:max-w-[330px] sm:text-[25px] sm:leading-[30px] sm:tracking-[-0.015em]"
+              : "mt-2 text-[17px] leading-[21px] tracking-normal sm:mt-[13px] sm:text-[24px] sm:leading-[30px]"
           }`}
         >
           {project.title}
         </h3>
 
         <p
-          className={`mt-2.5 line-clamp-2 text-muted ${
+          className={`line-clamp-3 text-muted ${
             compact
-              ? "text-[13px] leading-[20px] sm:text-sm sm:leading-[23px]"
-              : "text-xs leading-[18px] sm:text-sm sm:leading-[23px]"
+              ? "mt-1.5 text-[13px] leading-[20px] sm:mt-4 sm:text-sm sm:leading-[23px]"
+              : "mt-1.5 text-[12.5px] leading-[18px] sm:mt-4 sm:text-sm sm:leading-[23px]"
           }`}
         >
           {project.description}
         </p>
 
-        <span className="mt-auto inline-flex items-center gap-1.5 pt-6 text-xs font-semibold text-foreground transition-colors group-hover:text-accent">
+        <span
+          className={`mt-auto inline-flex items-center gap-1.5 font-semibold text-foreground transition-colors group-hover:text-accent ${
+            compact
+              ? "pt-1.5 text-xs leading-4 sm:pt-0"
+              : "pt-1.5 text-[11.5px] leading-[15px] sm:text-xs sm:leading-4"
+          }`}
+        >
           Open project
           <span
             aria-hidden
@@ -228,7 +232,13 @@ export function FeaturedProject({
   );
 }
 
-export function RepoCard({ project }: { project: Project }) {
+export function RepoCard({
+  project,
+  tall = false,
+}: {
+  project: Project;
+  tall?: boolean;
+}) {
   const provider = repoProvider(project.link, project.repo_name);
   const providerLabel =
     provider === "gitlab" ? "GitLab" : provider === "github" ? "GitHub" : "Repo";
@@ -240,7 +250,9 @@ export function RepoCard({ project }: { project: Project }) {
   return (
     <Link
       href={`/projects/${project.slug}`}
-      className="card-lift group flex h-full flex-col rounded-2xl border border-border bg-surface px-5 pb-4 pt-[18px] hover:border-foreground/25"
+      className={`card-lift group flex h-full flex-col rounded-2xl border border-border bg-surface px-[19px] pt-[17px] hover:border-foreground/25 ${
+        tall ? "min-h-[190px] pb-[15px]" : "min-h-[188px] pb-[13px]"
+      }`}
     >
       <div className="flex items-start justify-between gap-3">
         <h3
@@ -249,12 +261,12 @@ export function RepoCard({ project }: { project: Project }) {
         >
           {shortName}
         </h3>
-        <span className="shrink-0 font-mono text-[9px] font-medium uppercase leading-[13px] tracking-[0.08em] text-muted">
+        <span className="shrink-0 font-mono text-[9px] font-medium uppercase leading-[12.15px] tracking-[0.08em] text-muted">
           {providerLabel}
         </span>
       </div>
 
-      <p className="mt-2 line-clamp-2 min-h-[38px] text-xs leading-[19px] text-muted">
+      <p className="mt-[9px] line-clamp-2 min-h-[38px] text-xs leading-[19px] text-muted">
         {project.description || "No description provided."}
       </p>
 
@@ -262,10 +274,12 @@ export function RepoCard({ project }: { project: Project }) {
         languages={project.repo_languages}
         fallback={project.language}
         max={4}
-        className="mt-1.5"
+        className={tall ? "mt-[10px]" : "mt-1.5"}
       />
 
-      <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10px] leading-[14px] text-muted">
+      <div
+        className={`${tall ? "mt-[12px]" : "mt-[10px]"} flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10px] leading-[14px] text-muted`}
+      >
         {project.language && (
           <span className="inline-flex items-center gap-1.5">
             <span
@@ -285,7 +299,7 @@ export function RepoCard({ project }: { project: Project }) {
         </span>
       </div>
 
-      <span className="mt-auto inline-flex items-center gap-1.5 pt-5 text-[11.5px] font-semibold text-foreground transition-colors group-hover:text-accent">
+      <span className="mt-auto inline-flex items-center gap-1.5 text-[11.5px] font-semibold leading-[16px] text-foreground transition-colors group-hover:text-accent">
         View project
         <span
           aria-hidden
@@ -310,7 +324,7 @@ export function ClassCard({
   return (
     <Link
       href={`/projects/school/${cls}`}
-      className="group flex h-[63px] items-center gap-6 px-6 transition-colors hover:bg-surface-2/60 sm:gap-9 sm:px-9"
+      className="group flex h-full flex-1 items-center gap-6 px-6 transition-colors hover:bg-surface-2/60 sm:gap-9 sm:px-9"
     >
       <span className="w-10 shrink-0 font-display text-[42px] font-bold uppercase leading-[44px] tracking-[-0.02em] text-foreground/20 transition-colors group-hover:text-accent sm:w-12">
         {cls}
@@ -379,7 +393,7 @@ export function AchievementBadge({
   category: Achievement["category"];
 }) {
   return (
-    <span className="text-[11px] font-medium capitalize text-muted">
+    <span className="text-[11px] font-medium capitalize leading-[14px] text-muted">
       {category}
     </span>
   );

@@ -121,7 +121,7 @@ export function ContactForm() {
           maxLength={2000}
           rows={5}
           placeholder="Tell me about your project, question, or just say hi..."
-          className={cn(FIELD_CLASS, "min-h-[138px] resize-none py-4")}
+          className={cn(FIELD_CLASS, "block min-h-[138px] resize-none py-4")}
         />
       </div>
 

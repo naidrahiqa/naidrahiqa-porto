@@ -136,18 +136,18 @@ export default async function ProjectDetailPage({
 
   return (
     <div
-      className={`mx-auto flex w-full max-w-[768px] flex-col pt-12 sm:pt-[52px] ${
+      className={`mx-auto flex w-full max-w-[768px] flex-col pt-[38px] sm:pt-[52px] ${
         hasActionBar ? "pb-28 md:pb-16" : "pb-16"
       }`}
     >
       <Link
         href={backHref}
-        className="inline-flex w-fit items-center text-sm leading-[18px] text-muted transition-colors hover:text-foreground"
+        className="inline-flex w-fit items-center text-[13px] leading-[17px] text-muted transition-colors hover:text-foreground sm:text-sm sm:leading-[18px]"
       >
         ← {backLabel}
       </Link>
 
-      <header className="mt-[22px] flex flex-col">
+      <header className="mt-[17px] flex flex-col sm:mt-[22px]">
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11.5px] leading-[15px] sm:text-xs sm:leading-4">
           {isPkl && pklMeta ? (
             <>
@@ -201,17 +201,17 @@ export default async function ProjectDetailPage({
           )}
         </div>
 
-        <h1 className="mt-3 font-display text-[28px] font-bold leading-[31px] tracking-[-0.02em] text-foreground sm:text-[38px] sm:leading-[44px] sm:tracking-[-0.025em]">
+        <h1 className="mt-[9px] font-display text-[28px] font-bold leading-[31px] tracking-[-0.02em] text-foreground sm:mt-3 sm:text-[38px] sm:leading-[44px] sm:tracking-[-0.025em]">
           {resolvedProject.title}
         </h1>
 
         {resolvedProject.description && (
-          <p className="mt-4 max-w-[700px] text-[13.5px] leading-[21px] text-muted sm:text-base sm:leading-[26px]">
+          <p className="mt-[14px] max-w-[700px] text-[13.5px] leading-[21px] text-muted sm:mt-4 sm:text-base sm:leading-[26px]">
             {resolvedProject.description}
           </p>
         )}
 
-        <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-1.5 sm:mt-[22px]">
+        <div className="mt-[15px] flex flex-wrap items-end gap-x-5 gap-y-1.5 sm:mt-5">
           {isPkl && pklMeta ? (
             <span className="inline-flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10.5px] leading-[14px] text-muted sm:text-[11px] sm:leading-[15px]">
               <span>{pklMeta.period ?? formatDate(resolvedProject.created_at)}</span>
@@ -272,7 +272,7 @@ export default async function ProjectDetailPage({
         )}
       </header>
 
-      <div className="mt-4 flex flex-col gap-8">
+      <div className="mt-5 flex flex-col gap-8 sm:mt-[19px]">
         {resolvedProject.repo_name && (
           <RepoFacts project={resolvedProject as Project} />
         )}
@@ -332,7 +332,7 @@ export default async function ProjectDetailPage({
         <div
           role="group"
           aria-label="Project actions"
-          className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background/94 px-5 pb-[calc(0.75rem+env(safe-area-inset-bottom))] pt-3.5 backdrop-blur-md md:hidden"
+          className="fixed inset-x-0 bottom-0 z-40 border-t border-border bg-background px-5 pb-[calc(2.25rem+env(safe-area-inset-bottom))] pt-[17px] md:hidden"
         >
           <div className="mx-auto flex w-full max-w-[768px] items-center gap-2">
             {resolvedProject.link && externalLinkLabel ? (

@@ -188,25 +188,38 @@ export function ProjectLayout({
 
   if (buildContent) {
     return (
-      <div className="flex flex-col gap-10">
+      <div className="flex flex-col">
         {coverBlock}
         {video}
         {buildContent.sections.map((section, index) => (
-          <section key={`${section.heading}-${index}`} className="flex flex-col">
-            <h2 className="font-display text-[18px] font-bold leading-[22px] tracking-[-0.01em] text-foreground sm:text-[22px] sm:leading-[27px]">
+          <section
+            key={`${section.heading}-${index}`}
+            className={`flex flex-col ${
+              index === 0
+                ? "mt-[36px] sm:mt-10"
+                : index === 1
+                  ? "mt-[22px] sm:mt-[38px]"
+                  : "mt-[38px] sm:mt-[36px]"
+            }`}
+          >
+            <h2
+              className={`${
+                section.detail ? "hidden sm:block" : ""
+              } font-display text-[18px] font-bold leading-[22px] tracking-[-0.01em] text-foreground sm:text-[22px] sm:leading-[27px]`}
+            >
               {section.heading}
             </h2>
             {section.detail ? (
-              <dl className="mt-3.5 grid max-w-[700px] grid-cols-2 gap-px overflow-hidden rounded-2xl border border-border bg-border">
+              <dl className="mt-0 grid max-w-[700px] grid-cols-2 gap-px overflow-hidden rounded-[14px] border border-border bg-border sm:mt-[13px] sm:rounded-2xl">
                 {section.detail.map((item, itemIndex) => (
                   <div
                     key={`${item.label}-${itemIndex}`}
-                    className="min-w-0 bg-surface px-4 py-3.5 sm:px-6 sm:py-4"
+                    className="min-w-0 bg-surface px-[15px] pb-[21px] pt-[15px] [&:nth-child(n+3)]:pb-[22px] sm:px-[23px] sm:pb-[31.5px] sm:pt-[15px] sm:[&:nth-child(n+3)]:pb-[31.5px]"
                   >
                     <dt className="font-mono text-[8.5px] font-medium uppercase leading-[12px] tracking-[0.1em] text-muted sm:text-[9.5px] sm:leading-[13px]">
                       {item.label}
                     </dt>
-                    <dd className="mt-1.5 break-words text-xs font-semibold leading-[15px] text-foreground sm:mt-2 sm:text-sm sm:leading-[18px]">
+                    <dd className="mt-[6px] break-words text-xs font-semibold leading-[15px] text-foreground sm:mt-[9px] sm:text-sm sm:leading-[18px]">
                       {item.value}
                     </dd>
                   </div>
@@ -216,7 +229,7 @@ export function ProjectLayout({
                 )}
               </dl>
             ) : section.links ? (
-              <div className="mt-4 grid max-w-[700px] grid-cols-1 gap-x-4 gap-y-2.5 sm:grid-cols-2">
+              <div className="mt-4 grid max-w-[700px] grid-cols-1 gap-x-4 gap-y-2.5 sm:mt-[17px] sm:grid-cols-2">
                 {section.links.map((link, linkIndex) => {
                   const highlighted = linkIndex === 1;
                   return (
@@ -247,7 +260,7 @@ export function ProjectLayout({
                 })}
               </div>
             ) : (
-              <div className="mt-3">
+              <div className="mt-[10px] sm:mt-[13px]">
                 <MarkdownContent content={section.body} variant="detail" />
               </div>
             )}

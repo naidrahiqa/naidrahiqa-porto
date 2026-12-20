@@ -71,7 +71,7 @@ export function GitHubOverview({
 
   return (
     <div className="mt-7 flex flex-col gap-[18px]">
-      <dl className="grid grid-cols-2 gap-x-6 gap-y-5 border-y border-border py-4 sm:grid-cols-4 sm:gap-y-0">
+      <dl className="grid grid-cols-2 gap-x-6 gap-y-5 border-y border-border pb-[14px] pt-[15px] sm:grid-cols-4 sm:gap-x-0 sm:gap-y-0">
         {stats.map((stat) => (
           <div key={stat.label}>
             <dd className="tnum font-display text-[32px] font-bold leading-9 tracking-[-0.015em] text-foreground">

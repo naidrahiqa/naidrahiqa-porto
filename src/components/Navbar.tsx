@@ -53,7 +53,7 @@ export default function Navbar() {
             : "bg-transparent"
         )}
       >
-        <div className="mx-auto grid h-16 w-full max-w-[1088px] grid-cols-[1fr_auto_1fr] items-center px-5 sm:px-8">
+        <div className="mx-auto grid h-16 w-full max-w-[1088px] grid-cols-[1fr_auto_1fr] items-center pl-5 pr-4 sm:px-8">
           <Link
             href="/"
             className="w-fit font-display text-[15px] font-bold leading-[19px] tracking-[-0.02em] text-foreground transition-colors hover:text-accent sm:text-base"
@@ -80,7 +80,7 @@ export default function Navbar() {
             ))}
           </nav>
 
-          <div className="flex items-center gap-2 justify-self-end sm:mr-0.5">
+          <div className="col-start-3 flex items-center gap-2 justify-self-end sm:mr-0.5">
             <ThemeToggle />
             <button
               type="button"

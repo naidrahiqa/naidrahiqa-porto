@@ -137,7 +137,7 @@ export default async function AboutPage() {
 
           {profile && (
             <div className="flex items-start gap-5 rounded-[20px] border border-border bg-surface px-[23px] pb-[26px] pt-[23px]">
-              <div className="flex h-[88px] w-[88px] shrink-0 items-center justify-center rounded-[18px] bg-accent font-display text-[40px] font-bold leading-[48px] text-[#F4F4F5]">
+              <div className="flex h-[88px] w-[88px] shrink-0 items-center justify-center rounded-[18px] bg-[#E11D48] font-display text-[40px] font-bold leading-[48px] text-[#F4F4F5]">
                 {initial}
               </div>
               <div className="mt-0.5 min-w-0">
@@ -199,7 +199,7 @@ export default async function AboutPage() {
       <ScrollReveal className="mt-4 sm:mt-[15px]">
         <section
           aria-label="Currently"
-          className="grid overflow-hidden rounded-3xl bg-foreground text-background lg:grid-cols-[520px_minmax(0,1fr)]"
+          className="grid overflow-hidden rounded-3xl bg-[#141416] text-[#F4F4F5] lg:grid-cols-[520px_minmax(0,1fr)]"
         >
           <div className="px-9 pb-9 pt-[26px]">
             <span aria-hidden className="block h-1.5 w-11 rounded-[3px] bg-accent" />
