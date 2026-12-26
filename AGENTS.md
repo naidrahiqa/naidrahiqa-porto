@@ -211,6 +211,9 @@ Run in order in Supabase SQL Editor. Never modify a migration after it's been ap
 | 024 | Jurnal PKL: kartu Perkenalan (video Drive) + foto disisipkan per hari di dalam isi, layout `text-first` |
 | 025 | Jurnal PKL: foto isi pakai `=w1600` dan cover `=w800` (dari sebelumnya `=s0` ukuran asli) |
 | 026 | Bersihkan placeholder: cover Perkenalan, tagline profil, dan 3 featured project yang punya cover |
+| 027 | ColorOS 16, Jurnal PKL Minggu 3, IONIC 2026 |
+| 028 | Jurnal PKL Minggu 3: foto Jumat (Day 5) |
+| 029 | Jurnal PKL Minggu 4 (21 - 24 Desember 2026) |
 
 ## Conventions
 
@@ -266,6 +269,10 @@ repo cards, gradient accent bars, `border-2` brutalist leftovers. Keep one
 accent, hairline borders, real data over filler.
 
 ## Changes Log
+
+### 2026-12-26
+- Added PKL journal Week 4 (`supabase/migrations/029_pkl_week4.sql`): stand & banner Taman Bhinneka, videotron operator at GIK UGM, JB/slack/link budgeting, 4 Drive photos inline, latest journal entry sort_order 114
+- Markdown content images keep their natural aspect ratio (portrait photos no longer cropped to 16:9) with a 720px max height
 
 ### 2026-12-20
 - Whole public UI aligned to `design/naidrahiqa-ui-v2.figcraft` (Geist + Geist Mono, paper palette, hairline borders, pill nav/controls, 16px cards, soft reveal motion): homepage, about, contact, projects hub, project detail, achievements, school class/subject/PKL pages, 404 and error screens

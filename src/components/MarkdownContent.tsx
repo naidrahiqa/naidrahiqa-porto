@@ -90,12 +90,12 @@ export function MarkdownContent({
                   onClick={() => setLightbox({ src: resolved, alt: alt || "image" })}
                   className="block w-full text-left"
                 >
-                  <div className="relative aspect-video overflow-hidden bg-surface-2">
+                  <div className="flex justify-center bg-surface-2">
                     <img
                       src={resolved}
                       alt={alt || "image"}
                       loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                      className="mx-auto h-auto max-h-[720px] w-auto max-w-full object-contain transition-transform duration-300 group-hover:scale-[1.02]"
                     />
                   </div>
                 </button>
